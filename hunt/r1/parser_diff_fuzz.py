@@ -126,6 +126,19 @@ _KNOWN_SPECIAL_TOKENS: tuple[str, ...] = (
     "<unused95>",
     "<unused96>",
     "<unused97>",
+    "<assistant>",
+    "Ġ</",
+    "<｜arg｜>",
+    "</｜arg｜>",
+    "<｜content｜>",
+    "</｜content｜>",
+    "<｜name｜>",
+    "</｜name｜>",
+    "<｜return｜>",
+    "<｜tool｜>",
+    "</｜tool｜>",
+    "<｜user｜>",
+    "</｜user｜>",
     "```json",
     "```",
 )
@@ -448,7 +461,7 @@ def _tool_corpus_for_parser(
 
 
 def _run_reasoning_diff(report: SuiteReport, max_examples: int) -> None:
-    from vllm.reasoning import ReasoningParserManager
+    from vllm.reasoning import ReasoningParser, ReasoningParserManager
 
     request = _make_dummy_request()
     registered = ReasoningParserManager.list_registered()
@@ -460,6 +473,18 @@ def _run_reasoning_diff(report: SuiteReport, max_examples: int) -> None:
             cls = ReasoningParserManager.get_reasoning_parser(name)
         except Exception as e:
             report.notes.append(f"Skip {target} import: {type(e).__name__}: {e}")
+            report.cases_skipped += 1
+            continue
+
+        # Skip capability-declaration stubs that do not override extract_reasoning
+        if (
+            cls.extract_reasoning is ReasoningParser.extract_reasoning
+            or cls.extract_reasoning_streaming
+            is ReasoningParser.extract_reasoning_streaming
+        ):
+            report.notes.append(
+                f"Skip {target} stub: does not implement extract_reasoning/streaming"
+            )
             report.cases_skipped += 1
             continue
 
@@ -482,12 +507,19 @@ def _run_reasoning_diff(report: SuiteReport, max_examples: int) -> None:
         tok = DummyTokenizer(extra_tokens=extra)
 
         corpus = _reasoning_corpus(start_tok, end_tok)
+        is_stub = False
         for cname, text in corpus:
             report.cases_run += 1
             # Non-streaming
             try:
                 ns_parser = cls(tok)
                 ns_reasoning, ns_content = ns_parser.extract_reasoning(text, request)
+            except NotImplementedError:
+                report.notes.append(f"Skip {target} stub: NotImplementedError")
+                report.cases_run -= 1
+                report.cases_skipped += 1
+                is_stub = True
+                break
             except Exception as e:
                 _record(
                     report,
@@ -528,6 +560,15 @@ def _run_reasoning_diff(report: SuiteReport, max_examples: int) -> None:
                                 got_content.append(delta.content)
                         prev_text = curr_text
                         prev_ids = curr_ids
+                except NotImplementedError:
+                    report.notes.append(
+                        f"Skip {target} streaming stub: NotImplementedError"
+                    )
+                    report.cases_run -= 1
+                    report.cases_skipped += 1
+                    is_stub = True
+                    failed_this = True
+                    break
                 except Exception as e:
                     _record(
                         report,
@@ -573,52 +614,81 @@ def _run_reasoning_diff(report: SuiteReport, max_examples: int) -> None:
                         )
                         failed_this = True
                         break
+            if is_stub:
+                break
             if not failed_this:
                 report.cases_passed += 1
 
-    # Hypothesis crash fuzzing on a fast subset of popular reasoning parsers
+    # Hypothesis crash fuzzing on popular + engine-based reasoning parsers
     hot_reasoning = [
         n
         for n in (
             "deepseek_r1",
             "deepseek_v3",
+            "deepseek_v4",
             "qwen3",
             "qwen4",
             "mistral",
             "glm47",
             "kimi_k2",
+            "gemma4",
+            "seed_oss",
+            "step3p5",
+            "nemotron_v3",
+            "zaya",
         )
         if n in registered
     ]
+    reasoning_tokens = list("abc<>think/ \n\"'{}[]\\") + [
+        "<think>",
+        "</think>",
+        "<seed:think>",
+        "</seed:think>",
+        "<thought>",
+        "</thought>",
+    ]
     for name in hot_reasoning:
         target = f"ReasoningParser[{name}][hypothesis]"
-        report.cases_run += 1
         try:
             cls = ReasoningParserManager.get_reasoning_parser(name)
+            if (
+                cls.extract_reasoning is ReasoningParser.extract_reasoning
+                or cls.extract_reasoning_streaming
+                is ReasoningParser.extract_reasoning_streaming
+            ):
+                report.cases_skipped += 1
+                continue
             tok = DummyTokenizer()
+            _ = cls(tok)
+        except Exception as e:
+            report.notes.append(f"Skip {target}: {type(e).__name__}: {e}")
+            report.cases_skipped += 1
+            continue
+
+        report.cases_run += 1
+        try:
 
             @settings(
-                max_examples=max(5, max_examples // max(1, len(hot_reasoning))),
+                max_examples=max(8, max_examples // max(1, len(hot_reasoning))),
                 suppress_health_check=[HealthCheck.too_slow],
                 deadline=None,
             )
             @given(
-                text=st.text(
-                    alphabet=st.sampled_from(
-                        list("abc<>think/ \n\"'{}[]\\") + ["<think>", "</think>"]
-                    ),
-                    max_size=80,
-                )
+                text=st.lists(
+                    st.sampled_from(reasoning_tokens), min_size=0, max_size=40
+                ).map("".join)
             )
             def _fuzz_one(text: str) -> None:
                 p1 = cls(tok)
                 p1.extract_reasoning(text, request)
                 p2 = cls(tok)
+                all_ids = tok.encode(text, add_special_tokens=False)
                 prev_t = ""
                 prev_ids: list[int] = []
-                for ch in (text[i : i + 3] for i in range(0, len(text), 3)):
+                for i in range(0, len(all_ids), 3):
+                    d_ids = all_ids[i : i + 3]
+                    ch = tok.decode(d_ids)
                     curr_t = prev_t + ch
-                    d_ids = tok.encode(ch, add_special_tokens=False)
                     c_ids = prev_ids + d_ids
                     p2.extract_reasoning_streaming(
                         prev_t, curr_t, ch, prev_ids, c_ids, d_ids
@@ -627,6 +697,9 @@ def _run_reasoning_diff(report: SuiteReport, max_examples: int) -> None:
 
             _fuzz_one()
             report.cases_passed += 1
+        except NotImplementedError:
+            report.cases_run -= 1
+            report.cases_skipped += 1
         except Exception as e:
             _record(
                 report,
@@ -639,7 +712,7 @@ def _run_reasoning_diff(report: SuiteReport, max_examples: int) -> None:
 
 
 def _run_tool_diff(report: SuiteReport, max_examples: int) -> None:
-    from vllm.tool_parsers import ToolParserManager
+    from vllm.tool_parsers import ToolParser, ToolParserManager
 
     request = _make_dummy_request()
     registered = ToolParserManager.list_registered()
@@ -654,6 +727,17 @@ def _run_tool_diff(report: SuiteReport, max_examples: int) -> None:
             report.cases_skipped += 1
             continue
 
+        if (
+            cls.extract_tool_calls is ToolParser.extract_tool_calls
+            or cls.extract_tool_calls_streaming
+            is ToolParser.extract_tool_calls_streaming
+        ):
+            report.notes.append(
+                f"Skip {target} stub: does not implement extract_tool_calls/streaming"
+            )
+            report.cases_skipped += 1
+            continue
+
         tok = DummyTokenizer()
         try:
             _ = cls(tok)
@@ -663,12 +747,19 @@ def _run_tool_diff(report: SuiteReport, max_examples: int) -> None:
             continue
 
         corpus = _tool_corpus_for_parser(name, cls)
+        is_stub = False
         for cname, text in corpus:
             report.cases_run += 1
             # Non-streaming
             try:
                 ns_parser = cls(tok)
                 ns_info = ns_parser.extract_tool_calls(text, request)
+            except NotImplementedError:
+                report.notes.append(f"Skip {target} stub: NotImplementedError")
+                report.cases_run -= 1
+                report.cases_skipped += 1
+                is_stub = True
+                break
             except Exception as e:
                 _record(
                     report,
@@ -734,6 +825,15 @@ def _run_tool_diff(report: SuiteReport, max_examples: int) -> None:
                     if rem and call_names:
                         last_idx = max(call_names.keys())
                         call_args.setdefault(last_idx, []).append(rem)
+                except NotImplementedError:
+                    report.notes.append(
+                        f"Skip {target} streaming stub: NotImplementedError"
+                    )
+                    report.cases_run -= 1
+                    report.cases_skipped += 1
+                    is_stub = True
+                    failed_this = True
+                    break
                 except Exception as e:
                     _record(
                         report,
@@ -824,10 +924,12 @@ def _run_tool_diff(report: SuiteReport, max_examples: int) -> None:
                     failed_this = True
                     break
 
+            if is_stub:
+                break
             if not failed_this:
                 report.cases_passed += 1
 
-    # Hypothesis crash fuzzing on popular tool parsers
+    # Hypothesis crash fuzzing on popular + engine-based tool parsers
     hot_tools = [
         n
         for n in (
@@ -835,43 +937,70 @@ def _run_tool_diff(report: SuiteReport, max_examples: int) -> None:
             "qwen3_coder",
             "qwen4",
             "deepseek_v3",
+            "deepseek_v4",
             "mistral",
             "llama3_json",
             "pythonic",
             "kimi_k2",
+            "glm47",
+            "gemma4",
+            "seed_oss",
+            "zaya",
         )
         if n in registered
     ]
+    tool_tokens = list('abc{}[]":,<>()= \n\\') + [
+        "<tool_call>",
+        "</tool_call>",
+        "[TOOL_CALLS]",
+        "<function=",
+        "</function>",
+        "<parameter=",
+        "</parameter>",
+        "<|python_tag|>",
+    ]
     for name in hot_tools:
         target = f"ToolParser[{name}][hypothesis]"
-        report.cases_run += 1
         try:
             cls = ToolParserManager.get_tool_parser(name)
+            if (
+                cls.extract_tool_calls is ToolParser.extract_tool_calls
+                or cls.extract_tool_calls_streaming
+                is ToolParser.extract_tool_calls_streaming
+            ):
+                report.cases_skipped += 1
+                continue
             tok = DummyTokenizer()
+            _ = cls(tok)
+        except Exception as e:
+            report.notes.append(f"Skip {target}: {type(e).__name__}: {e}")
+            report.cases_skipped += 1
+            continue
+
+        report.cases_run += 1
+        try:
 
             @settings(
-                max_examples=max(5, max_examples // max(1, len(hot_tools))),
+                max_examples=max(8, max_examples // max(1, len(hot_tools))),
                 suppress_health_check=[HealthCheck.too_slow],
                 deadline=None,
             )
             @given(
-                text=st.text(
-                    alphabet=st.sampled_from(
-                        list('abc{}[]":,<>()= \n\\')
-                        + ["<tool_call>", "</tool_call>", "[TOOL_CALLS]"]
-                    ),
-                    max_size=80,
-                )
+                text=st.lists(
+                    st.sampled_from(tool_tokens), min_size=0, max_size=40
+                ).map("".join)
             )
             def _fuzz_one(text: str) -> None:
                 p1 = cls(tok)
                 p1.extract_tool_calls(text, request)
                 p2 = cls(tok)
+                all_ids = tok.encode(text, add_special_tokens=False)
                 prev_t = ""
                 prev_ids: list[int] = []
-                for ch in (text[i : i + 4] for i in range(0, len(text), 4)):
+                for i in range(0, len(all_ids), 4):
+                    d_ids = all_ids[i : i + 4]
+                    ch = tok.decode(d_ids)
                     curr_t = prev_t + ch
-                    d_ids = tok.encode(ch, add_special_tokens=False)
                     c_ids = prev_ids + d_ids
                     p2.extract_tool_calls_streaming(
                         prev_t, curr_t, ch, prev_ids, c_ids, d_ids, request
@@ -880,6 +1009,9 @@ def _run_tool_diff(report: SuiteReport, max_examples: int) -> None:
 
             _fuzz_one()
             report.cases_passed += 1
+        except NotImplementedError:
+            report.cases_run -= 1
+            report.cases_skipped += 1
         except Exception as e:
             _record(
                 report,

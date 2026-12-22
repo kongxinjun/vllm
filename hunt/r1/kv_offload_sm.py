@@ -451,39 +451,50 @@ def _build_cpu_offload_state_machine(
 
 
 def _run_tiering_fault_injection(report: SuiteReport) -> None:
-    """Deterministic out-of-order / failure fault injection on TieringOffloadingManager."""
+    """Out-of-order & failure fault injection on TieringOffloadingManager."""
+    import threading
+    from typing import ClassVar
+
     from vllm.v1.kv_offload.base import (
         Locality,
         LookupResult,
         Medium,
         OffloadKey,
         ReqContext,
+        ScheduleEndContext,
         StoreTrigger,
         make_offload_key,
     )
-    from vllm.v1.kv_offload.cpu.manager import CPUOffloadingManager
+    from vllm.v1.kv_offload.config import OffloadAccessMode
     from vllm.v1.kv_offload.tiering.base import (
         JobResult,
         SecondaryTierManager,
         TransferJob,
     )
-    from vllm.v1.kv_offload.tiering.manager import TieringOffloadingManager
+    from vllm.v1.kv_offload.tiering.manager import (
+        CPUPrimaryTierOffloadingManager,
+        TieringOffloadingManager,
+    )
 
     class FaultInjectableSecondaryTier(SecondaryTierManager):
         """In-memory secondary tier with manual job completion & failure injection."""
 
-        def __init__(self) -> None:
-            super().__init__(
-                medium=Medium.STORAGE,
-                locality=Locality.LOCAL,
-                tier_name="mock_storage",
-            )
+        medium: ClassVar[Medium | None] = Medium.STORAGE
+        allows_deferred_primary: ClassVar[bool] = True
+
+        def __init__(self, lock: threading.Lock) -> None:
+            self._offloading_spec = None
+            self._primary_kv_view = memoryview(b"")
+            self._block_size_bytes = 0
+            self.tier_type = "mock_storage"
+            self.locality = Locality.LOCAL
+            self._bp_detector = None
+            self.access_mode = OffloadAccessMode.READWRITE
+            self.manager_lock = lock
             self.stored: set[OffloadKey] = set()
             self.pending_loads: list[TransferJob] = []
             self.pending_stores: list[TransferJob] = []
             self.completed: list[JobResult] = []
-            self.fail_next_load = False
-            self.fail_next_store = False
 
         def lookup(
             self, key: OffloadKey, req_context: ReqContext, *, record_sync: bool = True
@@ -517,7 +528,6 @@ def _run_tiering_fault_injection(report: SuiteReport) -> None:
 
         def complete_load_job(self, idx: int = 0, success: bool = True) -> None:
             job = self.pending_loads.pop(idx)
-            # Materialize primary allocation
             _ = job.chunk_ids
             self.completed.append(JobResult(job_id=job.job_id, success=success))
 
@@ -527,81 +537,375 @@ def _run_tiering_fault_injection(report: SuiteReport) -> None:
             self.pending_stores.clear()
             self.completed.clear()
 
+    for scenario in ("failed_promotion_and_retry", "out_of_order_and_reset"):
+        report.cases_run += 1
+        try:
+            lock = threading.Lock()
+            primary = CPUPrimaryTierOffloadingManager(
+                num_chunks=2,
+                mmap_region=None,
+                cache_policy="lru",
+                enable_events=True,
+            )
+            sec = FaultInjectableSecondaryTier(lock)
+            mgr = TieringOffloadingManager(
+                lock=lock,
+                primary_tier=primary,
+                secondary_tiers=[sec],
+                tier_poll_interval_s=0.0,
+            )
+            try:
+                k0 = make_offload_key(b"tier-0", 0)
+                k1 = make_offload_key(b"tier-1", 0)
+                k2 = make_offload_key(b"tier-2", 0)
+                ctx1 = ReqContext(req_id="t-req-1")
+                ctx2 = ReqContext(req_id="t-req-2")
+                mgr.on_new_request(ctx1)
+                mgr.on_new_request(ctx2)
+
+                out = mgr.prepare_store(
+                    [k0, k1], [16, 32], ctx1, trigger=StoreTrigger.ON_COMPUTE
+                )
+                assert out is not None and len(out.keys_to_store) == 2
+                mgr.complete_store(
+                    out.keys_to_store,
+                    [16, 32],
+                    ctx1,
+                    trigger=StoreTrigger.ON_COMPUTE,
+                    success=True,
+                )
+                mgr.on_schedule_end(
+                    ScheduleEndContext(
+                        new_req_ids=(),
+                        preempted_req_ids=(),
+                        live_plan_req_ids=("t-req-1", "t-req-2"),
+                    )
+                )
+                while sec.pending_stores:
+                    sec.complete_store_job(-1, success=True)
+                mgr.on_schedule_end(
+                    ScheduleEndContext(
+                        new_req_ids=(),
+                        preempted_req_ids=(),
+                        live_plan_req_ids=("t-req-1", "t-req-2"),
+                    )
+                )
+
+                out2 = mgr.prepare_store(
+                    [k2], [16], ctx2, trigger=StoreTrigger.ON_COMPUTE
+                )
+                assert out2 is not None
+                mgr.complete_store(
+                    out2.keys_to_store,
+                    [16],
+                    ctx2,
+                    trigger=StoreTrigger.ON_COMPUTE,
+                    success=True,
+                )
+
+                if scenario == "failed_promotion_and_retry":
+                    res = mgr.lookup(k0, ctx1)
+                    if res in (
+                        LookupResult.HIT,
+                        LookupResult.RETRY,
+                        LookupResult.HIT_PENDING,
+                    ):
+                        mgr.commit_hits([k0], [16], ctx1)
+                        mgr.on_schedule_end(
+                            ScheduleEndContext(
+                                new_req_ids=(),
+                                preempted_req_ids=(),
+                                live_plan_req_ids=("t-req-1", "t-req-2"),
+                            )
+                        )
+                        while sec.pending_loads:
+                            sec.complete_load_job(0, success=False)
+                        mgr.on_schedule_end(
+                            ScheduleEndContext(
+                                new_req_ids=(),
+                                preempted_req_ids=(),
+                                live_plan_req_ids=("t-req-1", "t-req-2"),
+                            )
+                        )
+                        assert primary._num_write_pending_chunks == 0, (
+                            f"Leaked write_pending_chunks={primary._num_write_pending_chunks} "
+                            "after failed promotion!"
+                        )
+                else:
+                    mgr.lookup(k0, ctx1)
+                    mgr.commit_hits([k0], [16], ctx1)
+                    mgr.reset_cache()
+                    assert primary._num_write_pending_chunks == 0, (
+                        f"Leaked write_pending_chunks={primary._num_write_pending_chunks} "
+                        "after reset_cache!"
+                    )
+                    assert primary.num_deferred_release_chunks == 0
+
+                mgr.on_request_finished(ctx1)
+                mgr.on_request_finished(ctx2)
+                report.cases_passed += 1
+            finally:
+                mgr.shutdown()
+        except Exception as e:
+            _record(
+                report,
+                f"TieringOffloadingManager[{scenario}]",
+                "invariant_violation",
+                f"{type(e).__name__}: {e}",
+                {"scenario": scenario},
+                _tb(),
+            )
+
+
+def _run_offloading_connector_scheduler_fault_injection(report: SuiteReport) -> None:
+    """Fault-injection tests on real OffloadingConnectorScheduler state machine."""
+    from unittest.mock import MagicMock
+
+    import torch
+
+    from vllm.config import (
+        CacheConfig,
+        KVTransferConfig,
+        ModelConfig,
+        ParallelConfig,
+        SchedulerConfig,
+        VllmConfig,
+    )
+    from vllm.distributed.kv_transfer.kv_connector.v1.offloading.common import (
+        OffloadingWorkerMetadata,
+    )
+    from vllm.distributed.kv_transfer.kv_connector.v1.offloading.scheduler import (
+        OffloadingConnectorScheduler,
+    )
+    from vllm.sampling_params import SamplingParams
+    from vllm.utils.hashing import sha256
+    from vllm.v1.core.kv_cache_manager import KVCacheBlocks
+    from vllm.v1.core.kv_cache_utils import (
+        BlockHash,
+        KVCacheBlock,
+        get_request_block_hasher,
+        init_none_hash,
+    )
+    from vllm.v1.core.sched.output import SchedulerOutput
+    from vllm.v1.core.single_type_kv_cache_manager import FullAttentionManager
+    from vllm.v1.kv_cache_interface import (
+        AttentionSpec,
+        KVCacheConfig,
+        KVCacheGroup,
+        KVCacheLayerConfig,
+        KVCacheStage,
+        KVCacheTensor,
+    )
+    from vllm.v1.kv_offload.config import (
+        OffloadingCacheConfig,
+        OffloadingConfig,
+        OffloadingGroupConfig,
+        OffloadingModelConfig,
+        OffloadingParallelConfig,
+    )
+    from vllm.v1.kv_offload.cpu.spec import CPUOffloadingSpec
+    from vllm.v1.outputs import KVConnectorOutput
+    from vllm.v1.request import Request
+
+    def _make_scheduler() -> OffloadingConnectorScheduler:
+        init_none_hash(hash)
+        attn_spec = AttentionSpec(
+            block_size=16,
+            num_kv_heads=2,
+            head_size=16,
+            dtype=torch.float16,
+        )
+        group = KVCacheGroup.from_layers(
+            {"layer.0": KVCacheLayerConfig(FullAttentionManager.config(), attn_spec)}
+        )
+        page = attn_spec.page_size_bytes
+        kv_cache_config = KVCacheConfig(
+            num_blocks=64,
+            kv_cache_tensors=[
+                KVCacheTensor(
+                    size=64 * page,
+                    layers=["layer.0"],
+                    layer_stride=64 * page,
+                    block_stride=page,
+                )
+            ],
+            kv_cache_groups=[group],
+            global_kv_cache_groups=(group,),
+            pipeline_stages=(
+                KVCacheStage(layers=frozenset({"layer.0"}), bytes_per_block=page),
+            ),
+        )
+        offload_cfg = OffloadingConfig(
+            groups=(
+                OffloadingGroupConfig(
+                    tokens_per_block=16,
+                    layer_names=("layer.0",),
+                    group_id=0,
+                ),
+            ),
+            worker_kv_bytes_per_block=page,
+            enable_kv_cache_events=False,
+            extra_config={"cpu_bytes_to_use": 4 * 1024 * 1024},
+            engine_id="hunt-r1-engine",
+            model=OffloadingModelConfig(
+                name="dummy-model", dtype="float16", max_model_len=256
+            ),
+            cache=OffloadingCacheConfig(tokens_per_hash=16, blocks_per_chunk=1),
+            parallel=OffloadingParallelConfig(
+                rank=0,
+                world_size=1,
+                local_world_size=1,
+                tp_size=1,
+                pp_size=1,
+                pcp_size=1,
+                dcp_size=1,
+                data_parallel_index=0,
+                data_parallel_size=1,
+                data_parallel_rank_local=None,
+                is_parallelism_agnostic=True,
+            ),
+        )
+        vllm_config = MagicMock(spec=VllmConfig)
+        vllm_config.cache_config = CacheConfig(
+            block_size=16,
+            enable_prefix_caching=True,
+            prefix_caching_hash_algo="sha256",
+        )
+        vllm_config.parallel_config = ParallelConfig()
+        vllm_config.scheduler_config = MagicMock(spec=SchedulerConfig)
+        vllm_config.scheduler_config.max_num_batched_tokens = 256
+        vllm_config.scheduler_config.async_scheduling = False
+        vllm_config.model_config = MagicMock(spec=ModelConfig)
+        vllm_config.model_config.is_hybrid = False
+        vllm_config.kv_transfer_config = KVTransferConfig(
+            kv_connector="OffloadingConnector",
+            kv_role="kv_both",
+        )
+        vllm_config.num_hash_lookahead_tokens = 0
+        spec = CPUOffloadingSpec(offload_cfg)
+        return OffloadingConnectorScheduler(spec, vllm_config, kv_cache_config)
+
+    def _make_req(req_id: str, token_ids: list[int]) -> Request:
+        return Request(
+            request_id=req_id,
+            prompt_token_ids=token_ids,
+            sampling_params=SamplingParams(max_tokens=4),
+            pooling_params=None,
+            block_hasher=get_request_block_hasher(16, sha256),
+        )
+
+    def _make_blocks(block_ids: list[int], prefix: bytes) -> KVCacheBlocks:
+        blks = []
+        for idx, bid in enumerate(block_ids):
+            b = KVCacheBlock(block_id=bid)
+            b.block_hash = BlockHash(prefix + idx.to_bytes(4, "big"))
+            blks.append(b)
+        return KVCacheBlocks(blocks=(blks,))
+
+    # Test 1: Out-of-order store completions (job 2 succeeds, job 1 fails) + request_finished mid-flight
     report.cases_run += 1
     try:
-        primary = CPUOffloadingManager(
-            num_chunks=2, cache_policy="lru", enable_events=True
-        )
-        sec = FaultInjectableSecondaryTier()
-        mgr = TieringOffloadingManager(
-            primary=primary,
-            secondary_tiers=[sec],
-            tier_poll_interval_s=0.0,
-        )
-        try:
-            k0 = make_offload_key(b"tier-0", 0)
-            k1 = make_offload_key(b"tier-1", 0)
-            k2 = make_offload_key(b"tier-2", 0)
-            ctx1 = ReqContext(req_id="t-req-1")
-            ctx2 = ReqContext(req_id="t-req-2")
-            mgr.on_new_request(ctx1)
-            mgr.on_new_request(ctx2)
+        sched = _make_scheduler()
+        r1 = _make_req("sched-r1", list(range(32)))
+        r2 = _make_req("sched-r2", list(range(100, 132)))
+        b1 = _make_blocks([1, 2], b"h1-")
+        b2 = _make_blocks([3, 4], b"h2-")
 
-            # Store k0, k1 to primary -> cascades to secondary
-            out = mgr.prepare_store(
-                [k0, k1], [16, 32], ctx1, trigger=StoreTrigger.ON_COMPUTE
-            )
-            assert out is not None and len(out.keys_to_store) == 2
-            mgr.complete_store(
-                out.keys_to_store,
-                [16, 32],
-                ctx1,
-                trigger=StoreTrigger.ON_COMPUTE,
-                success=True,
-            )
-            mgr.poll_secondary_tiers()
-            while sec.pending_stores:
-                sec.complete_store_job(0, success=True)
-            mgr.poll_secondary_tiers()
+        sched.on_new_request(r1)
+        sched.get_num_new_matched_tokens(r1, 0)
+        sched.update_state_after_alloc(r1, b1, 0)
+        sched.on_new_request(r2)
+        sched.get_num_new_matched_tokens(r2, 0)
+        sched.update_state_after_alloc(r2, b2, 0)
 
-            # Evict k0 from primary by storing k2
-            out2 = mgr.prepare_store([k2], [16], ctx2, trigger=StoreTrigger.ON_COMPUTE)
-            assert out2 is not None
-            mgr.complete_store(
-                out2.keys_to_store,
-                [16],
-                ctx2,
-                trigger=StoreTrigger.ON_COMPUTE,
-                success=True,
-            )
+        r1.num_computed_tokens = 32
+        r2.num_computed_tokens = 32
+        sched_out = MagicMock(spec=SchedulerOutput)
+        sched_out.scheduled_new_reqs = []
+        sched_out.scheduled_cached_reqs = MagicMock()
+        sched_out.scheduled_cached_reqs.req_ids = ["sched-r1", "sched-r2"]
+        sched_out.num_scheduled_tokens = {"sched-r1": 32, "sched-r2": 32}
+        sched_out.preempted_req_ids = set()
+        sched_out.finished_req_ids = set()
 
-            # Lookup k0 (now in secondary) -> triggers promotion, then inject failure!
-            res = mgr.lookup(k0, ctx1)
-            if res in (LookupResult.RETRY, LookupResult.HIT_PENDING):
-                mgr.poll_secondary_tiers()
-                while sec.pending_loads:
-                    sec.complete_load_job(0, success=False)
-                mgr.poll_secondary_tiers()
-                # Primary must have no leaked write-pending chunks after failed promotion
-                assert primary._num_write_pending_chunks == 0, (
-                    f"Leaked write_pending_chunks={primary._num_write_pending_chunks} after failed promotion!"
+        meta = sched.build_connector_meta(sched_out)
+        job_ids = list(meta.store_jobs.keys())
+
+        delay_r1, _ = sched.request_finished(r1, [1, 2])
+        if job_ids:
+            if len(job_ids) >= 2:
+                out_meta = OffloadingWorkerMetadata(
+                    completed_jobs={job_ids[-1]: 1, job_ids[0]: 1},
+                    failed_jobs={job_ids[0]},
                 )
-            mgr.on_request_finished(ctx1)
-            mgr.on_request_finished(ctx2)
-            report.cases_passed += 1
-        finally:
-            mgr.shutdown()
-    except TypeError as e:
-        # Constructor signature may vary across versions; record as note/skip if API differs
-        report.notes.append(f"TieringOffloadingManager constructor skipped: {e}")
-        report.cases_skipped += 1
+            else:
+                out_meta = OffloadingWorkerMetadata(
+                    completed_jobs={job_ids[0]: 1},
+                    failed_jobs={job_ids[0]},
+                )
+            sched.update_connector_output(
+                KVConnectorOutput(kv_connector_worker_meta=out_meta)
+            )
+            if delay_r1:
+                finished_sending, _ = sched.get_finished(set())
+                assert "sched-r1" in (finished_sending or set()), (
+                    "request_finished(delay=True) lost finished_sending notification after failed store!"
+                )
+        sched.request_finished(r2, [3, 4])
+        assert sched.manager._num_write_pending_chunks == 0, (
+            f"Leaked write_pending_chunks={sched.manager._num_write_pending_chunks}"
+        )
+        report.cases_passed += 1
     except Exception as e:
         _record(
             report,
-            "TieringOffloadingManager[fault_injection]",
-            "invariant_violation",
+            "OffloadingConnectorScheduler[out_of_order_and_delay_free]",
+            "scheduler_fault_violation",
             f"{type(e).__name__}: {e}",
-            {"scenario": "cascade_evict_failed_promotion"},
+            {"scenario": "out_of_order_store_failure_and_request_finished"},
+            _tb(),
+        )
+
+    # Test 2: reset_cache() while store jobs are in-flight -> stale job fence cleanup
+    report.cases_run += 1
+    try:
+        sched = _make_scheduler()
+        r1 = _make_req("reset-r1", list(range(32)))
+        b1 = _make_blocks([5, 6], b"hr-")
+        sched.on_new_request(r1)
+        sched.get_num_new_matched_tokens(r1, 0)
+        sched.update_state_after_alloc(r1, b1, 0)
+        r1.num_computed_tokens = 32
+        sched_out = MagicMock(spec=SchedulerOutput)
+        sched_out.scheduled_new_reqs = []
+        sched_out.scheduled_cached_reqs = MagicMock()
+        sched_out.scheduled_cached_reqs.req_ids = ["reset-r1"]
+        sched_out.num_scheduled_tokens = {"reset-r1": 32}
+        sched_out.preempted_req_ids = set()
+        sched_out.finished_req_ids = set()
+        meta = sched.build_connector_meta(sched_out)
+        in_flight = list(meta.store_jobs.keys())
+
+        sched.reset_cache()
+        if in_flight:
+            sched.update_connector_output(
+                KVConnectorOutput(
+                    kv_connector_worker_meta=OffloadingWorkerMetadata(
+                        completed_jobs={jid: 1 for jid in in_flight},
+                        fatal_jobs={in_flight[0]},
+                    )
+                )
+            )
+        sched.request_finished(r1, [5, 6])
+        assert sched.manager._num_write_pending_chunks == 0
+        report.cases_passed += 1
+    except Exception as e:
+        _record(
+            report,
+            "OffloadingConnectorScheduler[reset_fence_fatal]",
+            "scheduler_fault_violation",
+            f"{type(e).__name__}: {e}",
+            {"scenario": "reset_cache_with_fatal_in_flight_store"},
             _tb(),
         )
 
@@ -664,6 +968,7 @@ def run_suite(max_examples: int = 40) -> SuiteReport:
             )
 
     _run_tiering_fault_injection(report)
+    _run_offloading_connector_scheduler_fault_injection(report)
     report.duration_s = time.monotonic() - t0
     return report
 
