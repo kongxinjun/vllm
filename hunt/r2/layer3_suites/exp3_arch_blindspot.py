@@ -316,7 +316,7 @@ def run_exp3a_gpu_probe(
             model=model_path,
             dtype="bfloat16",
             max_model_len=512,
-            gpu_memory_utilization=0.45,
+            gpu_memory_utilization=0.65,
             enforce_eager=True,
             kv_cache_dtype="auto",
         )
@@ -329,7 +329,7 @@ def run_exp3a_gpu_probe(
             model=model_path,
             dtype="bfloat16",
             max_model_len=512,
-            gpu_memory_utilization=0.45,
+            gpu_memory_utilization=0.65,
             enforce_eager=False,
             kv_cache_dtype=kv_cache_dtype,
             compilation_config=CompilationConfig(cudagraph_mode=cudagraph_mode),

@@ -30,10 +30,16 @@ import shutil
 import site
 import subprocess
 import sys
+import sysconfig
 from pathlib import Path
 from typing import Any
 
 NIGHTLY_INDEX_URL = "https://wheels.vllm.ai/nightly"
+BUILD_DEPS = [
+    "setuptools-rust",
+    "setuptools-scm",
+    "packaging",
+]
 LIGHTWEIGHT_DEPS = [
     "hypothesis",
     "pytest",
@@ -268,7 +274,9 @@ def install_vllm_editable(
         )
 
     if install_deps:
-        _pip_install(["-q", *LIGHTWEIGHT_DEPS])
+        _pip_install(["-q", *BUILD_DEPS, *LIGHTWEIGHT_DEPS])
+    else:
+        _pip_install(["-q", *BUILD_DEPS])
 
     # Stage 1: Native setup.py precompiled wheel extraction
     env_stage1 = os.environ.copy()
@@ -348,13 +356,38 @@ def install_vllm_editable(
         ["--no-build-isolation", "--no-deps", "-e", str(repo_dir)],
         env=env_stage2,
     )
-    if res2.returncode != 0:
-        raise RuntimeError(f"Stage 2 editable install failed (rc={res2.returncode})")
+    if res2.returncode == 0:
+        try:
+            ver = _verify_vllm_import(repo_dir)
+            return {
+                "stage": "stage2_nightly_symlink_editable",
+                "linked_artifacts_count": len(linked),
+                "verified": ver,
+            }
+        except Exception as exc:
+            print(
+                f"[bootstrap] Stage 2 editable verify failed, writing purelib .pth fallback: {exc}",
+                flush=True,
+            )
+    else:
+        print(
+            f"[bootstrap] Stage 2 editable install returned rc={res2.returncode}, "
+            "writing purelib 00_vllm_fork.pth fallback...",
+            flush=True,
+        )
 
+    purelib = Path(sysconfig.get_paths()["purelib"])
+    pth_file = purelib / "00_vllm_fork.pth"
+    pth_file.write_text(
+        f"import sys; sys.path.insert(0, {str(repo_dir)!r})\n",
+        encoding="utf-8",
+    )
+    print(f"[bootstrap] Wrote {pth_file}", flush=True)
     ver = _verify_vllm_import(repo_dir)
     return {
-        "stage": "stage2_nightly_symlink_editable",
+        "stage": "stage2_nightly_symlink_pth",
         "linked_artifacts_count": len(linked),
+        "pth_file": str(pth_file),
         "verified": ver,
     }
 

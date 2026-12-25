@@ -565,9 +565,6 @@ def run_exp1a_cuda_stream_race(rounds: int = 40) -> dict[str, Any]:
     gpu_tensor = torch.zeros(
         (num_gpu_blocks, page_bytes), dtype=torch.uint8, device=device
     )
-    cpu_tensor = torch.zeros(
-        (num_cpu_blocks, page_bytes), dtype=torch.uint8, pin_memory=True
-    )
 
     kv_caches = CanonicalKVCaches(
         tensors=[CanonicalKVCacheTensor(tensor=gpu_tensor, page_size_bytes=page_bytes)],
@@ -575,13 +572,14 @@ def run_exp1a_cuda_stream_race(rounds: int = 40) -> dict[str, Any]:
             [CanonicalKVCacheRef(tensor_idx=0, page_size_bytes=page_bytes)]
         ],
     )
-    endpoint = LocalCPUEndpoint(cpu_tensor)
     runtime = get_device_runtime()
-    worker = CPUOffloadingWorker(
+    endpoint = LocalCPUEndpoint(
         kv_caches=kv_caches,
-        endpoint=endpoint,
-        device_runtime=runtime,
+        blocks_per_chunk=1,
+        num_cpu_chunks=num_cpu_blocks,
+        runtime=runtime,
     )
+    worker = CPUOffloadingWorker(endpoint=endpoint)
 
     from vllm.v1.kv_offload.pointer_utils import resolve_device_pointers
 
@@ -689,14 +687,13 @@ def run_exp1b_single_case(
         fs_root = td_path / "kv_fs"
         fs_root.mkdir(parents=True, exist_ok=True)
 
-        block_size = 16
         if connector_kind == "cpu":
             kv_cfg = KVTransferConfig(
                 kv_connector="OffloadingConnector",
                 kv_role="kv_both",
                 kv_connector_extra_config={
                     "cpu_bytes_to_use": 256 << 20,
-                    "block_size": block_size * blocks_per_chunk,
+                    "blocks_per_chunk": blocks_per_chunk,
                     "eviction_policy": eviction_policy,
                 },
             )
@@ -707,7 +704,7 @@ def run_exp1b_single_case(
                 kv_connector_extra_config={
                     "spec_name": "TieringOffloadingSpec",
                     "cpu_bytes_to_use": 64 << 20,
-                    "block_size": block_size * blocks_per_chunk,
+                    "blocks_per_chunk": blocks_per_chunk,
                     "eviction_policy": eviction_policy,
                     "secondary_tiers": [
                         {
@@ -725,7 +722,7 @@ def run_exp1b_single_case(
                 kv_connector_extra_config={
                     "spec_name": "FSOffloadingSpec",
                     "root_dir": str(fs_root),
-                    "block_size": block_size * blocks_per_chunk,
+                    "blocks_per_chunk": blocks_per_chunk,
                 },
             )
         elif connector_kind == "simple_cpu":
@@ -750,18 +747,38 @@ def run_exp1b_single_case(
         else:
             raise ValueError(f"Unknown connector_kind: {connector_kind}")
 
+        is_l0 = model_ref.startswith("l0:")
+        # Multi-KV-group hybrid models (Llama4 Chunked+Full, Gemma3 SWA+Full,
+        # Qwen3.5 GDN, Granite Mamba2) need enough blocks for >=2 parallel
+        # requests at max_model_len, yet small enough to force preemption under
+        # 5-6 concurrent prompts.
+        max_model_len = 256 if is_l0 else 512
+        base_gpu_blocks = 96 if is_l0 else 128
+        offload_gpu_blocks = 64 if is_l0 else 96
+
         params = SamplingParams(temperature=0.0, max_tokens=16, logprobs=5)
-        shared_prefix = "The quick brown fox jumps over the lazy dog. " * 20
-        prompt_a = shared_prefix + "Question A: summarize."
-        prompt_b = shared_prefix + "Question B: continue."
+        shared_prefix = (
+            " ".join(f"tok{10 + (i % 80)}" for i in range(96))
+            if is_l0
+            else "The quick brown fox jumps over the lazy dog. " * 18
+        )
+        prompt_a = shared_prefix + " tok101"
+        prompt_b = shared_prefix + " tok102"
+        burst_prompts = [
+            prompt_a,
+            prompt_b,
+            shared_prefix + " tok103",
+            shared_prefix + " tok104",
+            shared_prefix + " tok105",
+        ]
 
         # Baseline without offload (same model, eager/clean)
         llm_base = LLM(
             model=model_path,
             dtype="bfloat16",
-            max_model_len=512,
-            gpu_memory_utilization=0.45,
-            num_gpu_blocks_override=32,
+            max_model_len=max_model_len,
+            gpu_memory_utilization=0.55,
+            num_gpu_blocks_override=base_gpu_blocks,
             enforce_eager=True,
             load_format=load_format,
         )
@@ -769,13 +786,14 @@ def run_exp1b_single_case(
         del llm_base
         torch.cuda.empty_cache()
 
-        # Offload engine with tiny GPU block budget to force evictions & preemptions
+        # Offload engine with tight GPU block budget to force evictions & preemptions
         llm = LLM(
             model=model_path,
             dtype="bfloat16",
-            max_model_len=512,
-            gpu_memory_utilization=0.45,
-            num_gpu_blocks_override=24,
+            max_model_len=max_model_len,
+            max_num_seqs=6,
+            gpu_memory_utilization=0.55,
+            num_gpu_blocks_override=offload_gpu_blocks,
             async_scheduling=async_scheduling,
             enable_prefix_caching=True,
             enable_sleep_mode=True,
@@ -783,8 +801,8 @@ def run_exp1b_single_case(
             load_format=load_format,
         )
         try:
-            # 1. Populate cache & offload
-            out1 = llm.generate([prompt_a, prompt_b], params, use_tqdm=False)
+            # 1. Populate cache & offload under multi-request preemption pressure
+            out1 = llm.generate(burst_prompts, params, use_tqdm=False)
 
             # 2. Reset GPU prefix cache so next request MUST load from offload!
             assert_bounded_reset(
