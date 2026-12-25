@@ -183,51 +183,43 @@ def _find_site_packages_vllm(repo_dir: Path) -> Path | None:
     return None
 
 
-def _symlink_precompiled_artifacts(src_vllm: Path, dst_vllm: Path) -> list[str]:
-    """Symlink precompiled .so, vllm-rs, _version.py, and libs into dst_vllm."""
-    linked: list[str] = []
-    patterns = ["*.so", "*.pyd", "vllm-rs", "_version.py"]
+def _sync_missing_wheel_files(src_vllm: Path, dst_vllm: Path) -> int:
+    """Copy all build-time / precompiled files from `src_vllm` that do not
+    already exist in `dst_vllm` (preserving repo source files untouched).
 
-    for pat in patterns:
-        for src_item in src_vllm.glob(pat):
-            dst_item = dst_vllm / src_item.name
-            if dst_item.is_symlink() or dst_item.exists():
-                if dst_item.is_dir() and not dst_item.is_symlink():
-                    continue
-                dst_item.unlink()
-            dst_item.symlink_to(src_item.resolve())
-            linked.append(src_item.name)
-
-    # Also walk nested subpackages (e.g., vllm/v1/kv_offload/... or vllm/libs/)
-    for sub_so in src_vllm.rglob("*.so"):
-        rel = sub_so.relative_to(src_vllm)
-        if len(rel.parts) == 1:
-            continue
-        dst_sub = dst_vllm / rel
-        dst_sub.parent.mkdir(parents=True, exist_ok=True)
-        if dst_sub.is_symlink() or dst_sub.exists():
-            dst_sub.unlink()
-        dst_sub.symlink_to(sub_so.resolve())
-        linked.append(str(rel))
-
-    libs_dir = src_vllm / "libs"
-    dst_libs = dst_vllm / "libs"
-    if libs_dir.is_dir() and not dst_libs.exists():
-        dst_libs.symlink_to(libs_dir.resolve())
-        linked.append("libs/")
-
-    return sorted(set(linked))
+    Skips `__pycache__` directories and `.pyc`/`.pyo` files. Covers `.so`
+    extensions, `vllm-rs`, `_version.py`, `libs/`, and generated packages
+    such as `vllm_flash_attn/layers/*.py`.
+    """
+    copied = 0
+    for dirpath, dirnames, filenames in os.walk(src_vllm):
+        dirnames[:] = [d for d in dirnames if d != "__pycache__"]
+        rel_dir = Path(dirpath).relative_to(src_vllm)
+        for fname in filenames:
+            if fname.endswith((".pyc", ".pyo")):
+                continue
+            src_file = Path(dirpath) / fname
+            dst_file = dst_vllm / rel_dir / fname
+            if dst_file.exists() or dst_file.is_symlink():
+                continue
+            dst_file.parent.mkdir(parents=True, exist_ok=True)
+            shutil.copy2(src_file, dst_file)
+            copied += 1
+    return copied
 
 
 def _verify_vllm_import(repo_dir: Path) -> dict[str, Any]:
-    """Verify in a fresh subprocess that `import vllm, vllm._C` works and
-    resolves inside `repo_dir / 'vllm'`."""
+    """Verify in a fresh subprocess that `import vllm, vllm._C,
+    vllm.vllm_flash_attn.layers` works and resolves inside `repo_dir / 'vllm'`."""
     expected_prefix = str((repo_dir / "vllm").resolve())
     code = (
-        "import json, pathlib, vllm, vllm._C; "
+        "import json, pathlib, vllm, vllm._C, vllm.vllm_flash_attn.layers; "
         "p = str(pathlib.Path(vllm.__file__).resolve()); "
         "c = str(pathlib.Path(vllm._C.__file__).resolve()); "
-        "print(json.dumps({'vllm_file': p, 'vllm_C': c, 'version': getattr(vllm, '__version__', 'unknown')}))"
+        "fa = str(pathlib.Path(vllm.vllm_flash_attn.layers.__file__).resolve()); "
+        "print(json.dumps({'vllm_file': p, 'vllm_C': c, "
+        "'vllm_flash_attn_layers': fa, "
+        "'version': getattr(vllm, '__version__', 'unknown')}))"
     )
     env = os.environ.copy()
     env.pop("PYTHONPATH", None)
@@ -302,10 +294,11 @@ def install_vllm_editable(
                 flush=True,
             )
 
-    # Stage 2: Ensure nightly wheel is installed in site-packages, copy/symlink
-    # precompiled artifacts into repo_dir/vllm/, then register editable install.
+    # Stage 2: Ensure nightly wheel is installed in site-packages, copy all
+    # build-time generated & precompiled files not present in repo_dir/vllm/
+    # (preserving repo source files), then register editable / .pth import.
     print(
-        "[bootstrap] Stage 2: fallback via nightly wheel + precompiled artifact symlinks...",
+        "[bootstrap] Stage 2: fallback via nightly wheel + full missing-file sync...",
         flush=True,
     )
     src_vllm = _find_site_packages_vllm(repo_dir)
@@ -321,30 +314,9 @@ def install_vllm_editable(
     if src_vllm is None:
         raise RuntimeError("Stage 2 could not locate precompiled site-packages/vllm")
 
-    # Copy artifacts to a persistent staging dir before editable install replaces site-packages/vllm
-    staging_dir = Path("/tmp/vllm_precompiled_artifacts")
-    if staging_dir.exists():
-        shutil.rmtree(staging_dir)
-    staging_dir.mkdir(parents=True, exist_ok=True)
-
-    copied = 0
-    for pat in ("*.so", "vllm-rs", "_version.py"):
-        for item in src_vllm.glob(pat):
-            shutil.copy2(item, staging_dir / item.name)
-            copied += 1
-    for sub_so in src_vllm.rglob("*.so"):
-        rel = sub_so.relative_to(src_vllm)
-        if len(rel.parts) > 1:
-            dst = staging_dir / rel
-            dst.parent.mkdir(parents=True, exist_ok=True)
-            shutil.copy2(sub_so, dst)
-            copied += 1
-    if (src_vllm / "libs").is_dir():
-        shutil.copytree(src_vllm / "libs", staging_dir / "libs")
-
-    linked = _symlink_precompiled_artifacts(staging_dir, repo_dir / "vllm")
+    copied = _sync_missing_wheel_files(src_vllm, repo_dir / "vllm")
     print(
-        f"[bootstrap] Linked {len(linked)} precompiled artifacts ({copied} copied) into {repo_dir / 'vllm'}",
+        f"[bootstrap] Synced {copied} missing wheel files from {src_vllm} into {repo_dir / 'vllm'}",
         flush=True,
     )
 
@@ -360,8 +332,8 @@ def install_vllm_editable(
         try:
             ver = _verify_vllm_import(repo_dir)
             return {
-                "stage": "stage2_nightly_symlink_editable",
-                "linked_artifacts_count": len(linked),
+                "stage": "stage2_nightly_sync_editable",
+                "copied_files_count": copied,
                 "verified": ver,
             }
         except Exception as exc:
@@ -385,8 +357,8 @@ def install_vllm_editable(
     print(f"[bootstrap] Wrote {pth_file}", flush=True)
     ver = _verify_vllm_import(repo_dir)
     return {
-        "stage": "stage2_nightly_symlink_pth",
-        "linked_artifacts_count": len(linked),
+        "stage": "stage2_nightly_sync_pth",
+        "copied_files_count": copied,
         "pth_file": str(pth_file),
         "verified": ver,
     }
