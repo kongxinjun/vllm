@@ -116,6 +116,7 @@ def run_isolated_case(
     cwd: Path | None = None,
     meta: dict[str, Any] | None = None,
     cleanup_shm: bool = False,
+    post_timeout_cooldown_s: float = 3.0,
 ) -> CaseRecord:
     """Run one test case in a fresh process group with hard timeout & JSONL logging."""
     env = os.environ.copy()
@@ -141,14 +142,30 @@ def run_isolated_case(
     try:
         stdout, stderr = proc.communicate(timeout=timeout_s)
         rc = proc.returncode
-    except subprocess.TimeoutExpired:
+    except subprocess.TimeoutExpired as exc:
         timed_out = True
+        partial_out = (
+            exc.stdout.decode("utf-8", errors="replace")
+            if isinstance(exc.stdout, bytes)
+            else (exc.stdout or "")
+        )
+        partial_err = (
+            exc.stderr.decode("utf-8", errors="replace")
+            if isinstance(exc.stderr, bytes)
+            else (exc.stderr or "")
+        )
         _kill_process_group(proc)
         try:
-            stdout, stderr = proc.communicate(timeout=5)
+            rem_out, rem_err = proc.communicate(timeout=5)
         except Exception:
-            stdout, stderr = "", ""
+            rem_out, rem_err = "", ""
+        stdout = partial_out + (rem_out or "")
+        stderr = partial_err + (rem_err or "")
         rc = -9
+        # Wait for killed CUDA worker processes to finish releasing GPU memory
+        # before the next case begins determine_available_memory() profiling.
+        if post_timeout_cooldown_s > 0:
+            time.sleep(post_timeout_cooldown_s)
 
     duration_s = round(time.monotonic() - t0, 3)
     finished_at = dt.datetime.now(dt.UTC).isoformat()

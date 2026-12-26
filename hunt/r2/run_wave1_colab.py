@@ -28,9 +28,15 @@ from hunt.r2.layer1_infra.proc_sandbox import (
     python_module_cmd,
     run_isolated_case,
 )
-from hunt.r2.layer3_suites.exp1_kv_offload_gpu import build_exp1_gpu_plan
+from hunt.r2.layer3_suites.exp1_kv_offload_gpu import (
+    build_exp1_gpu_plan,
+    build_exp1b_tiering_plan,
+)
 from hunt.r2.layer3_suites.exp2_ec_transfer_vlm import build_exp2_gpu_plan
-from hunt.r2.layer3_suites.exp3_arch_blindspot import build_exp3_gpu_plan
+from hunt.r2.layer3_suites.exp3_arch_blindspot import (
+    build_exp3_gpu_plan,
+    build_exp3b_l4_plan,
+)
 from hunt.r2.layer4_triage.pr_bundle import build_summary_bundle
 
 
@@ -47,7 +53,7 @@ def detect_profile(probe: dict[str, Any]) -> str:
 
 def build_cpu_plan(suites: set[str], max_examples: int = 25) -> list[dict[str, Any]]:
     cases: list[dict[str, Any]] = []
-    if "exp1" in suites:
+    if "exp1" in suites or "exp1c" in suites:
         cases.append(
             {
                 "case_id": "exp1c_cpu_state_machines",
@@ -60,6 +66,20 @@ def build_cpu_plan(suites: set[str], max_examples: int = 25) -> list[dict[str, A
                     str(max_examples),
                 ),
                 "timeout_s": 180,
+                "env": {},
+            }
+        )
+    if "exp1" in suites or "exp1d" in suites or "exp1b_tiering" in suites:
+        cases.append(
+            {
+                "case_id": "exp1d_tiering_stateful_sm",
+                "suite": "exp1_kv_offload",
+                "command": python_module_cmd(
+                    "hunt.r2.layer3_suites.exp1d_tiering_stateful",
+                    "--max-examples",
+                    str(max(max_examples, 50)),
+                ),
+                "timeout_s": 240,
                 "env": {},
             }
         )
@@ -79,7 +99,7 @@ def build_cpu_plan(suites: set[str], max_examples: int = 25) -> list[dict[str, A
                 "env": {},
             }
         )
-    if "exp3" in suites:
+    if "exp3" in suites or "exp3c" in suites or "exp3b" in suites:
         cases.append(
             {
                 "case_id": "exp3c_cpu_contract_scan",
@@ -105,10 +125,28 @@ def build_plan(
     plan: list[dict[str, Any]] = []
     if "exp1" in suites:
         plan.extend(build_exp1_gpu_plan(profile))
-    if "exp2" in suites:
+    elif "exp1b_tiering" in suites:
+        plan.extend(build_exp1b_tiering_plan(profile))
+    if "exp2" in suites or "exp2b" in suites:
         plan.extend(build_exp2_gpu_plan(profile))
     if "exp3" in suites:
         plan.extend(build_exp3_gpu_plan(profile))
+    elif "exp3b" in suites:
+        plan.extend(build_exp3b_l4_plan())
+    elif "exp3c" in suites:
+        plan.append(
+            {
+                "case_id": "exp3c_cpu_contract_scan",
+                "suite": "exp3_arch_blindspot",
+                "command": python_module_cmd(
+                    "hunt.r2.layer3_suites.exp3_arch_blindspot",
+                    "--mode",
+                    "exp3c",
+                ),
+                "timeout_s": 180,
+                "env": {},
+            }
+        )
     return plan
 
 

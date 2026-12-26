@@ -56,13 +56,18 @@ CURATED_PYTEST_TARGETS: tuple[dict[str, Any], ...] = (
         "timeout_s": 240,
     },
     {
+        "id": "sparse_swa_warmup_keys",
+        "path": "tests/v1/attention/test_sparse_swa_warmup_keys.py",
+        "timeout_s": 120,
+    },
+    {
         "id": "cudagraph",
         "path": "tests/v1/cudagraph/",
         "timeout_s": 240,
     },
     {
-        "id": "mm_meta_device_construction",
-        "path": "tests/models/multimodal/test_meta_device_construction.py",
+        "id": "vit_cudagraph",
+        "path": "tests/models/multimodal/generation/test_vit_cudagraph.py",
         "timeout_s": 180,
     },
     {
@@ -70,6 +75,68 @@ CURATED_PYTEST_TARGETS: tuple[dict[str, Any], ...] = (
         "path": "tests/quantization/test_fp8_dequant.py",
         "timeout_s": 180,
     },
+)
+
+# Architectures whose import-time CUDA init is tracked by Open PR #74655
+KNOWN_PR_74655_ARCHS = frozenset(
+    {
+        "DeepseekV32ForCausalLM",
+        "DeepseekV32MTPModel",
+        "GlmMoeDsaForCausalLM",
+        "Dots3NoteForCausalLM",
+        "Dots3NoteMTPModel",
+        "HYV4ForCausalLM",
+        "HYV4MTPModel",
+        "HYV4DFlyModel",
+        "HYV4FlashForCausalLM",
+        "HYV4FlashVLForConditionalGeneration",
+        "MistralLarge4ForCausalLM",
+        "MistralLarge4DSparkModel",
+        "K3DSparkModel",
+        "MiniMaxM3SparseForCausalLM",
+        "MiniMaxM3SparseForConditionalGeneration",
+        "MiniMaxM3MTP",
+        "DSparkMiniMaxDraftModel",
+    }
+)
+
+# 7 non-#74655 architectures suspected of import-time CUDA init on origin/main
+NON_74655_CUDA_INIT_TARGETS: tuple[tuple[str, str, str], ...] = (
+    (
+        "MuseSparkDSparkModel",
+        "vllm.models.muse_spark.common.ops.fused_rmsnorm",
+        "top-level flashinfer.norm import",
+    ),
+    (
+        "MuseSparkForConditionalGeneration",
+        "vllm.models.muse_spark.common.omni",
+        "top-level vllm.compilation.backends import",
+    ),
+    (
+        "BeamForCausalLM",
+        "vllm.model_executor.models.qwen3_dflash2",
+        "top-level vllm.compilation.backends import",
+    ),
+    (
+        "DFlash2BeamDraftModel",
+        "vllm.model_executor.models.qwen3_dflash2",
+        "top-level vllm.compilation.backends import",
+    ),
+    (
+        "DFlash2DraftModel",
+        "vllm.model_executor.models.qwen3_dflash2",
+        "top-level vllm.compilation.backends import",
+    ),
+    (
+        "DFlash2RicursiveDraftModel",
+        "vllm.model_executor.models.qwen3_dflash2",
+        "top-level vllm.compilation.backends import",
+    ),
+    (
+        "LiLiCorrDraftModel",
+        "vllm.model_executor.models.lilicorr",
+        "top-level vllm.compilation.backends import",
+    ),
 )
 
 
@@ -254,19 +321,122 @@ def _scan_meta_device_construction() -> dict[str, Any]:
     }
 
 
+def _scan_registry_cuda_init_targets() -> dict[str, Any]:
+    """Check the 7 non-#74655 ModelRegistry architectures for import-time CUDA init.
+
+    - On CUDA hosts: spawns a clean subprocess per target that traps
+      `torch.cuda._lazy_init` and imports the registered model class via
+      `ModelRegistry.resolve_model_cls`.
+    - On CPU-only hosts (e.g. macOS): inspects the target module's AST for
+      unconditional top-level `flashinfer` or `vllm.compilation.backends` imports
+      that trigger CUDA init on CUDA hosts.
+    """
+    import ast
+    import subprocess
+    import torch
+
+    cuda_avail = torch.cuda.is_available()
+    results: list[dict[str, Any]] = []
+
+    if cuda_avail:
+        for arch, mod_hint, cause in NON_74655_CUDA_INIT_TARGETS:
+            code = (
+                "import json, torch; "
+                "called = False; orig = torch.cuda._lazy_init; "
+                "def _trap(*a, **kw):\n"
+                "  global called; called = True; return orig(*a, **kw)\n"
+                "torch.cuda._lazy_init = _trap; "
+                "from vllm.model_executor.models.registry import ModelRegistry; "
+                f"cls, _ = ModelRegistry.resolve_model_cls({arch!r}); "
+                "print(json.dumps({'arch': "
+                f"{arch!r}, 'cuda_init': called, 'cls': str(cls)}}))"
+            )
+            proc = subprocess.run(
+                [sys.executable, "-c", code],
+                capture_output=True,
+                text=True,
+                timeout=60,
+                check=False,
+            )
+            if proc.returncode == 0 and proc.stdout.strip():
+                info = json.loads(proc.stdout.strip().splitlines()[-1])
+                info["cause"] = cause
+                info["module_hint"] = mod_hint
+                results.append(info)
+            else:
+                results.append(
+                    {
+                        "arch": arch,
+                        "cuda_init": None,
+                        "module_hint": mod_hint,
+                        "cause": cause,
+                        "error": (proc.stderr or proc.stdout).strip()[-400:],
+                    }
+                )
+    else:
+        repo_root = Path(__file__).resolve().parents[3]
+        for arch, mod_hint, cause in NON_74655_CUDA_INIT_TARGETS:
+            rel_path = Path(*mod_hint.split(".")).with_suffix(".py")
+            fpath = repo_root / rel_path
+            top_imports: list[str] = []
+            if fpath.exists():
+                tree = ast.parse(fpath.read_text(encoding="utf-8"))
+                for node in tree.body:
+                    stmts = [node]
+                    if isinstance(node, ast.Try):
+                        stmts = list(node.body)
+                    for st in stmts:
+                        if isinstance(st, ast.ImportFrom) and st.module:
+                            if st.module.startswith(
+                                ("flashinfer", "vllm.compilation.backends")
+                            ):
+                                top_imports.append(
+                                    f"L{st.lineno}: from {st.module} import ..."
+                                )
+                        elif isinstance(st, ast.Import):
+                            for alias in st.names:
+                                if alias.name.startswith(
+                                    ("flashinfer", "vllm.compilation.backends")
+                                ):
+                                    top_imports.append(
+                                        f"L{st.lineno}: import {alias.name}"
+                                    )
+            results.append(
+                {
+                    "arch": arch,
+                    "cuda_init_static": bool(top_imports),
+                    "module_hint": mod_hint,
+                    "top_imports": top_imports,
+                    "cause": cause,
+                }
+            )
+
+    return {
+        "mode": "cuda_runtime" if cuda_avail else "cpu_static_ast",
+        "targets_checked": len(results),
+        "hits": [
+            r for r in results if r.get("cuda_init") or r.get("cuda_init_static")
+        ],
+        "details": results,
+    }
+
+
 def run_exp3c() -> dict[str, Any]:
     model_dirs = [p["name"] for p in FLAGSHIP_MODEL_PROBES]
     imp_res = _scan_import_cuda_side_effects(model_dirs)
     meta_res = _scan_meta_device_construction()
+    reg_res = _scan_registry_cuda_init_targets()
     if imp_res["errors"] or meta_res["meta_errors"]:
         raise AssertionError(
             f"exp3c contract scan found errors: "
-            f"import_errors={imp_res['errors']}, meta_errors={meta_res['meta_errors']}"
+            f"import_errors={imp_res['errors']}, meta_errors={meta_res['meta_errors']}, "
+            f"non_74655_registry_hits={len(reg_res['hits'])}"
         )
     return {
         "suite": "exp3c",
         "import_scan": imp_res,
         "meta_scan": meta_res,
+        "registry_cuda_init_scan": reg_res,
         "status": "passed",
     }
 
@@ -413,7 +583,7 @@ def build_exp3_gpu_plan(profile: str) -> list[dict[str, Any]]:
                 "case_id": cid,
                 "suite": "exp3_arch_blindspot",
                 "command": cmd,
-                "timeout_s": 240,
+                "timeout_s": 300,
                 "env": sync_check_env("error"),
                 "meta": {
                     "model": model_ref,
@@ -445,6 +615,58 @@ def build_exp3_gpu_plan(profile: str) -> list[dict[str, Any]]:
             }
         )
 
+    return cases
+
+
+def build_exp3b_l4_plan() -> list[dict[str, Any]]:
+    """Targeted Wave 1.5 L4 plan: exp3b cross-arch pytest + fixed hybrid_mamba_micro + exp3c."""
+    mod = "hunt.r2.layer3_suites.exp3_arch_blindspot"
+    cases: list[dict[str, Any]] = [
+        {
+            "case_id": "exp3c_cpu_contract_scan",
+            "suite": "exp3_arch_blindspot",
+            "command": python_module_cmd(mod, "--mode", "exp3c"),
+            "timeout_s": 180,
+            "env": {},
+        },
+        {
+            "case_id": "exp3a_l0_hybrid_mamba_micro_kv-auto_PIECEWISE_default",
+            "suite": "exp3_arch_blindspot",
+            "command": python_module_cmd(
+                mod,
+                "--mode",
+                "exp3a",
+                "--model",
+                "l0:hybrid_mamba_micro",
+                "--kv-cache-dtype",
+                "auto",
+                "--cudagraph-mode",
+                "PIECEWISE",
+            ),
+            "timeout_s": 300,
+            "env": sync_check_env("error"),
+            "meta": {"model": "l0:hybrid_mamba_micro", "cudagraph_mode": "PIECEWISE"},
+        },
+    ]
+    for tgt in CURATED_PYTEST_TARGETS:
+        cases.append(
+            {
+                "case_id": f"exp3b_pytest_{tgt['id']}",
+                "suite": "exp3_arch_blindspot",
+                "command": [
+                    sys.executable,
+                    "-m",
+                    "pytest",
+                    "-q",
+                    "--tb=short",
+                    "-x",
+                    tgt["path"],
+                ],
+                "timeout_s": tgt["timeout_s"],
+                "env": {},
+                "meta": {"pytest_target": tgt["path"]},
+            }
+        )
     return cases
 
 

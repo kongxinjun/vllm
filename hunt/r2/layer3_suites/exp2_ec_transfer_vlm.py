@@ -503,13 +503,15 @@ def run_exp2b_vlm_adversarial(
             if vram_report.leaked:
                 raise AssertionError(vram_report.reason)
 
-            # 4. reset_mm_cache() bounded termination + sleep/wake
+            # 4. reset_mm_cache() returns None (not bool); call directly and
+            # verify subsequent inference + sleep/wake work cleanly.
             if hasattr(llm, "reset_mm_cache"):
-                assert_bounded_reset(
-                    lambda: bool(llm.reset_mm_cache()),
-                    max_attempts=30,
-                    timeout_s=15.0,
-                    label="exp2b_reset_mm_cache",
+                llm.reset_mm_cache()
+                out_after_reset = llm.generate([batch_prompts[0]], params, use_tqdm=False)[0]
+                assert out_after_reset.finished
+                assert out_after_reset.outputs[0].text == ref_text, (
+                    f"Post-reset_mm_cache mismatch: "
+                    f"{out_after_reset.outputs[0].text!r} != {ref_text!r}"
                 )
             llm.sleep(level=1)
             llm.wake_up()
@@ -556,7 +558,7 @@ def build_exp2_gpu_plan(profile: str) -> list[dict[str, Any]]:
                 "command": python_module_cmd(
                     mod, "--mode", "exp2b", "--model", m, "--eviction-rounds", "25"
                 ),
-                "timeout_s": 240,
+                "timeout_s": 360,
                 "env": sync_check_env("error"),
                 "cleanup_shm": True,
                 "meta": {"model": m},

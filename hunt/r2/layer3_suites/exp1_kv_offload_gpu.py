@@ -86,8 +86,8 @@ def _run_exp1c_async_lookup_sm(max_examples: int = 30) -> dict[str, Any]:
         @rule(k=st.sampled_from(keys_pool), r=st.sampled_from(reqs_pool))
         def do_lookup(self, k, r) -> None:
             self.active_reqs.add(r)
-            res = self.mgr.lookup(k, ReqContext(req_id=r))
-            assert res in (True, False, None)
+            res_list = self.mgr.lookup([k], ReqContext(req_id=r))
+            assert len(res_list) == 1 and res_list[0] in (True, False, None)
 
         @rule()
         def do_flush(self) -> None:
@@ -265,7 +265,7 @@ def _run_exp1c_backpressure_and_fs_sm(max_examples: int = 25) -> dict[str, Any]:
                 keys[:3], [0, 1, 2], ctx, trigger=StoreTrigger.ON_COMPUTE
             )
             assert out is not None and len(out.keys_to_store) == 3
-            assert fs_mgr.lookup(keys[0], ctx) is LookupResult.HIT_PENDING
+            assert fs_mgr.lookup([keys[0]], ctx)[0] is LookupResult.HIT_PENDING
 
             # Complete store: first 2 succeed, 3rd fails
             res = fs_mgr.on_step_end(
@@ -289,7 +289,7 @@ def _run_exp1c_backpressure_and_fs_sm(max_examples: int = 25) -> dict[str, Any]:
                 )
             )
             assert len(res.events) == 1
-            assert fs_mgr.lookup(keys[0], ctx) is LookupResult.HIT
+            assert fs_mgr.lookup([keys[0]], ctx)[0] is LookupResult.HIT
             assert keys[2] not in fs_mgr._index
             assert keys[2] not in fs_mgr._storing
 
@@ -392,7 +392,7 @@ def _run_exp1c_tiering_cpu_sm(max_examples: int = 25) -> dict[str, Any]:
             k, ctx = self.in_flight_writes.popitem()
             self.mgr.complete_write([k], {k: 0}, ctx, success=success)
             if not success:
-                assert self.mgr.lookup(k, ctx) is LookupResult.MISS
+                assert self.mgr.lookup([k], ctx)[0] is LookupResult.MISS
 
         @rule()
         def defer_write(self) -> None:
@@ -413,7 +413,7 @@ def _run_exp1c_tiering_cpu_sm(max_examples: int = 25) -> dict[str, Any]:
         @rule(k=st.sampled_from(keys_pool), r=st.sampled_from(reqs_pool))
         def read_if_hit(self, k, r) -> None:
             ctx = ReqContext(req_id=r)
-            if self.mgr.lookup(k, ctx) is LookupResult.HIT:
+            if self.mgr.lookup([k], ctx)[0] is LookupResult.HIT:
                 self.mgr.prepare_read([k], ctx)
                 self.pinned_reads.append((k, ctx))
 
@@ -710,12 +710,25 @@ def run_exp1b_single_case(
                         {
                             "type": "fs",
                             "root_dir": str(fs_root),
-                            "capacity_bytes": 512 << 20,
+                            "n_read_threads": 4,
+                            "n_write_threads": 4,
                         }
                     ],
                 },
             )
         elif connector_kind == "fs_direct":
+            if not Path("/dev/nvidia-fs").exists():
+                print(
+                    json.dumps(
+                        {
+                            "suite": "exp1b",
+                            "connector": "fs_direct",
+                            "status": "env_skipped",
+                            "reason": "/dev/nvidia-fs absent (GDS unavailable on this host)",
+                        }
+                    )
+                )
+                sys.exit(5)
             kv_cfg = KVTransferConfig(
                 kv_connector="OffloadingConnector",
                 kv_role="kv_both",
@@ -933,12 +946,13 @@ def build_exp1_gpu_plan(profile: str) -> list[dict[str, Any]]:
             cmd.append("--batch-invariant")
         env = sync_check_env("error")
         env.update(kv_copy_fidelity_env(batch_invariant=bi))
+        timeout_s = 360 if "granite-4.0-h-tiny" in model_ref else 240
         cases.append(
             {
                 "case_id": cid,
                 "suite": "exp1_kv_offload",
                 "command": cmd,
-                "timeout_s": 240,
+                "timeout_s": timeout_s,
                 "env": env,
                 "meta": {
                     "model": model_ref,
@@ -946,6 +960,79 @@ def build_exp1_gpu_plan(profile: str) -> list[dict[str, Any]]:
                     "blocks_per_chunk": bpc,
                     "async_scheduling": async_s,
                 },
+            }
+        )
+    return cases
+
+
+def build_exp1b_tiering_plan(profile: str) -> list[dict[str, Any]]:
+    """Targeted Wave 1.5 A100 plan: fixed Tiering FS + SimpleCPU + Granite 7B."""
+    mod = "hunt.r2.layer3_suites.exp1_kv_offload_gpu"
+    tiering_matrix = [
+        ("l0:llama4_micro", "tiering_fs", 1, True, "lru", True, False),
+        ("l0:gemma3_micro", "tiering_fs", 2, True, "arc", True, False),
+        ("Qwen/Qwen3.5-0.8B", "tiering_fs", 1, True, "lru", True, False),
+    ]
+    if profile == "a100":
+        tiering_matrix.extend(
+            [
+                ("ibm-granite/granite-4.0-h-tiny", "cpu", 1, True, "arc", False, False),
+                (
+                    "ibm-granite/granite-4.0-h-tiny",
+                    "tiering_fs",
+                    2,
+                    True,
+                    "lru",
+                    True,
+                    False,
+                ),
+            ]
+        )
+    cases: list[dict[str, Any]] = [
+        {
+            "case_id": "exp1d_tiering_stateful_sm",
+            "suite": "exp1_kv_offload",
+            "command": python_module_cmd(
+                "hunt.r2.layer3_suites.exp1d_tiering_stateful",
+                "--max-examples",
+                "60",
+            ),
+            "timeout_s": 180,
+            "env": {},
+        }
+    ]
+    for model_ref, conn, bpc, async_s, pol, fault_fs, bi in tiering_matrix:
+        safe_m = model_ref.replace("/", "_").replace(":", "_")
+        cid = f"exp1b_{conn}_{safe_m}_bpc{bpc}_async{int(async_s)}_{pol}"
+        cmd = python_module_cmd(
+            mod,
+            "--mode",
+            "exp1b",
+            "--model",
+            model_ref,
+            "--connector",
+            conn,
+            "--blocks-per-chunk",
+            str(bpc),
+            "--eviction-policy",
+            pol,
+        )
+        if async_s:
+            cmd.append("--async-scheduling")
+        if fault_fs:
+            cmd.append("--fault-inject-fs")
+        if bi:
+            cmd.append("--batch-invariant")
+        env = sync_check_env("error")
+        env.update(kv_copy_fidelity_env(batch_invariant=bi))
+        cases.append(
+            {
+                "case_id": cid,
+                "suite": "exp1_kv_offload",
+                "command": cmd,
+                "timeout_s": 360 if "granite-4.0-h-tiny" in model_ref else 240,
+                "env": env,
+                "meta": {"model": model_ref, "connector": conn},
             }
         )
     return cases

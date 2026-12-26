@@ -1,8 +1,8 @@
 {
-  "generated_at": "2026-12-25T08:51:29.606615+00:00",
+  "generated_at": "2026-12-26T05:21:36.938298+00:00",
   "repo": "vllm-project/vllm",
-  "total_indexed": 120,
-  "open_count": 57,
+  "total_indexed": 109,
+  "open_count": 66,
   "seeded_avoid_prs": [
     77520,
     77611,
@@ -12,7 +12,7 @@
   "entries": [
     {
       "number": 77739,
-      "state": "OPEN",
+      "state": "MERGED",
       "title": "[Metrics][EC] Honor collect_stats across ECCPU and ECTiering scheduler and worker",
       "subsystems": [
         "ec_transfer",
@@ -73,7 +73,7 @@
     },
     {
       "number": 77611,
-      "state": "OPEN",
+      "state": "MERGED",
       "title": "[Bugfix][EC Connector] Skip items that bypass the encoder on the producer",
       "subsystems": [
         "ec_transfer"
@@ -156,8 +156,968 @@
       "avoid_reason": "EC connector subpackage refactor (mooncake/example/factory.py); merged on origin/main"
     },
     {
-      "number": 77795,
+      "number": 78003,
       "state": "OPEN",
+      "title": "[Bugfix][RL][DSv4] Replace torch.cat shared-expert padding with fill_on_reload",
+      "subsystems": [
+        "vllm_models"
+      ],
+      "model_dirs": [
+        "deepseek_v4",
+        "deepseek_v41"
+      ],
+      "files": [
+        "vllm/models/deepseek_v4/common/shared_expert_loader.py",
+        "vllm/models/deepseek_v4/nvidia/dspark.py",
+        "vllm/models/deepseek_v4/nvidia/model.py",
+        "vllm/models/deepseek_v4/nvidia/mtp.py",
+        "vllm/models/deepseek_v41/amd/dspark.py",
+        "vllm/models/deepseek_v41/amd/model.py",
+        "vllm/models/deepseek_v41/nvidia/dspark.py",
+        "vllm/models/deepseek_v41/nvidia/model.py"
+      ],
+      "symbols": [
+        "Bugfix",
+        "DSv4",
+        "Replace",
+        "dspark",
+        "fill_on_reload",
+        "model",
+        "mtp",
+        "shared_expert_loader"
+      ],
+      "seeded_avoid": false,
+      "avoid_reason": null
+    },
+    {
+      "number": 78001,
+      "state": "OPEN",
+      "title": "[Bugfix][RL][DSv4] Only record loaded_params when EP rank writes expert shard",
+      "subsystems": [
+        "vllm_models"
+      ],
+      "model_dirs": [
+        "deepseek_v4",
+        "deepseek_v41"
+      ],
+      "files": [
+        "vllm/models/deepseek_v4/amd/model.py",
+        "vllm/models/deepseek_v4/cpu/model.py",
+        "vllm/models/deepseek_v4/nvidia/model.py",
+        "vllm/models/deepseek_v4/xpu/model.py",
+        "vllm/models/deepseek_v41/amd/model.py",
+        "vllm/models/deepseek_v41/nvidia/model.py"
+      ],
+      "symbols": [
+        "Bugfix",
+        "DSv4",
+        "Only",
+        "loaded_params",
+        "model"
+      ],
+      "seeded_avoid": false,
+      "avoid_reason": null
+    },
+    {
+      "number": 77998,
+      "state": "OPEN",
+      "title": "[KV Offload] Backfill divergent local hybrid hits from the offloading connector",
+      "subsystems": [
+        "kv_offload"
+      ],
+      "model_dirs": [],
+      "files": [
+        "docs/features/kv_offloading_usage.md",
+        "tests/v1/core/test_scheduler.py",
+        "tests/v1/kv_connector/unit/offloading_connector/test_scheduler.py",
+        "tests/v1/kv_connector/unit/test_multi_connector.py",
+        "tests/v1/kv_connector/unit/utils.py",
+        "vllm/distributed/kv_transfer/kv_connector/v1/base.py",
+        "vllm/distributed/kv_transfer/kv_connector/v1/multi_connector.py",
+        "vllm/distributed/kv_transfer/kv_connector/v1/offloading/scheduler.py",
+        "vllm/distributed/kv_transfer/kv_connector/v1/offloading/state.py",
+        "vllm/distributed/kv_transfer/kv_connector/v1/offloading_connector.py",
+        "vllm/v1/core/sched/scheduler.py"
+      ],
+      "symbols": [
+        "Backfill",
+        "Offload",
+        "kv_offloading_usage",
+        "multi_connector",
+        "offloading_connector",
+        "scheduler",
+        "state",
+        "test_multi_connector",
+        "test_scheduler"
+      ],
+      "seeded_avoid": false,
+      "avoid_reason": null
+    },
+    {
+      "number": 77996,
+      "state": "OPEN",
+      "title": "[KV Offload] Bound the wait for pending KV by the time to prefill it",
+      "subsystems": [
+        "kv_offload"
+      ],
+      "model_dirs": [],
+      "files": [
+        "docs/features/kv_offloading_usage.md",
+        "tests/v1/kv_connector/unit/offloading_connector/test_config.py",
+        "tests/v1/kv_connector/unit/offloading_connector/test_tiering_promotions.py",
+        "vllm/distributed/kv_transfer/kv_connector/v1/offloading/config.py",
+        "vllm/distributed/kv_transfer/kv_connector/v1/offloading/scheduler.py",
+        "vllm/distributed/kv_transfer/kv_connector/v1/offloading/state.py"
+      ],
+      "symbols": [
+        "Bound",
+        "Offload",
+        "kv_offloading_usage",
+        "scheduler",
+        "state",
+        "test_config",
+        "test_tiering_promotions"
+      ],
+      "seeded_avoid": false,
+      "avoid_reason": null
+    },
+    {
+      "number": 77984,
+      "state": "OPEN",
+      "title": "[Bugfix][KV Offload] Reuse chunked-local prefix when tail chunks miss",
+      "subsystems": [
+        "kv_offload"
+      ],
+      "model_dirs": [],
+      "files": [
+        "tests/v1/kv_connector/unit/offloading_connector/test_scheduler.py",
+        "vllm/distributed/kv_transfer/kv_connector/v1/offloading/scheduler.py"
+      ],
+      "symbols": [
+        "Bugfix",
+        "Offload",
+        "Reuse",
+        "scheduler",
+        "test_scheduler"
+      ],
+      "seeded_avoid": false,
+      "avoid_reason": null
+    },
+    {
+      "number": 77973,
+      "state": "OPEN",
+      "title": "[Bugfix][KV Offload] Reject sync_load_budget_bytes for specs that don't support it",
+      "subsystems": [
+        "kv_offload"
+      ],
+      "model_dirs": [],
+      "files": [
+        "docs/features/kv_offloading_usage.md",
+        "tests/v1/kv_connector/unit/test_offloading_connector.py",
+        "tests/v1/kv_offload/fs/test_fs_spec.py",
+        "vllm/v1/kv_offload/base.py",
+        "vllm/v1/kv_offload/fs/spec.py"
+      ],
+      "symbols": [
+        "Bugfix",
+        "Offload",
+        "Reject",
+        "kv_offloading_usage",
+        "spec",
+        "sync_load_budget_bytes",
+        "test_fs_spec",
+        "test_offloading_connector"
+      ],
+      "seeded_avoid": false,
+      "avoid_reason": null
+    },
+    {
+      "number": 77968,
+      "state": "OPEN",
+      "title": "[Bugfix][RL][ROCm] Refill amd_kernels handles and derived tensors in place on direct reload",
+      "subsystems": [
+        "vllm_models"
+      ],
+      "model_dirs": [
+        "deepseek_v41",
+        "ergo",
+        "minimax_m3"
+      ],
+      "files": [
+        "vllm/model_executor/utils.py",
+        "vllm/models/deepseek_v41/amd/akr_attn.py",
+        "vllm/models/deepseek_v41/amd/akr_draft.py",
+        "vllm/models/deepseek_v41/amd/akr_experts.py",
+        "vllm/models/deepseek_v41/amd/akr_hooks.py",
+        "vllm/models/deepseek_v41/amd/akr_indexer.py",
+        "vllm/models/deepseek_v41/amd/akr_mhc.py",
+        "vllm/models/deepseek_v41/amd/akr_mla.py",
+        "vllm/models/deepseek_v41/amd/akr_moe.py",
+        "vllm/models/deepseek_v41/amd/akr_routes.py",
+        "vllm/models/deepseek_v41/amd/rocm.py",
+        "vllm/models/ergo/amd/moe.py",
+        "vllm/models/ergo/amd/ops/moe.py",
+        "vllm/models/minimax_m3/amd/akr_moe.py",
+        "vllm/models/minimax_m3/amd/model.py"
+      ],
+      "symbols": [
+        "Bugfix",
+        "ROCm",
+        "Refill",
+        "akr_attn",
+        "akr_draft",
+        "akr_experts",
+        "akr_hooks",
+        "akr_indexer",
+        "akr_mhc",
+        "akr_mla",
+        "akr_moe",
+        "akr_routes",
+        "amd_kernels",
+        "model",
+        "moe"
+      ],
+      "seeded_avoid": false,
+      "avoid_reason": null
+    },
+    {
+      "number": 77956,
+      "state": "OPEN",
+      "title": "[Bugfix][Multimodal] Fix encoder crashes when weights are offloaded without UVA",
+      "subsystems": [
+        "vllm_models"
+      ],
+      "model_dirs": [
+        "deepseek_v4",
+        "dots3_note",
+        "hy_v4",
+        "mistral",
+        "muse_spark",
+        "nemotron_shortcut"
+      ],
+      "files": [
+        "tests/basic_correctness/cpu_offload/test_cpu_offload.py",
+        "vllm/model_executor/models/audioflamingo3.py",
+        "vllm/model_executor/models/deepseek_vl2.py",
+        "vllm/model_executor/models/gemma4_mm.py",
+        "vllm/model_executor/models/granite4_vision.py",
+        "vllm/model_executor/models/mimo_audio.py",
+        "vllm/model_executor/models/mimo_v2_omni.py",
+        "vllm/model_executor/models/minicpmo.py",
+        "vllm/model_executor/models/minicpmv.py",
+        "vllm/model_executor/models/minicpmv4_6.py",
+        "vllm/model_executor/models/moondream3.py",
+        "vllm/model_executor/models/nano_nemotron_vl.py",
+        "vllm/model_executor/models/nemotron3_5_transcribe_audio.py",
+        "vllm/model_executor/models/paddleocr_vl.py",
+        "vllm/model_executor/models/qwen_audio_jev.py"
+      ],
+      "symbols": [
+        "Bugfix",
+        "Multimodal",
+        "audioflamingo3",
+        "deepseek_vl2",
+        "gemma4_mm",
+        "granite4_vision",
+        "mimo_audio",
+        "mimo_v2_omni",
+        "minicpmo",
+        "minicpmv",
+        "minicpmv4_6",
+        "model",
+        "moondream3",
+        "multimodal",
+        "nano_nemotron_vl"
+      ],
+      "seeded_avoid": false,
+      "avoid_reason": null
+    },
+    {
+      "number": 77945,
+      "state": "OPEN",
+      "title": "[Bugfix][KV Offload] Load the stored part of a chunked-local prefix",
+      "subsystems": [
+        "kv_offload"
+      ],
+      "model_dirs": [],
+      "files": [
+        "tests/v1/kv_connector/unit/offloading_connector/test_scheduler.py",
+        "vllm/distributed/kv_transfer/kv_connector/v1/offloading/scheduler.py"
+      ],
+      "symbols": [
+        "Bugfix",
+        "Load",
+        "Offload",
+        "scheduler",
+        "test_scheduler"
+      ],
+      "seeded_avoid": false,
+      "avoid_reason": null
+    },
+    {
+      "number": 77938,
+      "state": "OPEN",
+      "title": "[KV Offload][Test] Check the lookup walk against a brute-force search",
+      "subsystems": [
+        "kv_offload"
+      ],
+      "model_dirs": [],
+      "files": [
+        "tests/v1/kv_connector/unit/offloading_connector/test_lookup_oracle.py"
+      ],
+      "symbols": [
+        "Check",
+        "Offload",
+        "test_lookup_oracle"
+      ],
+      "seeded_avoid": false,
+      "avoid_reason": null
+    },
+    {
+      "number": 77936,
+      "state": "OPEN",
+      "title": "[KV Offload] Bound the cpu.retain leases of one request",
+      "subsystems": [
+        "kv_offload"
+      ],
+      "model_dirs": [],
+      "files": [
+        "docs/features/kv_offloading_usage.md",
+        "tests/v1/kv_offload/cpu/test_retention.py",
+        "vllm/v1/kv_offload/cpu/hints.py"
+      ],
+      "symbols": [
+        "Bound",
+        "Offload",
+        "hints",
+        "kv_offloading_usage",
+        "test_retention"
+      ],
+      "seeded_avoid": false,
+      "avoid_reason": null
+    },
+    {
+      "number": 77932,
+      "state": "OPEN",
+      "title": "[Docs][KV Offload] Say when to send the CPU cache hints",
+      "subsystems": [
+        "kv_offload"
+      ],
+      "model_dirs": [],
+      "files": [
+        "docs/features/kv_offloading_usage.md",
+        "tests/v1/kv_offload/tiering/test_tiering_offloading.py"
+      ],
+      "symbols": [
+        "Docs",
+        "Offload",
+        "kv_offloading_usage",
+        "test_tiering_offloading"
+      ],
+      "seeded_avoid": false,
+      "avoid_reason": null
+    },
+    {
+      "number": 77927,
+      "state": "OPEN",
+      "title": "[KV Offload] Retain a request's chunks while it runs",
+      "subsystems": [
+        "kv_offload"
+      ],
+      "model_dirs": [],
+      "files": [
+        "docs/features/kv_offloading_usage.md",
+        "rust/src/metrics/src/scheduler/kv_connector/offloading.rs",
+        "tests/v1/kv_offload/cpu/test_retention.py",
+        "vllm/v1/kv_offload/ARCHITECTURE.md",
+        "vllm/v1/kv_offload/cpu/manager.py",
+        "vllm/v1/kv_offload/cpu/policies/base.py",
+        "vllm/v1/kv_offload/cpu/retention.py",
+        "vllm/v1/kv_offload/cpu/spec.py"
+      ],
+      "symbols": [
+        "ARCHITECTURE",
+        "Offload",
+        "Retain",
+        "kv_offloading_usage",
+        "manager",
+        "offloading",
+        "retention",
+        "spec",
+        "test_retention"
+      ],
+      "seeded_avoid": false,
+      "avoid_reason": null
+    },
+    {
+      "number": 77922,
+      "state": "OPEN",
+      "title": "[Bugfix][Offloader] Update CPU backing storage and refresh prefetch buffers on weight reload",
+      "subsystems": [
+        "kv_offload"
+      ],
+      "model_dirs": [],
+      "files": [
+        "tests/model_executor/offloader/test_prefetch.py",
+        "vllm/model_executor/model_loader/reload/inplace.py",
+        "vllm/model_executor/model_loader/reload/layerwise.py",
+        "vllm/model_executor/offloader/base.py",
+        "vllm/model_executor/offloader/prefetch.py"
+      ],
+      "symbols": [
+        "Bugfix",
+        "Offloader",
+        "Update",
+        "inplace",
+        "layerwise",
+        "prefetch",
+        "test_prefetch"
+      ],
+      "seeded_avoid": false,
+      "avoid_reason": null
+    },
+    {
+      "number": 77921,
+      "state": "OPEN",
+      "title": "[ROCm][Perf][Qwen4Exp] Specialized decode (--monokernel) for Qwen3.8-Flash-Next at TP1 on MI350P",
+      "subsystems": [
+        "vllm_models"
+      ],
+      "model_dirs": [
+        "qwen4_exp"
+      ],
+      "files": [
+        ".buildkite/test_areas/monokernels.yaml",
+        "tests/models/qwen4_exp/amd_specialized_decode/__init__.py",
+        "tests/models/qwen4_exp/amd_specialized_decode/reference.py",
+        "tests/models/qwen4_exp/amd_specialized_decode/test_layers.py",
+        "tests/models/qwen4_exp/amd_specialized_decode/test_mono_gdn.py",
+        "tests/models/qwen4_exp/amd_specialized_decode/test_primitives.py",
+        "tests/models/qwen4_exp/amd_specialized_decode/test_stages.py",
+        "tests/models/qwen4_exp/test_tpsp.py",
+        "vllm/models/qwen4_exp/amd/model.py",
+        "vllm/models/qwen4_exp/amd/model_state.py",
+        "vllm/models/qwen4_exp/amd/ple_layer.py",
+        "vllm/models/qwen4_exp/amd/specialized_decode/README.md",
+        "vllm/models/qwen4_exp/amd/specialized_decode/__init__.py",
+        "vllm/models/qwen4_exp/amd/specialized_decode/hooks.py",
+        "vllm/models/qwen4_exp/amd/specialized_decode/runtime/__init__.py"
+      ],
+      "symbols": [
+        "Flash",
+        "MI350P",
+        "Next",
+        "Qwen3",
+        "Qwen4Exp",
+        "README",
+        "ROCm",
+        "Specialized",
+        "abi",
+        "attention",
+        "decode",
+        "exchange",
+        "gdn",
+        "grid",
+        "guards"
+      ],
+      "seeded_avoid": false,
+      "avoid_reason": null
+    },
+    {
+      "number": 77913,
+      "state": "OPEN",
+      "title": "[Bugfix][EC] Fix outbound Mooncake pushes on ec_both instances",
+      "subsystems": [
+        "ec_transfer"
+      ],
+      "model_dirs": [],
+      "files": [
+        "tests/v1/ec_connector/unit/test_mooncake_unscheduled_loads.py",
+        "vllm/distributed/ec_transfer/ec_connector/mooncake/memory.py",
+        "vllm/distributed/ec_transfer/ec_connector/mooncake/producer.py",
+        "vllm/distributed/ec_transfer/ec_connector/mooncake/scheduler.py",
+        "vllm/distributed/ec_transfer/ec_connector/mooncake/worker.py"
+      ],
+      "symbols": [
+        "Bugfix",
+        "Mooncake",
+        "ec_both",
+        "memory",
+        "producer",
+        "scheduler",
+        "test_mooncake_unscheduled_loads",
+        "worker"
+      ],
+      "seeded_avoid": false,
+      "avoid_reason": null
+    },
+    {
+      "number": 77910,
+      "state": "OPEN",
+      "title": "[Bugfix][KV Offload] Stop retrying a KVCR load that failed",
+      "subsystems": [
+        "kv_offload"
+      ],
+      "model_dirs": [],
+      "files": [
+        "tests/v1/kv_offload/tiering/test_kvcr_tier.py",
+        "vllm/v1/kv_offload/tiering/kvcr/manager.py"
+      ],
+      "symbols": [
+        "Bugfix",
+        "KVCR",
+        "Offload",
+        "Stop",
+        "manager",
+        "test_kvcr_tier"
+      ],
+      "seeded_avoid": false,
+      "avoid_reason": null
+    },
+    {
+      "number": 77909,
+      "state": "OPEN",
+      "title": "[Bugfix][KV Offload] Loop on partial preadv/pwritev in DiskBackend",
+      "subsystems": [
+        "simple_kv_offload"
+      ],
+      "model_dirs": [],
+      "files": [
+        "tests/v1/simple_kv_offload/test_worker.py",
+        "vllm/v1/simple_kv_offload/disk_backend.py"
+      ],
+      "symbols": [
+        "Bugfix",
+        "DiskBackend",
+        "Loop",
+        "Offload",
+        "disk_backend",
+        "test_worker"
+      ],
+      "seeded_avoid": false,
+      "avoid_reason": null
+    },
+    {
+      "number": 77906,
+      "state": "OPEN",
+      "title": "[KV Offload] Spill the window a preempted request resumes from",
+      "subsystems": [
+        "kv_offload"
+      ],
+      "model_dirs": [],
+      "files": [
+        "tests/v1/kv_connector/unit/offloading_connector/test_preemption_offload.py",
+        "vllm/distributed/kv_transfer/kv_connector/v1/offloading/store_triggers/candidates.py",
+        "vllm/distributed/kv_transfer/kv_connector/v1/offloading/store_triggers/on_preemption.py"
+      ],
+      "symbols": [
+        "Offload",
+        "Spill",
+        "candidates",
+        "on_preemption",
+        "test_preemption_offload"
+      ],
+      "seeded_avoid": false,
+      "avoid_reason": null
+    },
+    {
+      "number": 77900,
+      "state": "OPEN",
+      "title": "[Quantization][CUDA] Support fractional_q4 (Muse-Glimmer-1.5 INT4) via Humming",
+      "subsystems": [
+        "vllm_models"
+      ],
+      "model_dirs": [
+        "muse_glimmer"
+      ],
+      "files": [
+        "tests/quantization/test_fractional_q4.py",
+        "vllm/model_executor/layers/quantization/__init__.py",
+        "vllm/model_executor/layers/quantization/fractional_q4.py",
+        "vllm/models/muse_glimmer/common/model.py"
+      ],
+      "symbols": [
+        "CUDA",
+        "Glimmer",
+        "Humming",
+        "INT4",
+        "Muse",
+        "Quantization",
+        "Support",
+        "fractional_q4",
+        "model",
+        "test_fractional_q4"
+      ],
+      "seeded_avoid": false,
+      "avoid_reason": null
+    },
+    {
+      "number": 77891,
+      "state": "OPEN",
+      "title": "[Attention][PCP] Unify PCP local attention row capacity",
+      "subsystems": [
+        "vllm_models"
+      ],
+      "model_dirs": [
+        "deepseek_v41"
+      ],
+      "files": [
+        "tests/models/test_deepseek_v41_replay_batch.py",
+        "tests/v1/attention/test_sparse_swa_warmup_keys.py",
+        "tests/v1/cudagraph/test_cudagraph_manager.py",
+        "tests/v1/worker/test_gpu_pcp_manager.py",
+        "vllm/model_executor/layers/attention/sparse_mla_attention.py",
+        "vllm/models/deepseek_v41/nvidia/model_state.py",
+        "vllm/models/deepseek_v41/sparse_mla.py",
+        "vllm/v1/attention/backend.py",
+        "vllm/v1/attention/backends/mla/sparse_swa.py",
+        "vllm/v1/worker/gpu/pcp_manager.py",
+        "vllm/v1/worker/utils.py"
+      ],
+      "symbols": [
+        "Attention",
+        "Unify",
+        "backend",
+        "model_state",
+        "pcp_manager",
+        "sparse_mla",
+        "sparse_mla_attention",
+        "sparse_swa",
+        "test_cudagraph_manager",
+        "test_deepseek_v41_replay_batch",
+        "test_gpu_pcp_manager",
+        "test_sparse_swa_warmup_keys"
+      ],
+      "seeded_avoid": false,
+      "avoid_reason": null
+    },
+    {
+      "number": 77886,
+      "state": "OPEN",
+      "title": "[Bugfix][EC] Apply back-pressure when filesystem stores keep failing",
+      "subsystems": [
+        "ec_transfer"
+      ],
+      "model_dirs": [],
+      "files": [
+        "tests/v1/ec_connector/unit/tiering/test_filesystem.py",
+        "vllm/distributed/ec_transfer/ec_connector/tiering/filesystem.py"
+      ],
+      "symbols": [
+        "Apply",
+        "Bugfix",
+        "filesystem",
+        "test_filesystem"
+      ],
+      "seeded_avoid": false,
+      "avoid_reason": null
+    },
+    {
+      "number": 77861,
+      "state": "OPEN",
+      "title": "[Feature][Qwen4Exp] Enable TP for SM90 block-FP8 DeepGEMM MegaMoE",
+      "subsystems": [
+        "vllm_models"
+      ],
+      "model_dirs": [
+        "deepseek_v4",
+        "glm5next",
+        "kimi_k3",
+        "minimax_m3",
+        "qwen4_exp"
+      ],
+      "files": [
+        ".buildkite/test_areas/kernels.yaml",
+        "docs/serving/expert_parallel_deployment.md",
+        "tests/kernels/moe/test_deep_gemm_mega_moe.py",
+        "tests/models/glm5next/test_mega_moe.py",
+        "tests/models/qwen4_exp/test_mega_moe.py",
+        "vllm/model_executor/layers/fused_moe/deep_gemm_mega_moe.py",
+        "vllm/models/deepseek_v4/nvidia/model.py",
+        "vllm/models/glm5next/common/model.py",
+        "vllm/models/glm5next/common/mtp.py",
+        "vllm/models/glm5next/nvidia/mega_moe.py",
+        "vllm/models/kimi_k3/nvidia/model.py",
+        "vllm/models/minimax_m3/nvidia/model.py",
+        "vllm/models/qwen4_exp/nvidia/mega_moe.py",
+        "vllm/models/qwen4_exp/nvidia/model.py",
+        "vllm/models/qwen4_exp/nvidia/mtp.py"
+      ],
+      "symbols": [
+        "DeepGEMM",
+        "Enable",
+        "Feature",
+        "MegaMoE",
+        "Qwen4Exp",
+        "SM90",
+        "deep_gemm",
+        "deep_gemm_mega_moe",
+        "expert_parallel_deployment",
+        "kernels",
+        "mega_moe",
+        "model",
+        "mtp",
+        "test_deep_gemm_mega_moe",
+        "test_mega_moe"
+      ],
+      "seeded_avoid": false,
+      "avoid_reason": null
+    },
+    {
+      "number": 77846,
+      "state": "OPEN",
+      "title": "[Bugfix][DeepSeek-V4.1] Stabilize replicated Humming index projections on SM90",
+      "subsystems": [
+        "vllm_models"
+      ],
+      "model_dirs": [
+        "deepseek_v41"
+      ],
+      "files": [
+        "docs/features/batch_invariance.md",
+        "tests/models/deepseek_v41/nvidia/test_quantization.py",
+        "vllm/model_executor/kernels/linear/mxfp8/humming.py",
+        "vllm/models/deepseek_v41/attention.py"
+      ],
+      "symbols": [
+        "Bugfix",
+        "DeepSeek",
+        "Humming",
+        "SM90",
+        "Stabilize",
+        "attention",
+        "batch_invariance",
+        "humming",
+        "test_quantization"
+      ],
+      "seeded_avoid": false,
+      "avoid_reason": null
+    },
+    {
+      "number": 77831,
+      "state": "OPEN",
+      "title": "[Perf][HiSparse] Call finish_kv_update in DeepseekV32Attention to overlap prefill mirroring",
+      "subsystems": [
+        "vllm_models"
+      ],
+      "model_dirs": [
+        "deepseek_v32"
+      ],
+      "files": [
+        "tests/model_executor/layers/test_mla_short_prefill_indexer.py",
+        "tests/v1/worker/test_utils.py",
+        "vllm/models/deepseek_v32/attention.py"
+      ],
+      "symbols": [
+        "Call",
+        "DeepseekV32Attention",
+        "HiSparse",
+        "attention",
+        "finish_kv_update",
+        "test_mla_short_prefill_indexer",
+        "test_utils"
+      ],
+      "seeded_avoid": false,
+      "avoid_reason": null
+    },
+    {
+      "number": 77829,
+      "state": "OPEN",
+      "title": "[Metrics][EC] Add native Prometheus and logging metrics for ECMooncakeConnector",
+      "subsystems": [
+        "ec_transfer"
+      ],
+      "model_dirs": [],
+      "files": [
+        "docs/features/mooncake_ec_connector_usage.md",
+        "tests/v1/ec_connector/unit/test_mooncake_metrics.py",
+        "vllm/distributed/ec_transfer/ec_connector/mooncake/connector.py",
+        "vllm/distributed/ec_transfer/ec_connector/mooncake/metadata.py",
+        "vllm/distributed/ec_transfer/ec_connector/mooncake/metrics.py",
+        "vllm/distributed/ec_transfer/ec_connector/mooncake/scheduler.py",
+        "vllm/distributed/ec_transfer/ec_connector/mooncake/worker.py"
+      ],
+      "symbols": [
+        "ECMooncakeConnector",
+        "Metrics",
+        "Prometheus",
+        "connector",
+        "metadata",
+        "metrics",
+        "mooncake_ec_connector_usage",
+        "scheduler",
+        "test_mooncake_metrics",
+        "worker"
+      ],
+      "seeded_avoid": false,
+      "avoid_reason": null
+    },
+    {
+      "number": 77826,
+      "state": "OPEN",
+      "title": "[Perf][DSv4.1][SM120] Add native fused shifted-mHC boundary kernel",
+      "subsystems": [
+        "vllm_models"
+      ],
+      "model_dirs": [
+        "deepseek_v41"
+      ],
+      "files": [
+        "CMakeLists.txt",
+        "csrc/dsv41_mhc_sm120_kernels.cu",
+        "csrc/torch_bindings.cpp",
+        "tests/kernels/mhc/test_mhc_kernels.py",
+        "tests/models/deepseek_v41/nvidia/test_mhc_dispatch.py",
+        "vllm/_custom_ops.py",
+        "vllm/models/deepseek_v41/nvidia/ops/mhc.py"
+      ],
+      "symbols": [
+        "CMakeLists",
+        "DSv4",
+        "SM120",
+        "_custom_ops",
+        "dsv41_mhc_sm120_kernels",
+        "mhc",
+        "test_mhc_dispatch",
+        "test_mhc_kernels",
+        "torch_bindings"
+      ],
+      "seeded_avoid": false,
+      "avoid_reason": null
+    },
+    {
+      "number": 77820,
+      "state": "MERGED",
+      "title": "[Bugfix][KV Offload] Drain remaining FS completions on failed wait and shutdown",
+      "subsystems": [
+        "kv_offload"
+      ],
+      "model_dirs": [],
+      "files": [
+        "tests/v1/kv_offload/fs/test_fs_worker.py",
+        "vllm/v1/kv_offload/fs/worker.py"
+      ],
+      "symbols": [
+        "Bugfix",
+        "Drain",
+        "Offload",
+        "test_fs_worker",
+        "worker"
+      ],
+      "seeded_avoid": false,
+      "avoid_reason": null
+    },
+    {
+      "number": 77818,
+      "state": "OPEN",
+      "title": "[Perf][KV Offload] Reduce CPU overhead on scheduler store and completion paths",
+      "subsystems": [
+        "kv_offload"
+      ],
+      "model_dirs": [],
+      "files": [
+        "tests/v1/kv_connector/unit/offloading_connector/test_scheduler.py",
+        "tests/v1/kv_offload/cpu/policies/test_arc.py",
+        "tests/v1/kv_offload/cpu/policies/test_eviction_index.py",
+        "tests/v1/kv_offload/cpu/policies/test_lru.py",
+        "tests/v1/kv_offload/cpu/test_manager.py",
+        "vllm/distributed/kv_transfer/kv_connector/v1/offloading/state.py",
+        "vllm/v1/kv_offload/cpu/manager.py",
+        "vllm/v1/kv_offload/cpu/policies/arc.py",
+        "vllm/v1/kv_offload/cpu/policies/base.py",
+        "vllm/v1/kv_offload/cpu/policies/eviction_index.py",
+        "vllm/v1/kv_offload/cpu/policies/lru.py",
+        "vllm/v1/kv_offload/cpu/retention.py"
+      ],
+      "symbols": [
+        "Offload",
+        "Reduce",
+        "arc",
+        "eviction_index",
+        "lru",
+        "manager",
+        "retention",
+        "state",
+        "test_arc",
+        "test_eviction_index",
+        "test_lru",
+        "test_manager",
+        "test_scheduler"
+      ],
+      "seeded_avoid": false,
+      "avoid_reason": null
+    },
+    {
+      "number": 77802,
+      "state": "OPEN",
+      "title": "[Bugfix][Spec Decode] Match quant config names for the GLM-5.3-Flash and GLM-OCR MTP layer",
+      "subsystems": [
+        "vllm_models"
+      ],
+      "model_dirs": [
+        "glm5next"
+      ],
+      "files": [
+        "tests/models/glm5next/test_online_quantization.py",
+        "vllm/model_executor/models/glm_ocr_mtp.py",
+        "vllm/models/glm5next/common/model.py",
+        "vllm/models/glm5next/common/mtp.py"
+      ],
+      "symbols": [
+        "Bugfix",
+        "Decode",
+        "Flash",
+        "Match",
+        "Spec",
+        "glm_ocr_mtp",
+        "model",
+        "mtp",
+        "test_online_quantization"
+      ],
+      "seeded_avoid": false,
+      "avoid_reason": null
+    },
+    {
+      "number": 77800,
+      "state": "OPEN",
+      "title": "[ROCm][DSv4.1] amd_kernels: opt-in MXFP8 lm_head for the DSpark draft and the target",
+      "subsystems": [
+        "vllm_models"
+      ],
+      "model_dirs": [
+        "deepseek_v41"
+      ],
+      "files": [
+        "docs/features/amd_kernels.md",
+        "tests/models/deepseek_v41/amd/test_amd_kernels_routes.py",
+        "vllm/config/kernel.py",
+        "vllm/models/deepseek_v41/amd/akr_draft.py",
+        "vllm/models/deepseek_v41/amd/akr_hooks.py",
+        "vllm/models/deepseek_v41/amd/akr_routes.py",
+        "vllm/models/deepseek_v41/amd/dspark.py",
+        "vllm/models/deepseek_v41/amd/model.py"
+      ],
+      "symbols": [
+        "DSpark",
+        "DSv4",
+        "MXFP8",
+        "ROCm",
+        "akr_draft",
+        "akr_hooks",
+        "akr_routes",
+        "amd_kernels",
+        "dspark",
+        "kernel",
+        "lm_head",
+        "model",
+        "test_amd_kernels_routes"
+      ],
+      "seeded_avoid": false,
+      "avoid_reason": null
+    },
+    {
+      "number": 77795,
+      "state": "CLOSED",
       "title": "[CI][EC] Fix flaky eviction order in collect_stats=False tiering test",
       "subsystems": [
         "ec_transfer"
@@ -175,134 +1135,33 @@
       "avoid_reason": null
     },
     {
-      "number": 77793,
+      "number": 77780,
       "state": "OPEN",
-      "title": "[KV Offload] Support canonical_layout in direct FS",
+      "title": "[Model][Qwen4Exp] Keep NVFP4 PLE weight_scale in host RAM under disk_offload",
       "subsystems": [
-        "kv_offload"
+        "vllm_models"
       ],
-      "model_dirs": [],
+      "model_dirs": [
+        "deepseek_v41",
+        "qwen4_exp"
+      ],
       "files": [
-        "docs/features/kv_offloading_usage.md",
-        "tests/v1/kv_connector/unit/offloading_connector/test_config.py",
-        "tests/v1/kv_connector/unit/test_offloading_connector.py",
-        "tests/v1/kv_offload/conftest.py",
-        "tests/v1/kv_offload/cpu/endpoints/test_local.py",
-        "tests/v1/kv_offload/fs/test_direct_io_worker.py",
-        "tests/v1/kv_offload/fs/test_fs_manager.py",
-        "tests/v1/kv_offload/fs/test_fs_spec.py",
-        "tests/v1/kv_offload/fs/test_fs_worker.py",
-        "tests/v1/kv_offload/test_factory.py",
-        "tests/v1/kv_offload/test_file_mapper.py",
-        "vllm/distributed/kv_transfer/kv_connector/v1/offloading/config.py",
-        "vllm/v1/kv_offload/ARCHITECTURE.md",
-        "vllm/v1/kv_offload/base.py",
-        "vllm/v1/kv_offload/canonical_layout.py"
+        "docs/features/engram.md",
+        "tests/models/qwen4_exp/test_ple.py",
+        "vllm/models/deepseek_v41/common/engram.py",
+        "vllm/models/qwen4_exp/common/ngram_embedding.py",
+        "vllm/models/qwen4_exp/nvidia/ngram_embedding.py"
       ],
       "symbols": [
-        "ARCHITECTURE",
-        "Offload",
-        "Support",
-        "canonical_layout",
-        "conftest",
-        "factory",
-        "file_mapper",
-        "kv_offloading_usage",
-        "local",
-        "lookup",
-        "manager",
-        "pointer_utils",
-        "shared_offload_region",
-        "spec",
-        "test_config"
-      ],
-      "seeded_avoid": false,
-      "avoid_reason": null
-    },
-    {
-      "number": 77792,
-      "state": "OPEN",
-      "title": "[KV Offload] Share direct-FS files with the FS tier for several ranks",
-      "subsystems": [
-        "kv_offload"
-      ],
-      "model_dirs": [],
-      "files": [
-        "docs/features/kv_offloading_usage.md",
-        "tests/v1/kv_connector/unit/offloading_connector/test_config.py",
-        "tests/v1/kv_offload/conftest.py",
-        "tests/v1/kv_offload/fs/test_direct_io_worker.py",
-        "tests/v1/kv_offload/fs/test_fs_manager.py",
-        "tests/v1/kv_offload/fs/test_fs_spec.py",
-        "tests/v1/kv_offload/fs/test_fs_worker.py",
-        "tests/v1/kv_offload/test_file_mapper.py",
-        "vllm/distributed/kv_transfer/kv_connector/v1/offloading/config.py",
-        "vllm/v1/kv_offload/ARCHITECTURE.md",
-        "vllm/v1/kv_offload/base.py",
-        "vllm/v1/kv_offload/config.py",
-        "vllm/v1/kv_offload/cpu/shared_offload_region.py",
-        "vllm/v1/kv_offload/file_mapper.py",
-        "vllm/v1/kv_offload/fs/common.py"
-      ],
-      "symbols": [
-        "ARCHITECTURE",
-        "Offload",
-        "Share",
-        "conftest",
-        "factory",
-        "file_mapper",
-        "kv_offloading_usage",
-        "lookup",
-        "manager",
-        "pointer_utils",
-        "shared_offload_region",
-        "spec",
-        "test_config",
-        "test_direct_io_worker",
-        "test_file_mapper"
-      ],
-      "seeded_avoid": false,
-      "avoid_reason": null
-    },
-    {
-      "number": 77791,
-      "state": "OPEN",
-      "title": "[Bugfix][KV Offload] Write direct-FS files at the CPU row size",
-      "subsystems": [
-        "kv_offload"
-      ],
-      "model_dirs": [],
-      "files": [
-        "docs/features/kv_offloading_usage.md",
-        "tests/v1/kv_offload/fs/test_direct_io_worker.py",
-        "tests/v1/kv_offload/fs/test_fs_spec.py",
-        "tests/v1/kv_offload/fs/test_fs_worker.py",
-        "tests/v1/kv_offload/test_file_mapper.py",
-        "vllm/v1/kv_offload/base.py",
-        "vllm/v1/kv_offload/cpu/shared_offload_region.py",
-        "vllm/v1/kv_offload/file_mapper.py",
-        "vllm/v1/kv_offload/fs/factory.py",
-        "vllm/v1/kv_offload/fs/gds/worker.py",
-        "vllm/v1/kv_offload/fs/hipfile/worker.py",
-        "vllm/v1/kv_offload/fs/spec.py",
-        "vllm/v1/kv_offload/fs/worker.py",
-        "vllm/v1/kv_offload/pointer_utils.py"
-      ],
-      "symbols": [
-        "Bugfix",
-        "Offload",
-        "Write",
-        "factory",
-        "file_mapper",
-        "kv_offloading_usage",
-        "pointer_utils",
-        "shared_offload_region",
-        "spec",
-        "test_direct_io_worker",
-        "test_file_mapper",
-        "test_fs_spec",
-        "test_fs_worker",
-        "worker"
+        "Keep",
+        "Model",
+        "NVFP4",
+        "Qwen4Exp",
+        "disk_offload",
+        "engram",
+        "ngram_embedding",
+        "test_ple",
+        "weight_scale"
       ],
       "seeded_avoid": false,
       "avoid_reason": null
@@ -392,204 +1251,173 @@
       "avoid_reason": null
     },
     {
-      "number": 77743,
+      "number": 77746,
       "state": "OPEN",
-      "title": "[Bugfix][Core] Create the KV offloading config before it is read",
-      "subsystems": [
-        "kv_offload"
-      ],
-      "model_dirs": [],
-      "files": [
-        "tests/config/test_multimodal_config.py",
-        "tests/v1/kv_connector/unit/test_config.py",
-        "vllm/config/vllm.py"
-      ],
-      "symbols": [
-        "Bugfix",
-        "Create",
-        "test_config",
-        "test_multimodal_config",
-        "vllm"
-      ],
-      "seeded_avoid": false,
-      "avoid_reason": null
-    },
-    {
-      "number": 77736,
-      "state": "OPEN",
-      "title": "[KV Offload] Batch tier lookups for commit and claim",
-      "subsystems": [
-        "kv_offload",
-        "ec_transfer"
-      ],
-      "model_dirs": [],
-      "files": [
-        "docs/features/kv_offloading_usage.md",
-        "tests/v1/core/test_prefix_caching.py",
-        "tests/v1/kv_connector/unit/offloading_connector/test_events.py",
-        "tests/v1/kv_connector/unit/offloading_connector/test_preemption_offload.py",
-        "tests/v1/kv_connector/unit/offloading_connector/test_scheduler.py",
-        "tests/v1/kv_connector/unit/offloading_connector/test_tiering_promotions.py",
-        "tests/v1/kv_connector/unit/offloading_connector/utils.py",
-        "tests/v1/kv_offload/cpu/test_manager.py",
-        "tests/v1/kv_offload/cpu/test_retention.py",
-        "tests/v1/kv_offload/fs/test_fs_manager.py",
-        "tests/v1/kv_offload/test_async_lookup.py",
-        "tests/v1/kv_offload/tiering/conftest.py",
-        "tests/v1/kv_offload/tiering/p2p/test_manager.py",
-        "tests/v1/kv_offload/tiering/p2p/test_sessions.py",
-        "tests/v1/kv_offload/tiering/test_backpressure.py"
-      ],
-      "symbols": [
-        "Batch",
-        "Offload",
-        "async_lookup",
-        "conftest",
-        "filesystem",
-        "kv_offloading_usage",
-        "manager",
-        "scheduler",
-        "server",
-        "state",
-        "test_async_lookup",
-        "test_backpressure",
-        "test_events",
-        "test_fs_manager",
-        "test_fs_tier"
-      ],
-      "seeded_avoid": false,
-      "avoid_reason": null
-    },
-    {
-      "number": 77712,
-      "state": "OPEN",
-      "title": "[Perf][KV Offload] Batch independent CPU store submissions",
-      "subsystems": [
-        "kv_offload"
-      ],
-      "model_dirs": [],
-      "files": [
-        "tests/v1/kv_connector/unit/offloading_connector/test_metrics.py",
-        "tests/v1/kv_connector/unit/offloading_connector/test_worker.py",
-        "tests/v1/kv_offload/cpu/test_worker.py",
-        "vllm/distributed/kv_transfer/kv_connector/v1/offloading/worker.py",
-        "vllm/v1/kv_offload/ARCHITECTURE.md",
-        "vllm/v1/kv_offload/CODE_PRINCIPLES.md",
-        "vllm/v1/kv_offload/base.py",
-        "vllm/v1/kv_offload/cpu/worker.py"
-      ],
-      "symbols": [
-        "ARCHITECTURE",
-        "Batch",
-        "CODE_PRINCIPLES",
-        "Offload",
-        "test_metrics",
-        "test_worker",
-        "worker"
-      ],
-      "seeded_avoid": false,
-      "avoid_reason": null
-    },
-    {
-      "number": 77698,
-      "state": "OPEN",
-      "title": "[ROCm][Perf] GLM-5.4 TP8: specialized decode with fused decoder-layer launches on gfx950",
+      "title": "[Model][DSv4.1] Remove dead Hopper and Ampere kernels introduced by #66497",
       "subsystems": [
         "vllm_models"
       ],
       "model_dirs": [
-        "deepseek_v32",
-        "glm5next",
-        "glm_loop"
+        "deepseek_v41"
       ],
       "files": [
-        ".buildkite/test_areas/kernels.yaml",
-        ".buildkite/test_areas/models_glm_loop.yaml",
-        "csrc/moe/grouped_topk_kernels.cu",
-        "docs/models/glm_loop.md",
-        "docs/models/supported_models.md",
-        "pyproject.toml",
-        "rust/src/chat/src/multimodal.rs",
-        "rust/src/chat/src/multimodal/models.rs",
-        "rust/src/chat/src/renderer/glm5_next/mod.rs",
-        "rust/src/chat/src/renderer/selection.rs",
-        "rust/src/server/src/routes/tests.rs",
-        "tests/kernels/core/test_mrope.py",
-        "tests/kernels/test_cp_gather_fp8.py",
-        "tests/kernels/test_top_k_per_row.py",
-        "tests/models/glm_loop/test_all_reduce_norm.py"
+        ".buildkite/test_areas/models_basic.yaml",
+        "tests/models/deepseek_v41/nvidia/conftest.py",
+        "tests/models/deepseek_v41/nvidia/specialized_decode/ampere/__init__.py",
+        "tests/models/deepseek_v41/nvidia/specialized_decode/ampere/reference.py",
+        "tests/models/deepseek_v41/nvidia/specialized_decode/hopper/__init__.py",
+        "tests/models/deepseek_v41/nvidia/specialized_decode/hopper/test_indexer.py",
+        "tests/models/deepseek_v41/nvidia/specialized_decode/hopper/test_indexer_metadata.py",
+        "tests/models/deepseek_v41/nvidia/specialized_decode/hopper/test_selection.py",
+        "tests/models/deepseek_v41/nvidia/specialized_decode/test_metadata_graph_state.py",
+        "tests/models/deepseek_v41/nvidia/test_mhc_dispatch.py",
+        "tests/models/deepseek_v41/nvidia/test_mxfp4_marlin_padding.py",
+        "tests/models/deepseek_v41/nvidia/test_quantization.py",
+        "tests/models/deepseek_v41/nvidia/test_sm90_flashmla.py",
+        "tests/models/deepseek_v41/test_quant_config.py",
+        "tests/models/test_dsv41_mono_decode.py"
       ],
       "symbols": [
-        "DESIGN_zh",
-        "LICENSE",
-        "NOTICE",
-        "ROCm",
-        "_aiter_ops",
-        "_custom_ops",
-        "aiter",
-        "aiter_mxfp8_moe",
-        "all2all",
-        "amd_kernels_mxfp8_moe",
+        "Ampere",
+        "DSv4",
+        "Hopper",
+        "Model",
+        "Remove",
+        "all_gather",
         "attention",
-        "coordinator",
-        "decode",
-        "deep_gemm",
-        "deepseek_v2"
+        "codecs",
+        "columns",
+        "conftest",
+        "dspark",
+        "engram",
+        "gemv",
+        "indexer",
+        "indexer_metadata"
       ],
       "seeded_avoid": false,
       "avoid_reason": null
     },
     {
-      "number": 77666,
-      "state": "OPEN",
-      "title": "[KV Offload] Store one copy of each canonical KV page under PCP and DCP",
+      "number": 77681,
+      "state": "MERGED",
+      "title": "[Bugfix][Kimi K3] Fix PDL race between the RecoverSSM flush and the KDA verify",
       "subsystems": [
-        "kv_offload"
+        "vllm_models"
       ],
-      "model_dirs": [],
+      "model_dirs": [
+        "kimi_k3"
+      ],
       "files": [
-        "docs/features/kv_offloading_usage.md",
-        "tests/v1/kv_connector/unit/offloading_connector/test_canonical_mapping.py",
-        "tests/v1/kv_offload/test_file_mapper.py",
-        "tests/v1/kv_offload/tiering/test_fs_tier.py",
-        "vllm/distributed/kv_transfer/kv_connector/v1/offloading/canonical_mapping.py"
-      ],
-      "symbols": [
-        "Offload",
-        "Store",
-        "canonical_mapping",
-        "kv_offloading_usage",
-        "test_canonical_mapping",
-        "test_file_mapper",
-        "test_fs_tier"
-      ],
-      "seeded_avoid": false,
-      "avoid_reason": null
-    },
-    {
-      "number": 77660,
-      "state": "OPEN",
-      "title": "[Bugfix][KV Offload] Name stored files by the pipeline layer split",
-      "subsystems": [
-        "kv_offload"
-      ],
-      "model_dirs": [],
-      "files": [
-        "docs/features/kv_offloading_usage.md",
-        "tests/v1/kv_connector/unit/offloading_connector/test_config.py",
-        "tests/v1/kv_offload/test_file_mapper.py",
-        "vllm/distributed/kv_transfer/kv_connector/v1/offloading/config.py",
-        "vllm/v1/kv_offload/config.py",
-        "vllm/v1/kv_offload/file_mapper.py"
+        "vllm/models/kimi_k3/nvidia/specialized_decode/cutedsl/kda/fused.py",
+        "vllm/models/kimi_k3/nvidia/specialized_decode/cutedsl/kda/fused_ws.py",
+        "vllm/models/kimi_k3/nvidia/specialized_decode/cutedsl/kda/kernel.py",
+        "vllm/models/kimi_k3/nvidia/specialized_decode/cutedsl/kda/prepared.py",
+        "vllm/models/kimi_k3/nvidia/specialized_decode/cutedsl/kda/specialized.py",
+        "vllm/models/kimi_k3/nvidia/specialized_decode/cutedsl/kda/stream.py",
+        "vllm/models/kimi_k3/nvidia/specialized_decode/cutedsl/kda/wide.py",
+        "vllm/models/kimi_k3/nvidia/specialized_decode/recoverssm/context.py"
       ],
       "symbols": [
         "Bugfix",
-        "Name",
-        "Offload",
-        "file_mapper",
-        "kv_offloading_usage",
-        "test_config",
-        "test_file_mapper"
+        "Kimi",
+        "RecoverSSM",
+        "context",
+        "fused",
+        "fused_ws",
+        "kernel",
+        "prepared",
+        "specialized",
+        "stream",
+        "wide"
+      ],
+      "seeded_avoid": false,
+      "avoid_reason": null
+    },
+    {
+      "number": 77670,
+      "state": "OPEN",
+      "title": "[Security] Bound Inkling 2 image patch allocations",
+      "subsystems": [
+        "vllm_models"
+      ],
+      "model_dirs": [
+        "inkling2"
+      ],
+      "files": [
+        "docs/usage/security.md",
+        "rust/README.md",
+        "rust/src/chat/src/error.rs",
+        "rust/src/chat/src/multimodal/image.rs",
+        "rust/src/chat/src/multimodal/models/inkling2.rs",
+        "rust/src/chat/src/multimodal/models/inkling2/tests.rs",
+        "rust/src/cmd/src/cli/media.rs",
+        "rust/src/cmd/src/cli/tests.rs",
+        "tests/entrypoints/e2e/scale_out/render/test_render.py",
+        "tests/models/inkling2/test_processing.py",
+        "vllm/models/inkling2/processing.py"
+      ],
+      "symbols": [
+        "Bound",
+        "Inkling",
+        "README",
+        "Security",
+        "error",
+        "image",
+        "inkling2",
+        "media",
+        "processing",
+        "security",
+        "test_processing",
+        "test_render",
+        "tests"
+      ],
+      "seeded_avoid": false,
+      "avoid_reason": null
+    },
+    {
+      "number": 77665,
+      "state": "OPEN",
+      "title": "[Perf][Spec Decode] Skip out-of-window DFlash context projection during chunked prefill",
+      "subsystems": [
+        "ec_transfer"
+      ],
+      "model_dirs": [],
+      "files": [
+        "tests/v1/spec_decode/test_dflash_lookahead.py",
+        "vllm/v1/worker/gpu/spec_decode/dflash/speculator.py"
+      ],
+      "symbols": [
+        "DFlash",
+        "Decode",
+        "Skip",
+        "Spec",
+        "speculator",
+        "test_dflash_lookahead"
+      ],
+      "seeded_avoid": false,
+      "avoid_reason": null
+    },
+    {
+      "number": 77662,
+      "state": "OPEN",
+      "title": "[Perf][Spec Decode] Add fused NVFP4 KV-only context projection for DFlash",
+      "subsystems": [
+        "ec_transfer"
+      ],
+      "model_dirs": [],
+      "files": [
+        "tests/models/test_qwen3_dflash_mxfp8_context_kv.py",
+        "tests/v1/spec_decode/test_dflash2.py",
+        "vllm/model_executor/models/qwen3_dflash.py"
+      ],
+      "symbols": [
+        "DFlash",
+        "Decode",
+        "NVFP4",
+        "Spec",
+        "qwen3_dflash",
+        "test_dflash2",
+        "test_qwen3_dflash_mxfp8_context_kv"
       ],
       "seeded_avoid": false,
       "avoid_reason": null
@@ -633,6 +1461,109 @@
       "avoid_reason": null
     },
     {
+      "number": 77635,
+      "state": "OPEN",
+      "title": "[KV Offload] Stop the lookup walk at the CPU tier capacity",
+      "subsystems": [
+        "kv_offload"
+      ],
+      "model_dirs": [],
+      "files": [
+        "tests/v1/kv_connector/unit/offloading_connector/test_tiering_promotions.py",
+        "vllm/distributed/kv_transfer/kv_connector/v1/offloading/scheduler.py",
+        "vllm/v1/kv_offload/ARCHITECTURE.md",
+        "vllm/v1/kv_offload/base.py",
+        "vllm/v1/kv_offload/cpu/manager.py",
+        "vllm/v1/kv_offload/tiering/manager.py"
+      ],
+      "symbols": [
+        "ARCHITECTURE",
+        "Offload",
+        "Stop",
+        "manager",
+        "scheduler",
+        "test_tiering_promotions"
+      ],
+      "seeded_avoid": false,
+      "avoid_reason": null
+    },
+    {
+      "number": 77624,
+      "state": "OPEN",
+      "title": "[Bugfix][KV Offload] Clamp recorded offload hit to Core-adopted tokens",
+      "subsystems": [
+        "kv_offload"
+      ],
+      "model_dirs": [],
+      "files": [
+        "tests/v1/kv_connector/unit/offloading_connector/test_scheduler.py",
+        "vllm/distributed/kv_transfer/kv_connector/v1/offloading/scheduler.py",
+        "vllm/distributed/kv_transfer/kv_connector/v1/offloading/state.py"
+      ],
+      "symbols": [
+        "Bugfix",
+        "Clamp",
+        "Offload",
+        "scheduler",
+        "state",
+        "test_scheduler"
+      ],
+      "seeded_avoid": false,
+      "avoid_reason": null
+    },
+    {
+      "number": 77597,
+      "state": "MERGED",
+      "title": "[KV Offload] Support store_trigger=\"on_preemption\" in TieringOffloadingSpec",
+      "subsystems": [
+        "kv_offload"
+      ],
+      "model_dirs": [],
+      "files": [
+        "docs/features/kv_offloading_usage.md",
+        "tests/v1/kv_connector/unit/offloading_connector/test_preemption_offload.py",
+        "tests/v1/kv_connector/unit/offloading_connector/test_scheduler.py",
+        "tests/v1/kv_offload/tiering/p2p/test_manager.py",
+        "vllm/v1/kv_offload/tiering/p2p/manager.py",
+        "vllm/v1/kv_offload/tiering/spec.py"
+      ],
+      "symbols": [
+        "Offload",
+        "Support",
+        "TieringOffloadingSpec",
+        "kv_offloading_usage",
+        "manager",
+        "on_preemption",
+        "spec",
+        "store_trigger",
+        "test_manager",
+        "test_preemption_offload",
+        "test_scheduler"
+      ],
+      "seeded_avoid": false,
+      "avoid_reason": null
+    },
+    {
+      "number": 77593,
+      "state": "OPEN",
+      "title": "Add tuned fused MoE config for Qwen4-35B-A3B INT4 on R9700",
+      "subsystems": [
+        "vllm_models"
+      ],
+      "model_dirs": [],
+      "files": [
+        "vllm/model_executor/layers/fused_moe/configs/E=256,N=256,device_name=AMD_Radeon_R9700,dtype=int4_w4a16.json"
+      ],
+      "symbols": [
+        "E=256,N=256,device_name=AMD_Radeon_R9700,dtype=int4_w4a16",
+        "INT4",
+        "Qwen4",
+        "R9700"
+      ],
+      "seeded_avoid": false,
+      "avoid_reason": null
+    },
+    {
       "number": 77574,
       "state": "OPEN",
       "title": "[Feature][EC] Dispatch missing multimodal items from P/PD to remote encoders",
@@ -659,6 +1590,42 @@
       "avoid_reason": null
     },
     {
+      "number": 77567,
+      "state": "CLOSED",
+      "title": "[Perf][Kernel][Attention] Add BF16-native per-row prefill top-k",
+      "subsystems": [
+        "vllm_models"
+      ],
+      "model_dirs": [
+        "glm5next"
+      ],
+      "files": [
+        ".buildkite/test_areas/kernels.yaml",
+        "csrc/attention/dsa/topk/top_k_per_row.cu",
+        "csrc/attention/dsa/topk/top_k_per_row_bf16.cuh",
+        "tests/kernels/test_top_k_per_row.py",
+        "tests/model_executor/layers/test_mla_short_prefill_indexer.py",
+        "vllm/model_executor/layers/indexer_topk.py",
+        "vllm/model_executor/layers/sparse_attn_indexer.py",
+        "vllm/models/glm5next/nvidia/sparse_indexer.py"
+      ],
+      "symbols": [
+        "Attention",
+        "BF16",
+        "Kernel",
+        "indexer_topk",
+        "kernels",
+        "sparse_attn_indexer",
+        "sparse_indexer",
+        "test_mla_short_prefill_indexer",
+        "test_top_k_per_row",
+        "top_k_per_row",
+        "top_k_per_row_bf16"
+      ],
+      "seeded_avoid": false,
+      "avoid_reason": null
+    },
+    {
       "number": 77546,
       "state": "MERGED",
       "title": "[KV Offload] Make store outputs and their specs decodable from msgpack",
@@ -676,29 +1643,6 @@
         "Make",
         "Offload",
         "test_base"
-      ],
-      "seeded_avoid": false,
-      "avoid_reason": null
-    },
-    {
-      "number": 77533,
-      "state": "OPEN",
-      "title": "[Bugfix][KV Offload] Handle KVCR progress polling failures",
-      "subsystems": [
-        "kv_offload"
-      ],
-      "model_dirs": [],
-      "files": [
-        "tests/v1/kv_offload/tiering/test_kvcr_tier.py",
-        "vllm/v1/kv_offload/tiering/kvcr/manager.py"
-      ],
-      "symbols": [
-        "Bugfix",
-        "Handle",
-        "KVCR",
-        "Offload",
-        "manager",
-        "test_kvcr_tier"
       ],
       "seeded_avoid": false,
       "avoid_reason": null
@@ -727,6 +1671,77 @@
         "scheduler",
         "test_boundary",
         "test_scheduler"
+      ],
+      "seeded_avoid": false,
+      "avoid_reason": null
+    },
+    {
+      "number": 77521,
+      "state": "OPEN",
+      "title": "[KV Offload] Apply store_threshold by store trigger and allow it with tiering",
+      "subsystems": [
+        "kv_offload"
+      ],
+      "model_dirs": [],
+      "files": [
+        "docs/features/kv_offloading_usage.md",
+        "tests/v1/kv_connector/unit/offloading_connector/test_config.py",
+        "tests/v1/kv_connector/unit/offloading_connector/test_preemption_offload.py",
+        "tests/v1/kv_offload/cpu/test_manager.py",
+        "tests/v1/kv_offload/tiering/test_tiering_offloading.py",
+        "vllm/v1/kv_offload/cpu/manager.py",
+        "vllm/v1/kv_offload/tiering/manager.py",
+        "vllm/v1/kv_offload/tiering/spec.py"
+      ],
+      "symbols": [
+        "Apply",
+        "Offload",
+        "kv_offloading_usage",
+        "manager",
+        "spec",
+        "store_threshold",
+        "test_config",
+        "test_manager",
+        "test_preemption_offload",
+        "test_tiering_offloading"
+      ],
+      "seeded_avoid": false,
+      "avoid_reason": null
+    },
+    {
+      "number": 77517,
+      "state": "OPEN",
+      "title": "[Perf][HiSparse][Qwen4Exp] Fuse QSA decode relabeling with cache residency resolution",
+      "subsystems": [
+        "vllm_models"
+      ],
+      "model_dirs": [
+        "qwen4_exp"
+      ],
+      "files": [
+        ".buildkite/test_areas/models_basic.yaml",
+        "csrc/hisparse_kernels.cu",
+        "csrc/ops.h",
+        "csrc/torch_bindings.cpp",
+        "docs/design/hisparse.md",
+        "tests/models/qwen4_exp/test_hisparse_fused_resolve.py",
+        "vllm/envs.py",
+        "vllm/models/qwen4_exp/nvidia/qsa_hisparse.py",
+        "vllm/v1/hisparse/runtime.py"
+      ],
+      "symbols": [
+        "Fuse",
+        "HiSparse",
+        "Qwen4Exp",
+        "envs",
+        "hisparse",
+        "hisparse_kernels",
+        "models_basic",
+        "ops",
+        "qsa_hisparse",
+        "runtime",
+        "test_hisparse_fused_resolve",
+        "torch_bindings"
       ],
       "seeded_avoid": false,
       "avoid_reason": null
@@ -849,130 +1864,53 @@
       "avoid_reason": null
     },
     {
-      "number": 77482,
+      "number": 77432,
       "state": "OPEN",
-      "title": "[Benchmark][KV Offload] Generalize KV offload serving benchmark",
+      "title": "[ROCm][Perf] HY4.1 Flash: fuse M-RoPE and the Q/KV RMSNorms in the MLA prep",
       "subsystems": [
-        "kv_offload"
+        "vllm_models"
       ],
-      "model_dirs": [],
+      "model_dirs": [
+        "hy_v4_flash"
+      ],
       "files": [
-        ".buildkite/intel_jobs/benchmarks_intel.yaml",
-        ".buildkite/test-amd.yaml",
-        ".buildkite/test_areas/benchmarks.yaml",
-        "benchmarks/kv_offload/benchmark.py",
-        "benchmarks/kv_offload/benchmark_tiering.py",
-        "benchmarks/kv_offload/utils.py",
-        "tests/benchmarks/test_kv_offload_benchmark.py"
+        "tests/models/hy_v4_flash/test_rocm_modules.py",
+        "vllm/models/hy_v4_flash/amd/attention.py",
+        "vllm/models/hy_v4_flash/amd/model.py"
       ],
       "symbols": [
-        "Benchmark",
-        "Generalize",
-        "Offload",
-        "benchmark",
-        "benchmark_tiering",
-        "benchmarks",
-        "benchmarks_intel",
-        "test-amd",
-        "test_kv_offload_benchmark"
+        "Flash",
+        "RMSNorms",
+        "ROCm",
+        "RoPE",
+        "attention",
+        "model",
+        "test_rocm_modules"
       ],
       "seeded_avoid": false,
       "avoid_reason": null
     },
     {
-      "number": 77480,
-      "state": "OPEN",
-      "title": "[Perf][KV Offload] Batch CPU chunk eviction metrics",
+      "number": 77413,
+      "state": "MERGED",
+      "title": "[Bugfix][Perf][Kimi K3] Fix the FP8 indexer's key-scale race and speed up the KDA scans",
       "subsystems": [
-        "kv_offload"
+        "vllm_models"
       ],
-      "model_dirs": [],
+      "model_dirs": [
+        "kimi_k3"
+      ],
       "files": [
-        "tests/v1/kv_connector/unit/offloading_connector/test_metrics.py",
-        "tests/v1/kv_offload/cpu/test_manager.py",
-        "vllm/distributed/kv_transfer/kv_connector/v1/offloading/metrics.py",
-        "vllm/v1/kv_offload/cpu/manager.py"
+        "vllm/models/kimi_k3/nvidia/specialized_decode/cutedsl/dsa/indexer.py",
+        "vllm/models/kimi_k3/nvidia/specialized_decode/cutedsl/kda/fused_ws.py",
+        "vllm/models/kimi_k3/nvidia/specialized_decode/cutedsl/kda/specialized.py"
       ],
       "symbols": [
-        "Batch",
-        "Offload",
-        "manager",
-        "metrics",
-        "test_manager",
-        "test_metrics"
-      ],
-      "seeded_avoid": false,
-      "avoid_reason": null
-    },
-    {
-      "number": 77456,
-      "state": "OPEN",
-      "title": "[KV Connector] Support range loads in the native CPU OffloadingConnector",
-      "subsystems": [
-        "kv_offload"
-      ],
-      "model_dirs": [],
-      "files": [
-        "docs/features/README.md",
-        "docs/features/kv_offloading_usage.md",
-        "tests/v1/kv_connector/unit/test_multi_connector.py",
-        "vllm/distributed/kv_transfer/kv_connector/v1/offloading/config.py",
-        "vllm/distributed/kv_transfer/kv_connector/v1/offloading/scheduler.py",
-        "vllm/distributed/kv_transfer/kv_connector/v1/offloading/state.py",
-        "vllm/distributed/kv_transfer/kv_connector/v1/offloading_connector.py"
-      ],
-      "symbols": [
-        "Connector",
-        "OffloadingConnector",
-        "README",
-        "Support",
-        "kv_offloading_usage",
-        "offloading_connector",
-        "scheduler",
-        "state",
-        "test_multi_connector"
-      ],
-      "seeded_avoid": false,
-      "avoid_reason": null
-    },
-    {
-      "number": 77424,
-      "state": "OPEN",
-      "title": "[KV Offload] Support canonical mappings for packed cross-layer KV caches",
-      "subsystems": [
-        "kv_offload"
-      ],
-      "model_dirs": [],
-      "files": [
-        "docs/features/kv_offloading_usage.md",
-        "tests/v1/kv_connector/unit/offloading_connector/test_canonical_mapping.py",
-        "tests/v1/kv_connector/unit/offloading_connector/test_worker.py",
-        "tests/v1/kv_offload/cpu/endpoints/test_local.py",
-        "tests/v1/kv_offload/cpu/test_canonical_layout.py",
-        "tests/v1/kv_offload/cpu/test_shared_offload_region.py",
-        "tests/v1/kv_offload/tiering/test_fs_tier.py",
-        "vllm/distributed/kv_transfer/kv_connector/v1/offloading/canonical_mapping.py",
-        "vllm/distributed/kv_transfer/kv_connector/v1/offloading/worker.py",
-        "vllm/v1/kv_offload/base.py",
-        "vllm/v1/kv_offload/cpu/endpoints/local.py",
-        "vllm/v1/kv_offload/cpu/shared_offload_region.py",
-        "vllm/v1/kv_offload/tiering/spec.py"
-      ],
-      "symbols": [
-        "Offload",
-        "Support",
-        "canonical_mapping",
-        "kv_offloading_usage",
-        "local",
-        "shared_offload_region",
-        "spec",
-        "test_canonical_layout",
-        "test_canonical_mapping",
-        "test_fs_tier",
-        "test_local",
-        "test_shared_offload_region",
-        "test_worker",
-        "worker"
+        "Bugfix",
+        "Kimi",
+        "fused_ws",
+        "indexer",
+        "specialized"
       ],
       "seeded_avoid": false,
       "avoid_reason": null
@@ -1000,6 +1938,37 @@
       "avoid_reason": null
     },
     {
+      "number": 77378,
+      "state": "OPEN",
+      "title": "[Metrics][KV Offload] Count the CPU chunks held for loads that have not started",
+      "subsystems": [
+        "kv_offload"
+      ],
+      "model_dirs": [],
+      "files": [
+        "docs/features/kv_offloading_usage.md",
+        "rust/src/metrics/src/scheduler/kv_connector/offloading.rs",
+        "tests/v1/kv_offload/tiering/test_tiering_offloading.py",
+        "vllm/v1/kv_offload/tiering/base.py",
+        "vllm/v1/kv_offload/tiering/manager.py",
+        "vllm/v1/kv_offload/tiering/metrics.py",
+        "vllm/v1/kv_offload/tiering/spec.py"
+      ],
+      "symbols": [
+        "Count",
+        "Metrics",
+        "Offload",
+        "kv_offloading_usage",
+        "manager",
+        "metrics",
+        "offloading",
+        "spec",
+        "test_tiering_offloading"
+      ],
+      "seeded_avoid": false,
+      "avoid_reason": null
+    },
+    {
       "number": 77366,
       "state": "OPEN",
       "title": "[Bugfix][KV Offload] Search only the boundaries every group can load",
@@ -1009,6 +1978,7 @@
       "model_dirs": [],
       "files": [
         "docs/features/kv_offloading_usage.md",
+        "tests/v1/kv_connector/unit/offloading_connector/test_scheduler.py",
         "tests/v1/kv_connector/unit/offloading_connector/test_tiering_promotions.py",
         "vllm/distributed/kv_transfer/kv_connector/v1/offloading/scheduler.py"
       ],
@@ -1018,7 +1988,101 @@
         "Search",
         "kv_offloading_usage",
         "scheduler",
+        "test_scheduler",
         "test_tiering_promotions"
+      ],
+      "seeded_avoid": false,
+      "avoid_reason": null
+    },
+    {
+      "number": 77365,
+      "state": "OPEN",
+      "title": "[Benchmark][KV Offload] Replay traces through the CPU tier without a GPU",
+      "subsystems": [
+        "kv_offload"
+      ],
+      "model_dirs": [],
+      "files": [
+        ".buildkite/test_areas/benchmarks.yaml",
+        "benchmarks/kv_offload/benchmark_trace_replay.py",
+        "tests/benchmarks/test_kv_offload_trace_replay.py"
+      ],
+      "symbols": [
+        "Benchmark",
+        "Offload",
+        "Replay",
+        "benchmark_trace_replay",
+        "benchmarks",
+        "test_kv_offload_trace_replay"
+      ],
+      "seeded_avoid": false,
+      "avoid_reason": null
+    },
+    {
+      "number": 77359,
+      "state": "OPEN",
+      "title": "[KV Offload] Validate remaining offload options at startup",
+      "subsystems": [
+        "kv_offload"
+      ],
+      "model_dirs": [],
+      "files": [
+        "docs/features/kv_offloading_usage.md",
+        "tests/v1/kv_connector/unit/offloading_connector/test_config.py",
+        "tests/v1/kv_connector/unit/test_offloading_connector.py",
+        "tests/v1/kv_offload/fs/test_fs_spec.py",
+        "tests/v1/kv_offload/test_factory.py",
+        "tests/v1/kv_offload/tiering/p2p/test_manager.py",
+        "tests/v1/kv_offload/tiering/test_backpressure.py",
+        "tests/v1/kv_offload/tiering/test_fs_tier.py",
+        "vllm/v1/kv_offload/config.py",
+        "vllm/v1/kv_offload/cpu/spec.py",
+        "vllm/v1/kv_offload/fs/gds/worker.py",
+        "vllm/v1/kv_offload/fs/hipfile/worker.py",
+        "vllm/v1/kv_offload/fs/spec.py",
+        "vllm/v1/kv_offload/fs/worker.py",
+        "vllm/v1/kv_offload/tiering/backpressure.py"
+      ],
+      "symbols": [
+        "Offload",
+        "Validate",
+        "backpressure",
+        "kv_offloading_usage",
+        "manager",
+        "spec",
+        "test_backpressure",
+        "test_config",
+        "test_factory",
+        "test_fs_spec",
+        "test_fs_tier",
+        "test_manager",
+        "test_offloading_connector",
+        "worker"
+      ],
+      "seeded_avoid": false,
+      "avoid_reason": null
+    },
+    {
+      "number": 77357,
+      "state": "OPEN",
+      "title": "[Perf][Inkling2] Skip empty subtiles and generalize SM12x NVFP4 tiling",
+      "subsystems": [
+        "vllm_models"
+      ],
+      "model_dirs": [
+        "inkling2"
+      ],
+      "files": [
+        "tests/models/inkling2/test_moe.py",
+        "vllm/models/inkling2/nvidia/ops/moe_sm120.py"
+      ],
+      "symbols": [
+        "Inkling2",
+        "NVFP4",
+        "SM12x",
+        "Skip",
+        "moe_sm120",
+        "test_moe"
       ],
       "seeded_avoid": false,
       "avoid_reason": null
@@ -1091,29 +2155,6 @@
       "avoid_reason": null
     },
     {
-      "number": 77336,
-      "state": "OPEN",
-      "title": "[Bugfix][KV Offload] Finish pending drains when the manager goes idle",
-      "subsystems": [
-        "kv_offload"
-      ],
-      "model_dirs": [],
-      "files": [
-        "tests/v1/kv_connector/unit/offloading_connector/test_scheduler.py",
-        "tests/v1/kv_connector/unit/offloading_connector/utils.py",
-        "vllm/distributed/kv_transfer/kv_connector/v1/offloading/scheduler.py"
-      ],
-      "symbols": [
-        "Bugfix",
-        "Finish",
-        "Offload",
-        "scheduler",
-        "test_scheduler"
-      ],
-      "seeded_avoid": false,
-      "avoid_reason": null
-    },
-    {
       "number": 77329,
       "state": "MERGED",
       "title": "[Bugfix][KV Offload] Guard sliding-window chunks against shorter prefix hits",
@@ -1162,6 +2203,45 @@
       "avoid_reason": null
     },
     {
+      "number": 77313,
+      "state": "OPEN",
+      "title": "[Compile][MRV2] Enable torch.compile for DeepseekV32Model / GlmMoeDsa",
+      "subsystems": [
+        "vllm_models"
+      ],
+      "model_dirs": [
+        "common",
+        "deepseek_v32"
+      ],
+      "files": [
+        "tests/compile/test_deepseek_v32_compile.py",
+        "vllm/compilation/wrapper.py",
+        "vllm/config/compilation.py",
+        "vllm/models/common/ops/fused_allreduce_rms_norm.py",
+        "vllm/models/deepseek_v32/attention.py",
+        "vllm/models/deepseek_v32/common/kernels.py",
+        "vllm/models/deepseek_v32/nvidia/glm52_low_latency_gemm.py",
+        "vllm/models/deepseek_v32/nvidia/model.py"
+      ],
+      "symbols": [
+        "Compile",
+        "DeepseekV32Model",
+        "Enable",
+        "GlmMoeDsa",
+        "MRV2",
+        "attention",
+        "compilation",
+        "fused_allreduce_rms_norm",
+        "glm52_low_latency_gemm",
+        "kernels",
+        "model",
+        "test_deepseek_v32_compile",
+        "wrapper"
+      ],
+      "seeded_avoid": false,
+      "avoid_reason": null
+    },
+    {
       "number": 77293,
       "state": "MERGED",
       "title": "[KV Offload] Stop probing the running lookup batch after cache reset",
@@ -1178,6 +2258,102 @@
         "Stop",
         "async_lookup",
         "test_async_lookup"
+      ],
+      "seeded_avoid": false,
+      "avoid_reason": null
+    },
+    {
+      "number": 77278,
+      "state": "OPEN",
+      "title": "[Perf][Qwen4][XPU] Speed up QSA sparse paged attention prefill (coalesced K, split-K)",
+      "subsystems": [
+        "vllm_models"
+      ],
+      "model_dirs": [
+        "qwen4_exp"
+      ],
+      "files": [
+        "tests/models/qwen4_exp/test_qsa_xpu.py",
+        "vllm/models/qwen4_exp/xpu/ops/qsa.py"
+      ],
+      "symbols": [
+        "Qwen4",
+        "Speed",
+        "qsa",
+        "test_qsa_xpu"
+      ],
+      "seeded_avoid": false,
+      "avoid_reason": null
+    },
+    {
+      "number": 77274,
+      "state": "OPEN",
+      "title": "[Perf][Mistral5] Latency-specialized decode for NemoChonk on Blackwell, on by default",
+      "subsystems": [
+        "vllm_models"
+      ],
+      "model_dirs": [
+        "kimi_k3",
+        "mistral"
+      ],
+      "files": [
+        ".buildkite/test_areas/models_basic.yaml",
+        "docs/models/supported_models.md",
+        "docs/training/weight_updates/direct_reload.md",
+        "tests/models/mistral/mistral5/nvidia/specialized_decode/test_attention_front.py",
+        "tests/models/mistral/mistral5/nvidia/specialized_decode/test_gdp.py",
+        "tests/models/mistral/mistral5/nvidia/specialized_decode/test_mistral5_moe.py",
+        "tests/models/mistral/mistral5/nvidia/specialized_decode/test_mistral5_specialized_decode.py",
+        "tests/models/mistral/test_mistral5.py",
+        "tests/v1/attention/test_indexer_deepseek_v4_slot_mapping.py",
+        "vllm/model_executor/layers/fused_moe/experts/flashinfer_cutedsl_configs/README.md",
+        "vllm/models/kimi_k3/common/dsa_cache.py",
+        "vllm/models/mistral/mistral5/nvidia/model.py",
+        "vllm/models/mistral/mistral5/nvidia/mtp.py",
+        "vllm/models/mistral/mistral5/nvidia/sparse_mqa.py",
+        "vllm/models/mistral/mistral5/nvidia/specialized_decode/__init__.py"
+      ],
+      "symbols": [
+        "Blackwell",
+        "Latency",
+        "Mistral5",
+        "NemoChonk",
+        "README",
+        "attention",
+        "attention_front",
+        "decode",
+        "direct_reload",
+        "draft",
+        "dsa_cache",
+        "gdp",
+        "gdp_recurrence",
+        "model",
+        "model_state"
+      ],
+      "seeded_avoid": false,
+      "avoid_reason": null
+    },
+    {
+      "number": 77239,
+      "state": "MERGED",
+      "title": "[ROCm][Kimi-K3] Pass DSpark aux hidden states across pipeline stages",
+      "subsystems": [
+        "vllm_models"
+      ],
+      "model_dirs": [
+        "kimi_k3"
+      ],
+      "files": [
+        "tests/v1/worker/test_eagle3_aux_hidden_states_pp.py",
+        "vllm/models/kimi_k3/amd/linear.py"
+      ],
+      "symbols": [
+        "DSpark",
+        "Kimi",
+        "Pass",
+        "ROCm",
+        "linear",
+        "test_eagle3_aux_hidden_states_pp"
       ],
       "seeded_avoid": false,
       "avoid_reason": null
@@ -1246,38 +2422,6 @@
       "avoid_reason": null
     },
     {
-      "number": 77225,
-      "state": "OPEN",
-      "title": "[Perf][KV Offload] Reduce scheduler and manager CPU overhead on miss paths",
-      "subsystems": [
-        "kv_offload"
-      ],
-      "model_dirs": [],
-      "files": [
-        "tests/v1/kv_connector/unit/offloading_connector/test_scheduler.py",
-        "tests/v1/kv_offload/cpu/test_manager.py",
-        "vllm/distributed/kv_transfer/kv_connector/v1/offloading/scheduler.py",
-        "vllm/distributed/kv_transfer/kv_connector/v1/offloading/state.py",
-        "vllm/v1/core/kv_cache_manager.py",
-        "vllm/v1/kv_offload/base.py",
-        "vllm/v1/kv_offload/cpu/manager.py",
-        "vllm/v1/kv_offload/cpu/retention.py"
-      ],
-      "symbols": [
-        "Offload",
-        "Reduce",
-        "kv_cache_manager",
-        "manager",
-        "retention",
-        "scheduler",
-        "state",
-        "test_manager",
-        "test_scheduler"
-      ],
-      "seeded_avoid": false,
-      "avoid_reason": null
-    },
-    {
       "number": 77201,
       "state": "OPEN",
       "title": "[KV Offload] Plan NIXL copies in O(ops) and post one request per peer",
@@ -1299,83 +2443,6 @@
         "planning",
         "posting",
         "test_nixl"
-      ],
-      "seeded_avoid": false,
-      "avoid_reason": null
-    },
-    {
-      "number": 77195,
-      "state": "OPEN",
-      "title": "[Perf][KV Offload] Compute OffloadingConnector copy addresses across layers",
-      "subsystems": [
-        "kv_offload"
-      ],
-      "model_dirs": [],
-      "files": [
-        "tests/v1/kv_offload/cpu/endpoints/test_local.py",
-        "tests/v1/kv_offload/cpu/test_canonical_layout.py",
-        "tests/v1/kv_offload/cpu/test_planner.py",
-        "tests/v1/kv_offload/cpu/test_worker.py",
-        "vllm/v1/kv_offload/cpu/rows.py",
-        "vllm/v1/kv_offload/cpu/worker.py",
-        "vllm/v1/kv_offload/pointer_utils.py"
-      ],
-      "symbols": [
-        "Compute",
-        "Offload",
-        "OffloadingConnector",
-        "pointer_utils",
-        "rows",
-        "test_canonical_layout",
-        "test_local",
-        "test_planner",
-        "test_worker",
-        "worker"
-      ],
-      "seeded_avoid": false,
-      "avoid_reason": null
-    },
-    {
-      "number": 77192,
-      "state": "OPEN",
-      "title": "[Perf][KV Offload] Overlap store copies with compute once the data is old",
-      "subsystems": [
-        "kv_offload"
-      ],
-      "model_dirs": [],
-      "files": [
-        "tests/v1/kv_connector/unit/offloading_connector/test_config.py",
-        "tests/v1/kv_connector/unit/offloading_connector/test_preemption_offload.py",
-        "tests/v1/kv_connector/unit/offloading_connector/test_scheduler.py",
-        "tests/v1/kv_connector/unit/offloading_connector/test_worker.py",
-        "tests/v1/kv_connector/unit/offloading_connector/utils.py",
-        "tests/v1/kv_connector/unit/test_offloading_connector.py",
-        "tests/v1/kv_offload/cpu/test_canonical_layout.py",
-        "tests/v1/kv_offload/cpu/test_worker.py",
-        "tests/v1/kv_offload/fs/test_fs_worker.py",
-        "vllm/distributed/kv_transfer/kv_connector/v1/offloading/common.py",
-        "vllm/distributed/kv_transfer/kv_connector/v1/offloading/scheduler.py",
-        "vllm/distributed/kv_transfer/kv_connector/v1/offloading/state.py",
-        "vllm/distributed/kv_transfer/kv_connector/v1/offloading/store_triggers/base.py",
-        "vllm/distributed/kv_transfer/kv_connector/v1/offloading/store_triggers/boundary.py",
-        "vllm/distributed/kv_transfer/kv_connector/v1/offloading/store_triggers/candidates.py"
-      ],
-      "symbols": [
-        "Offload",
-        "Overlap",
-        "boundary",
-        "candidates",
-        "engine",
-        "job",
-        "on_compute",
-        "on_handoff",
-        "on_preemption",
-        "posting",
-        "scheduler",
-        "state",
-        "test_canonical_layout",
-        "test_config",
-        "test_fs_worker"
       ],
       "seeded_avoid": false,
       "avoid_reason": null
@@ -1405,6 +2472,72 @@
         "state",
         "test_manager",
         "test_scheduler"
+      ],
+      "seeded_avoid": false,
+      "avoid_reason": null
+    },
+    {
+      "number": 77177,
+      "state": "CLOSED",
+      "title": "[Recipe] Add a Qwen4-35B-A3B FP8 preset for 16K prompts on two B300s",
+      "subsystems": [
+        "vllm_models"
+      ],
+      "model_dirs": [],
+      "files": [
+        "recipes/models/Qwen/Qwen4-35B-A3B.yaml"
+      ],
+      "symbols": [
+        "B300s",
+        "Qwen4",
+        "Qwen4-35B-A3B",
+        "Recipe"
+      ],
+      "seeded_avoid": false,
+      "avoid_reason": null
+    },
+    {
+      "number": 77164,
+      "state": "OPEN",
+      "title": "[HiSparse][Qwen4Exp] Add cross-layer QSA lookahead prefetch and 4 KiB Direct-I/O NVMe tier",
+      "subsystems": [
+        "vllm_models"
+      ],
+      "model_dirs": [
+        "qwen4_exp"
+      ],
+      "files": [
+        "CMakeLists.txt",
+        "csrc/hisparse_purelru.cuh",
+        "csrc/hisparse_shared_lru.cu",
+        "tests/v1/hisparse/test_qsa_lookahead_and_nvme.py",
+        "tests/v1/hisparse/test_shared_lru_pool.py",
+        "vllm/config/attention.py",
+        "vllm/models/qwen4_exp/nvidia/model.py",
+        "vllm/models/qwen4_exp/nvidia/qsa.py",
+        "vllm/models/qwen4_exp/nvidia/qsa_indexer.py",
+        "vllm/v1/hisparse/binding.py",
+        "vllm/v1/hisparse/layout.py",
+        "vllm/v1/hisparse/nvme_tier.py",
+        "vllm/v1/hisparse/runtime.py",
+        "vllm/v1/hisparse/shared_pool.py"
+      ],
+      "symbols": [
+        "CMakeLists",
+        "Direct",
+        "HiSparse",
+        "NVMe",
+        "Qwen4Exp",
+        "attention",
+        "binding",
+        "hisparse_purelru",
+        "hisparse_shared_lru",
+        "layout",
+        "model",
+        "nvme_tier",
+        "qsa",
+        "qsa_indexer",
+        "runtime"
       ],
       "seeded_avoid": false,
       "avoid_reason": null
@@ -1442,6 +2575,53 @@
       "avoid_reason": null
     },
     {
+      "number": 77147,
+      "state": "OPEN",
+      "title": "[Bugfix][KV Offload] Promote once more after a claim loses its CPU room",
+      "subsystems": [
+        "kv_offload"
+      ],
+      "model_dirs": [],
+      "files": [
+        "docs/features/kv_offloading_usage.md",
+        "tests/v1/kv_connector/unit/offloading_connector/test_tiering_promotions.py",
+        "tests/v1/kv_offload/tiering/test_tiering_offloading.py",
+        "vllm/v1/kv_offload/tiering/manager.py"
+      ],
+      "symbols": [
+        "Bugfix",
+        "Offload",
+        "Promote",
+        "kv_offloading_usage",
+        "manager",
+        "test_tiering_offloading",
+        "test_tiering_promotions"
+      ],
+      "seeded_avoid": false,
+      "avoid_reason": null
+    },
+    {
+      "number": 77136,
+      "state": "MERGED",
+      "title": "[Recipe] Qwen4-35B-A3B: add official FP8 on Hygon BW1100 144 GB",
+      "subsystems": [
+        "vllm_models"
+      ],
+      "model_dirs": [],
+      "files": [
+        "recipes/models/Qwen/Qwen4-35B-A3B.yaml"
+      ],
+      "symbols": [
+        "BW1100",
+        "Hygon",
+        "Qwen4",
+        "Qwen4-35B-A3B",
+        "Recipe"
+      ],
+      "seeded_avoid": false,
+      "avoid_reason": null
+    },
+    {
       "number": 77133,
       "state": "MERGED",
       "title": "[Docs][KV Offload] Document the transfer, lookup and tiering metrics",
@@ -1464,72 +2644,268 @@
       "avoid_reason": null
     },
     {
-      "number": 77085,
-      "state": "MERGED",
-      "title": "[KV Offload] Skip later rank paths after a direct FS miss",
+      "number": 77121,
+      "state": "OPEN",
+      "title": "[Perf][Multimodal] Add native patch-budget vision chunking and cross-step prefill",
       "subsystems": [
-        "kv_offload"
+        "vllm_models"
       ],
-      "model_dirs": [],
+      "model_dirs": [
+        "glm5next"
+      ],
       "files": [
-        "tests/v1/kv_offload/fs/test_fs_manager.py",
-        "vllm/v1/kv_offload/file_mapper.py",
-        "vllm/v1/kv_offload/fs/lookup.py"
+        "rust/src/chat/src/backend/hf.rs",
+        "rust/src/chat/src/backend/mod.rs",
+        "rust/src/chat/src/multimodal.rs",
+        "rust/src/chat/src/multimodal/audio.rs",
+        "rust/src/chat/src/multimodal/cache.rs",
+        "rust/src/chat/src/multimodal/chunk.rs",
+        "rust/src/chat/src/multimodal/expand.rs",
+        "rust/src/chat/src/multimodal/image.rs",
+        "rust/src/chat/src/multimodal/models.rs",
+        "rust/src/chat/src/multimodal/registry.rs",
+        "rust/src/chat/src/multimodal/video.rs",
+        "rust/src/cmd/src/cli.rs",
+        "rust/src/cmd/src/cli/tests.rs",
+        "rust/src/server/examples/external_engine_openai_qwen.rs",
+        "rust/src/server/src/config.rs"
       ],
       "symbols": [
-        "Offload",
-        "Skip",
-        "file_mapper",
-        "lookup",
-        "test_fs_manager"
+        "Multimodal",
+        "arg_utils",
+        "audio",
+        "cache",
+        "chunk",
+        "cli",
+        "context",
+        "encoder_budget",
+        "encoder_runner",
+        "expand",
+        "external_engine_openai_qwen",
+        "hf",
+        "image",
+        "interface",
+        "lib"
       ],
       "seeded_avoid": false,
       "avoid_reason": null
     },
     {
-      "number": 77017,
+      "number": 77106,
+      "state": "MERGED",
+      "title": "[Bugfix][MiniMax-M3] Chunk eager vision tower forward to bound peak activation memory",
+      "subsystems": [
+        "vllm_models"
+      ],
+      "model_dirs": [
+        "minimax_m3"
+      ],
+      "files": [
+        "tests/models/minimax_m3/test_vision_tower_chunking.py",
+        "vllm/models/minimax_m3/common/vision_tower.py"
+      ],
+      "symbols": [
+        "Bugfix",
+        "Chunk",
+        "MiniMax",
+        "test_vision_tower_chunking",
+        "vision_tower"
+      ],
+      "seeded_avoid": false,
+      "avoid_reason": null
+    },
+    {
+      "number": 77101,
+      "state": "OPEN",
+      "title": "[ROCm][Kernel] Add FlyDSL NVFP4 W4A16 MoE experts for RDNA 3 and 3.5 (WIP)",
+      "subsystems": [
+        "vllm_models"
+      ],
+      "model_dirs": [
+        "inkling2",
+        "muse_spark"
+      ],
+      "files": [
+        ".buildkite/test_areas/kernels.yaml",
+        "benchmarks/kernels/benchmark_nvfp4_emulation_moe.py",
+        "docs/features/quantization/kernels.md",
+        "docs/models/supported_models.md",
+        "tests/kernels/quantization/test_nvfp4_emulation.py",
+        "tests/models/inkling2/test_moe.py",
+        "vllm/model_executor/kernels/rdna3_nvfp4.py",
+        "vllm/model_executor/layers/fused_moe/experts/rdna3_nvfp4/__init__.py",
+        "vllm/model_executor/layers/fused_moe/experts/rdna3_nvfp4/common.py",
+        "vllm/model_executor/layers/fused_moe/experts/rdna3_nvfp4/config.py",
+        "vllm/model_executor/layers/fused_moe/experts/rdna3_nvfp4/cooperative.py",
+        "vllm/model_executor/layers/fused_moe/experts/rdna3_nvfp4/dot.py",
+        "vllm/model_executor/layers/fused_moe/experts/rdna3_nvfp4/experts.py",
+        "vllm/model_executor/layers/fused_moe/experts/rdna3_nvfp4/grouped.py",
+        "vllm/model_executor/layers/fused_moe/experts/rdna3_nvfp4/launch.py"
+      ],
+      "symbols": [
+        "FlyDSL",
+        "Kernel",
+        "NVFP4",
+        "RDNA",
+        "ROCm",
+        "W4A16",
+        "benchmark_nvfp4_emulation_moe",
+        "cooperative",
+        "dot",
+        "experts",
+        "grouped",
+        "kernels",
+        "launch",
+        "model",
+        "modelopt"
+      ],
+      "seeded_avoid": false,
+      "avoid_reason": null
+    },
+    {
+      "number": 77097,
+      "state": "MERGED",
+      "title": "[Model] Pass embed_tokens prefix to VocabParallelEmbedding across models and MTP heads",
+      "subsystems": [
+        "vllm_models"
+      ],
+      "model_dirs": [
+        "hy_v4",
+        "step5"
+      ],
+      "files": [
+        "vllm/model_executor/models/ernie_mtp.py",
+        "vllm/model_executor/models/exaone4_5_mtp.py",
+        "vllm/model_executor/models/exaone_moe_mtp.py",
+        "vllm/model_executor/models/glm4_moe_lite_mtp.py",
+        "vllm/model_executor/models/glm4_moe_mtp.py",
+        "vllm/model_executor/models/glm_ocr_mtp.py",
+        "vllm/model_executor/models/hy_v3.py",
+        "vllm/model_executor/models/hy_v3_mtp.py",
+        "vllm/model_executor/models/interns2_mobius.py",
+        "vllm/model_executor/models/longcat_flash_mtp.py",
+        "vllm/model_executor/models/mimo_mtp.py",
+        "vllm/model_executor/models/mimo_v2_mtp.py",
+        "vllm/model_executor/models/openpangu_mtp.py",
+        "vllm/model_executor/models/step3p5.py",
+        "vllm/model_executor/models/step3p5_mtp.py"
+      ],
+      "symbols": [
+        "Model",
+        "Pass",
+        "VocabParallelEmbedding",
+        "embed_tokens",
+        "ernie_mtp",
+        "exaone4_5_mtp",
+        "exaone_moe_mtp",
+        "glm4_moe_lite_mtp",
+        "glm4_moe_mtp",
+        "glm_ocr_mtp",
+        "hy_v3",
+        "hy_v3_mtp",
+        "interns2_mobius",
+        "longcat_flash_mtp",
+        "mimo_mtp"
+      ],
+      "seeded_avoid": false,
+      "avoid_reason": null
+    },
+    {
+      "number": 77095,
+      "state": "MERGED",
+      "title": "[2/3][Bugfix][Blackwell] Fix 256-col TMEM zero-base trap and missing tcgen05 wait_ld in CuTeDSL kernels",
+      "subsystems": [
+        "vllm_models"
+      ],
+      "model_dirs": [
+        "kimi_k3",
+        "nemotron_shortcut"
+      ],
+      "files": [
+        "vllm/models/kimi_k3/nvidia/kv_balanced_mla/kernel.py",
+        "vllm/models/kimi_k3/nvidia/specialized_decode/cutedsl/common/primitives.py",
+        "vllm/models/kimi_k3/nvidia/specialized_decode/cutedsl/moe/small_batch/experts.py",
+        "vllm/models/nemotron_shortcut/nvidia/kernels/nemotron_shortcut_fc1_relu2q_sm100.py"
+      ],
+      "symbols": [
+        "Blackwell",
+        "Bugfix",
+        "CuTeDSL",
+        "TMEM",
+        "experts",
+        "kernel",
+        "nemotron_shortcut_fc1_relu2q_sm100",
+        "primitives"
+      ],
+      "seeded_avoid": false,
+      "avoid_reason": null
+    },
+    {
+      "number": 77071,
+      "state": "MERGED",
+      "title": "[1/3][Bugfix][Blackwell] Propagate TMEM base and harden tcgen05 lifecycle across _tcgen05 callers",
+      "subsystems": [
+        "vllm_models"
+      ],
+      "model_dirs": [
+        "common",
+        "ergo",
+        "minimax_m3"
+      ],
+      "files": [
+        "vllm/cute_utils/_tcgen05.py",
+        "vllm/model_executor/kernels/linear/cute_dsl/gemm_rs_ar.py",
+        "vllm/model_executor/layers/fused_moe/router/bf16x3_router_gemm_sm100.py",
+        "vllm/model_executor/layers/mamba/ops/gdn_chunk_cutedsl/kernel_h.py",
+        "vllm/model_executor/layers/mamba/ops/gdn_chunk_cutedsl/kernel_kkt_inv_uw.py",
+        "vllm/model_executor/layers/mamba/ops/gdn_chunk_cutedsl/kernel_o.py",
+        "vllm/models/common/ops/gemm_rs_ar.py",
+        "vllm/models/ergo/nvidia/specialized_decode/global_attention.py",
+        "vllm/models/minimax_m3/nvidia/ops/dense_gemm1_mxfp8.py",
+        "vllm/models/minimax_m3/nvidia/ops/qkv_index_fused_epilogue.py"
+      ],
+      "symbols": [
+        "Blackwell",
+        "Bugfix",
+        "Propagate",
+        "TMEM",
+        "_tcgen05",
+        "bf16x3_router_gemm_sm100",
+        "dense_gemm1_mxfp8",
+        "gemm_rs_ar",
+        "global_attention",
+        "kernel_h",
+        "kernel_kkt_inv_uw",
+        "kernel_o",
+        "qkv_index_fused_epilogue"
+      ],
+      "seeded_avoid": false,
+      "avoid_reason": null
+    },
+    {
+      "number": 76971,
       "state": "CLOSED",
-      "title": "[Bugfix][KV Offload] Reset store triggers when an async load fails",
+      "title": "[Perf][Mistral5] Update draft decode metadata inside the draft graph",
       "subsystems": [
-        "kv_offload"
+        "vllm_models"
       ],
-      "model_dirs": [],
+      "model_dirs": [
+        "kimi_k3",
+        "mistral"
+      ],
       "files": [
-        "tests/v1/kv_connector/unit/offloading_connector/test_scheduler.py",
-        "vllm/distributed/kv_transfer/kv_connector/v1/offloading/scheduler.py",
-        "vllm/distributed/kv_transfer/kv_connector/v1/offloading/store_triggers/base.py"
+        "tests/models/mistral/test_mistral5.py",
+        "tests/v1/attention/test_indexer_deepseek_v4_slot_mapping.py",
+        "vllm/models/kimi_k3/common/dsa_cache.py",
+        "vllm/models/mistral/mistral5/nvidia/sparse_mqa.py"
       ],
       "symbols": [
-        "Bugfix",
-        "Offload",
-        "Reset",
-        "scheduler",
-        "test_scheduler"
-      ],
-      "seeded_avoid": false,
-      "avoid_reason": null
-    },
-    {
-      "number": 77006,
-      "state": "MERGED",
-      "title": "[Bugfix][KV Offload] Store a recomputed suffix after a partial load failure",
-      "subsystems": [
-        "kv_offload"
-      ],
-      "model_dirs": [],
-      "files": [
-        "tests/v1/kv_connector/unit/offloading_connector/test_scheduler.py",
-        "vllm/distributed/kv_transfer/kv_connector/v1/offloading/scheduler.py",
-        "vllm/distributed/kv_transfer/kv_connector/v1/offloading/store_triggers/base.py",
-        "vllm/distributed/kv_transfer/kv_connector/v1/offloading/store_triggers/on_compute.py"
-      ],
-      "symbols": [
-        "Bugfix",
-        "Offload",
-        "Store",
-        "on_compute",
-        "scheduler",
-        "test_scheduler"
+        "Mistral5",
+        "Update",
+        "dsa_cache",
+        "sparse_mqa",
+        "test_indexer_deepseek_v4_slot_mapping",
+        "test_mistral5"
       ],
       "seeded_avoid": false,
       "avoid_reason": null
@@ -1623,44 +2999,159 @@
       "avoid_reason": null
     },
     {
-      "number": 76877,
-      "state": "MERGED",
-      "title": "[KV Offload] Remove key positions from ReqContext",
+      "number": 76908,
+      "state": "OPEN",
+      "title": "[Spec Decode] Add Qwen4 DSpine2 b8 drafting on MRV2",
       "subsystems": [
-        "kv_offload"
+        "ec_transfer",
+        "vllm_models"
       ],
       "model_dirs": [],
       "files": [
-        "tests/v1/kv_connector/unit/offloading_connector/test_events.py",
-        "tests/v1/kv_connector/unit/offloading_connector/test_scheduler.py",
-        "tests/v1/kv_offload/tiering/test_kvcr_tier.py",
-        "tests/v1/kv_offload/tiering/test_tiering_offloading.py",
-        "vllm/distributed/kv_transfer/kv_connector/v1/offloading/scheduler.py",
-        "vllm/distributed/kv_transfer/kv_connector/v1/offloading/state.py",
-        "vllm/distributed/kv_transfer/kv_connector/v1/offloading/store_triggers/boundary.py",
-        "vllm/distributed/kv_transfer/kv_connector/v1/offloading/store_triggers/on_handoff.py",
-        "vllm/v1/kv_offload/ARCHITECTURE.md",
-        "vllm/v1/kv_offload/CODE_PRINCIPLES.md",
-        "vllm/v1/kv_offload/base.py",
-        "vllm/v1/kv_offload/tiering/base.py",
-        "vllm/v1/kv_offload/tiering/kvcr/manager.py",
-        "vllm/v1/kv_offload/tiering/manager.py"
+        "docs/features/speculative_decoding/README.md",
+        "tests/models/registry.py",
+        "tests/v1/spec_decode/test_dspine2.py",
+        "vllm/model_executor/models/config.py",
+        "vllm/model_executor/models/qwen3_dspine.py",
+        "vllm/model_executor/models/qwen4_dspine2.py",
+        "vllm/model_executor/models/registry.py",
+        "vllm/transformers_utils/configs/eagle.py",
+        "vllm/v1/worker/gpu/spec_decode/dflash2/speculator.py",
+        "vllm/v1/worker/gpu/spec_decode/dspine/config.py",
+        "vllm/v1/worker/gpu/spec_decode/dspine/speculator.py",
+        "vllm/v1/worker/gpu/spec_decode/lilicorr/speculator.py"
       ],
       "symbols": [
-        "ARCHITECTURE",
-        "CODE_PRINCIPLES",
-        "Offload",
+        "DSpine2",
+        "Decode",
+        "MRV2",
+        "Qwen4",
+        "README",
+        "Spec",
+        "eagle",
+        "qwen3_dspine",
+        "qwen4_dspine2",
+        "registry",
+        "speculator",
+        "test_dspine2"
+      ],
+      "seeded_avoid": false,
+      "avoid_reason": null
+    },
+    {
+      "number": 76901,
+      "state": "MERGED",
+      "title": "[Bugfix][Distributed] Use one FlashInfer all-reduce workspace per row size",
+      "subsystems": [
+        "vllm_models"
+      ],
+      "model_dirs": [
+        "muse_spark",
+        "qwen3_5"
+      ],
+      "files": [
+        "tests/distributed/test_comm_ops.py",
+        "tests/distributed/test_flashinfer_all_reduce.py",
+        "vllm/compilation/passes/fusion/allreduce_rms_fusion.py",
+        "vllm/distributed/device_communicators/flashinfer_all_reduce.py",
+        "vllm/models/muse_spark/nvidia/specialized_decode/runtime/flashinfer_ops.py",
+        "vllm/models/qwen3_5/nvidia/ops/fused_allreduce_norm_quant.py"
+      ],
+      "symbols": [
+        "Bugfix",
+        "Distributed",
+        "FlashInfer",
+        "allreduce_rms_fusion",
+        "flashinfer_all_reduce",
+        "flashinfer_ops",
+        "fused_allreduce_norm_quant",
+        "test_comm_ops",
+        "test_flashinfer_all_reduce"
+      ],
+      "seeded_avoid": false,
+      "avoid_reason": null
+    },
+    {
+      "number": 76882,
+      "state": "OPEN",
+      "title": "[CI][ROCm] Speed up encoder graph tests and enable the remaining ones on ROCm",
+      "subsystems": [
+        "ec_transfer"
+      ],
+      "model_dirs": [],
+      "files": [
+        ".buildkite/intel_jobs/models_multimodal_intel.yaml",
+        "tests/models/multimodal/generation/test_audio_encoder_cudagraph.py",
+        "tests/models/multimodal/generation/test_qwen3_vl.py",
+        "tests/models/multimodal/generation/test_vit_cudagraph.py"
+      ],
+      "symbols": [
+        "ROCm",
+        "Speed",
+        "models_multimodal_intel",
+        "test_audio_encoder_cudagraph",
+        "test_qwen3_vl",
+        "test_vit_cudagraph"
+      ],
+      "seeded_avoid": false,
+      "avoid_reason": null
+    },
+    {
+      "number": 76881,
+      "state": "MERGED",
+      "title": "[Perf][GLM-5.3-Flash] Avoid materializing K-pool prefill windows on NVIDIA",
+      "subsystems": [
+        "vllm_models"
+      ],
+      "model_dirs": [
+        "glm5next"
+      ],
+      "files": [
+        "vllm/models/glm5next/nvidia/ops/kpool_compress.py",
+        "vllm/models/glm5next/nvidia/sparse_indexer.py"
+      ],
+      "symbols": [
+        "Avoid",
+        "Flash",
+        "NVIDIA",
+        "kpool_compress",
+        "sparse_indexer"
+      ],
+      "seeded_avoid": false,
+      "avoid_reason": null
+    },
+    {
+      "number": 76801,
+      "state": "MERGED",
+      "title": "[HYV4][Cleanup] Remove unreachable HPC iHC ops",
+      "subsystems": [
+        "vllm_models"
+      ],
+      "model_dirs": [
+        "hy_v4"
+      ],
+      "files": [
+        "vllm/_custom_ops.py",
+        "vllm/envs.py",
+        "vllm/model_executor/layers/hpc/__init__.py",
+        "vllm/model_executor/layers/hpc/hpc_ihc.py",
+        "vllm/model_executor/layers/hpc/hpc_module.py",
+        "vllm/model_executor/layers/hpc/rope_norm.py",
+        "vllm/models/hy_v4/amd/hc.py",
+        "vllm/models/hy_v4/amd/model.py",
+        "vllm/models/hy_v4/nvidia/hc.py"
+      ],
+      "symbols": [
+        "Cleanup",
+        "HYV4",
         "Remove",
-        "ReqContext",
-        "boundary",
-        "manager",
-        "on_handoff",
-        "scheduler",
-        "state",
-        "test_events",
-        "test_kvcr_tier",
-        "test_scheduler",
-        "test_tiering_offloading"
+        "_custom_ops",
+        "envs",
+        "hc",
+        "hpc_ihc",
+        "hpc_module",
+        "model",
+        "rope_norm"
       ],
       "seeded_avoid": false,
       "avoid_reason": null
@@ -1684,6 +3175,31 @@
         "Report",
         "manager",
         "test_kvcr_tier"
+      ],
+      "seeded_avoid": false,
+      "avoid_reason": null
+    },
+    {
+      "number": 76770,
+      "state": "OPEN",
+      "title": "[Bugfix][Tool Parser] Accept Responses FunctionTool schemas in hy_v4",
+      "subsystems": [
+        "vllm_models"
+      ],
+      "model_dirs": [],
+      "files": [
+        "tests/tool_parsers/test_hy_v4_tool_parser.py",
+        "vllm/tool_parsers/hy_v4_tool_parser.py"
+      ],
+      "symbols": [
+        "Accept",
+        "Bugfix",
+        "FunctionTool",
+        "Parser",
+        "Responses",
+        "Tool",
+        "hy_v4_tool_parser",
+        "test_hy_v4_tool_parser"
       ],
       "seeded_avoid": false,
       "avoid_reason": null
@@ -1754,23 +3270,53 @@
       "avoid_reason": null
     },
     {
-      "number": 76691,
-      "state": "OPEN",
-      "title": "[Bugfix][KV Offload] Account for evictable CPU hits in the lazy offload walk",
+      "number": 76602,
+      "state": "MERGED",
+      "title": "[Bugfix][Kimi K3] Use FlashInfer's warp split-K GEMM instead of a copy",
       "subsystems": [
-        "simple_kv_offload"
+        "vllm_models"
       ],
-      "model_dirs": [],
+      "model_dirs": [
+        "kimi_k3"
+      ],
       "files": [
-        "tests/v1/simple_kv_offload/test_scheduler.py",
-        "vllm/v1/simple_kv_offload/manager.py"
+        "tests/models/kimi_k3/nvidia/specialized_decode/test_specialized_decode_linears.py",
+        "vllm/models/kimi_k3/nvidia/specialized_decode/cutedsl/gemm/decode.py",
+        "vllm/models/kimi_k3/nvidia/specialized_decode/cutedsl/gemm/warp_splitk.py",
+        "vllm/models/kimi_k3/nvidia/specialized_decode/drafter/linears.py"
       ],
       "symbols": [
-        "Account",
         "Bugfix",
-        "Offload",
-        "manager",
-        "test_scheduler"
+        "FlashInfer",
+        "GEMM",
+        "Kimi",
+        "decode",
+        "linears",
+        "test_specialized_decode_linears",
+        "warp_splitk"
+      ],
+      "seeded_avoid": false,
+      "avoid_reason": null
+    },
+    {
+      "number": 76598,
+      "state": "CLOSED",
+      "title": "[Bugfix][HY-V4] Raise if no backend can apply the attention sink",
+      "subsystems": [
+        "vllm_models"
+      ],
+      "model_dirs": [
+        "hy_v4"
+      ],
+      "files": [
+        "tests/models/hy_v4/test_shardq_sinks.py",
+        "vllm/models/hy_v4/nvidia/attention.py"
+      ],
+      "symbols": [
+        "Bugfix",
+        "Raise",
+        "attention",
+        "test_shardq_sinks"
       ],
       "seeded_avoid": false,
       "avoid_reason": null
@@ -1814,1884 +3360,7 @@
       ],
       "seeded_avoid": false,
       "avoid_reason": null
-    },
-    {
-      "number": 76556,
-      "state": "MERGED",
-      "title": "[KV Offload][KV Events] List the blocks of a sliding-window CPU chunk",
-      "subsystems": [
-        "kv_offload"
-      ],
-      "model_dirs": [],
-      "files": [
-        "docs/features/kv_offloading_usage.md",
-        "tests/v1/kv_connector/unit/offloading_connector/test_events.py",
-        "tests/v1/kv_connector/unit/offloading_connector/test_scheduler.py",
-        "vllm/distributed/kv_transfer/kv_connector/v1/offloading/events.py",
-        "vllm/distributed/kv_transfer/kv_connector/v1/offloading/scheduler.py",
-        "vllm/distributed/kv_transfer/kv_connector/v1/offloading/store_triggers/candidates.py"
-      ],
-      "symbols": [
-        "Events",
-        "List",
-        "Offload",
-        "candidates",
-        "events",
-        "kv_offloading_usage",
-        "scheduler",
-        "test_events",
-        "test_scheduler"
-      ],
-      "seeded_avoid": false,
-      "avoid_reason": null
-    },
-    {
-      "number": 76513,
-      "state": "CLOSED",
-      "title": "[Bugfix][KV Offload] Return lazy stores to the eviction end",
-      "subsystems": [
-        "simple_kv_offload"
-      ],
-      "model_dirs": [],
-      "files": [
-        "tests/v1/simple_kv_offload/test_scheduler.py",
-        "vllm/v1/core/block_pool.py",
-        "vllm/v1/core/kv_cache_manager.py",
-        "vllm/v1/core/kv_cache_utils.py",
-        "vllm/v1/simple_kv_offload/manager.py"
-      ],
-      "symbols": [
-        "Bugfix",
-        "Offload",
-        "Return",
-        "block_pool",
-        "kv_cache_manager",
-        "kv_cache_utils",
-        "manager",
-        "test_scheduler"
-      ],
-      "seeded_avoid": false,
-      "avoid_reason": null
-    },
-    {
-      "number": 76306,
-      "state": "MERGED",
-      "title": "[Bugfix][KV Offload] Count other plans' unpinned residents in _admit_promotions",
-      "subsystems": [
-        "kv_offload"
-      ],
-      "model_dirs": [],
-      "files": [
-        "tests/v1/kv_offload/tiering/test_tiering_offloading.py",
-        "vllm/v1/kv_offload/tiering/manager.py"
-      ],
-      "symbols": [
-        "Bugfix",
-        "Count",
-        "Offload",
-        "manager",
-        "test_tiering_offloading"
-      ],
-      "seeded_avoid": false,
-      "avoid_reason": null
-    },
-    {
-      "number": 76238,
-      "state": "CLOSED",
-      "title": "[Bugfix][KV Offload] Reject non-positive block_size in build_offloading_config",
-      "subsystems": [
-        "kv_offload"
-      ],
-      "model_dirs": [],
-      "files": [
-        "tests/v1/kv_connector/unit/offloading_connector/test_config.py",
-        "vllm/distributed/kv_transfer/kv_connector/v1/offloading/config.py"
-      ],
-      "symbols": [
-        "Bugfix",
-        "Offload",
-        "Reject",
-        "block_size",
-        "build_offloading_config",
-        "test_config"
-      ],
-      "seeded_avoid": false,
-      "avoid_reason": null
-    },
-    {
-      "number": 76175,
-      "state": "MERGED",
-      "title": "[CI][EC] Add ECCPUConnector NIXL P2P integration test to CI",
-      "subsystems": [
-        "ec_transfer"
-      ],
-      "model_dirs": [],
-      "files": [
-        ".buildkite/intel_jobs/misc_intel.yaml",
-        ".buildkite/test_areas/disaggregated_ec.yaml",
-        "tools/pre_commit/test_tethering_allowlist.txt"
-      ],
-      "symbols": [
-        "ECCPUConnector",
-        "NIXL",
-        "disaggregated_ec",
-        "misc_intel",
-        "test_tethering_allowlist"
-      ],
-      "seeded_avoid": false,
-      "avoid_reason": null
-    },
-    {
-      "number": 76171,
-      "state": "MERGED",
-      "title": "[Bugfix][KV Offload] Report failed secondary store submissions",
-      "subsystems": [
-        "kv_offload"
-      ],
-      "model_dirs": [],
-      "files": [
-        "tests/v1/kv_offload/tiering/test_kvcr_tier.py",
-        "tests/v1/kv_offload/tiering/test_tiering_offloading.py",
-        "vllm/v1/kv_offload/tiering/base.py",
-        "vllm/v1/kv_offload/tiering/kvcr/manager.py"
-      ],
-      "symbols": [
-        "Bugfix",
-        "Offload",
-        "Report",
-        "manager",
-        "test_kvcr_tier",
-        "test_tiering_offloading"
-      ],
-      "seeded_avoid": false,
-      "avoid_reason": null
-    },
-    {
-      "number": 76143,
-      "state": "MERGED",
-      "title": "[Bugfix][EC] Skip local prompt embeddings in Mooncake consumer waits",
-      "subsystems": [
-        "ec_transfer"
-      ],
-      "model_dirs": [],
-      "files": [
-        "docs/features/mooncake_ec_connector_usage.md",
-        "tests/v1/ec_connector/unit/test_mooncake_prompt_embeds.py",
-        "tests/v1/ec_connector/unit/test_mooncake_unscheduled_loads.py",
-        "vllm/distributed/ec_transfer/ec_connector/mooncake/scheduler.py"
-      ],
-      "symbols": [
-        "Bugfix",
-        "Mooncake",
-        "Skip",
-        "mooncake_ec_connector_usage",
-        "scheduler",
-        "test_mooncake_prompt_embeds",
-        "test_mooncake_unscheduled_loads"
-      ],
-      "seeded_avoid": false,
-      "avoid_reason": null
-    },
-    {
-      "number": 76133,
-      "state": "OPEN",
-      "title": "[Feature][KV Offload] Support GDN state layers in the canonical layout",
-      "subsystems": [
-        "kv_offload"
-      ],
-      "model_dirs": [],
-      "files": [
-        "docs/features/kv_offloading_usage.md",
-        "tests/v1/kv_connector/unit/offloading_connector/test_canonical_mapping.py",
-        "tests/v1/kv_connector/unit/offloading_connector/test_config.py",
-        "tests/v1/kv_offload/cpu/endpoints/test_local.py",
-        "tests/v1/kv_offload/cpu/test_planner.py",
-        "tests/v1/kv_offload/cpu/test_worker.py",
-        "tests/v1/kv_offload/test_file_mapper.py",
-        "tests/v1/kv_offload/tiering/conftest.py",
-        "tests/v1/kv_offload/tiering/test_fs_tier.py",
-        "tests/v1/kv_offload/tiering/test_obj_tier.py",
-        "tests/v1/kv_offload/tiering/test_tiering_offloading.py",
-        "vllm/distributed/kv_transfer/kv_connector/v1/offloading/canonical_mapping.py",
-        "vllm/distributed/kv_transfer/kv_connector/v1/offloading/config.py",
-        "vllm/v1/kv_offload/async_lookup.py",
-        "vllm/v1/kv_offload/base.py"
-      ],
-      "symbols": [
-        "Feature",
-        "Offload",
-        "Support",
-        "async_lookup",
-        "canonical_mapping",
-        "conftest",
-        "file_mapper",
-        "kv_offloading_usage",
-        "local",
-        "lookup",
-        "manager",
-        "spec",
-        "test_canonical_mapping",
-        "test_config",
-        "test_file_mapper"
-      ],
-      "seeded_avoid": false,
-      "avoid_reason": null
-    },
-    {
-      "number": 76106,
-      "state": "OPEN",
-      "title": "[Bugfix][Scheduler] Prevent spec decode from starving Mamba prefills",
-      "subsystems": [
-        "ec_transfer"
-      ],
-      "model_dirs": [],
-      "files": [
-        "tests/v1/core/test_mamba_align_chunk_split.py",
-        "tests/v1/core/test_scheduler.py",
-        "tests/v1/e2e/test_replayssm_decode.py",
-        "vllm/v1/core/sched/scheduler.py"
-      ],
-      "symbols": [
-        "Bugfix",
-        "Mamba",
-        "Prevent",
-        "Scheduler",
-        "scheduler",
-        "test_mamba_align_chunk_split",
-        "test_replayssm_decode",
-        "test_scheduler"
-      ],
-      "seeded_avoid": false,
-      "avoid_reason": null
-    },
-    {
-      "number": 76097,
-      "state": "OPEN",
-      "title": "[Test][EC] Verify CPU loads in the encoder offload test",
-      "subsystems": [
-        "kv_offload",
-        "ec_transfer"
-      ],
-      "model_dirs": [],
-      "files": [
-        "tests/v1/ec_connector/unit/test_ec_cpu_connector.py"
-      ],
-      "symbols": [
-        "Verify",
-        "test_ec_cpu_connector"
-      ],
-      "seeded_avoid": false,
-      "avoid_reason": null
-    },
-    {
-      "number": 76034,
-      "state": "MERGED",
-      "title": "[KV Offload] Remove JobId from the FS thread pool",
-      "subsystems": [
-        "kv_offload",
-        "ec_transfer"
-      ],
-      "model_dirs": [],
-      "files": [
-        "vllm/distributed/ec_transfer/ec_connector/tiering/executor.py",
-        "vllm/v1/kv_offload/CODE_PRINCIPLES.md",
-        "vllm/v1/kv_offload/tiering/fs/manager.py",
-        "vllm/v1/kv_offload/tiering/fs/thread_pool.py"
-      ],
-      "symbols": [
-        "CODE_PRINCIPLES",
-        "JobId",
-        "Offload",
-        "Remove",
-        "executor",
-        "manager",
-        "thread_pool"
-      ],
-      "seeded_avoid": false,
-      "avoid_reason": null
-    },
-    {
-      "number": 76018,
-      "state": "CLOSED",
-      "title": "[Perf][Model] Add single-GPU sparse prefetch for offloaded NVFP4 experts",
-      "subsystems": [
-        "vllm_models"
-      ],
-      "model_dirs": [
-        "nemotron_shortcut"
-      ],
-      "files": [
-        "tests/model_executor/offloader/test_prefetch.py",
-        "tests/models/nemotron_shortcut/test_weight_prefetch.py",
-        "vllm/model_executor/offloader/prefetch.py",
-        "vllm/models/nemotron_shortcut/nvidia/model.py",
-        "vllm/models/nemotron_shortcut/nvidia/moe/prefetch.py",
-        "vllm/models/nemotron_shortcut/nvidia/moe/runner.py"
-      ],
-      "symbols": [
-        "Model",
-        "NVFP4",
-        "model",
-        "prefetch",
-        "runner",
-        "test_prefetch",
-        "test_weight_prefetch"
-      ],
-      "seeded_avoid": false,
-      "avoid_reason": null
-    },
-    {
-      "number": 76016,
-      "state": "MERGED",
-      "title": "[Bugfix][EPD] Declare embedding fields for Muse Glimmer",
-      "subsystems": [
-        "vllm_models"
-      ],
-      "model_dirs": [
-        "muse_glimmer"
-      ],
-      "files": [
-        "tests/models/multimodal/processing/test_muse_glimmer.py",
-        "vllm/models/muse_glimmer/common/model.py"
-      ],
-      "symbols": [
-        "Bugfix",
-        "Declare",
-        "Glimmer",
-        "Muse",
-        "model",
-        "test_muse_glimmer"
-      ],
-      "seeded_avoid": false,
-      "avoid_reason": null
-    },
-    {
-      "number": 75985,
-      "state": "OPEN",
-      "title": "[Perf][KV Offload] Overlap async KV offload loads with forward pass",
-      "subsystems": [
-        "kv_offload"
-      ],
-      "model_dirs": [],
-      "files": [
-        "tests/v1/kv_connector/unit/offloading_connector/test_worker.py",
-        "tests/v1/kv_connector/unit/offloading_connector/utils.py",
-        "tests/v1/kv_offload/cpu/engines/test_nixl.py",
-        "tests/v1/kv_offload/cpu/test_worker.py",
-        "tests/v1/kv_offload/fs/test_fs_worker.py",
-        "vllm/distributed/kv_transfer/kv_connector/v1/base.py",
-        "vllm/distributed/kv_transfer/kv_connector/v1/offloading/worker.py",
-        "vllm/distributed/kv_transfer/kv_connector/v1/offloading_connector.py",
-        "vllm/v1/kv_offload/ARCHITECTURE.md",
-        "vllm/v1/kv_offload/base.py",
-        "vllm/v1/kv_offload/cpu/engines/base.py",
-        "vllm/v1/kv_offload/cpu/engines/nixl/__init__.py",
-        "vllm/v1/kv_offload/cpu/engines/nixl/engine.py",
-        "vllm/v1/kv_offload/cpu/engines/nixl/job.py",
-        "vllm/v1/kv_offload/cpu/engines/nixl/types.py"
-      ],
-      "symbols": [
-        "ARCHITECTURE",
-        "Offload",
-        "Overlap",
-        "cuda",
-        "engine",
-        "job",
-        "offloading_connector",
-        "rocm",
-        "test_fs_worker",
-        "test_nixl",
-        "test_worker",
-        "torch",
-        "types",
-        "worker"
-      ],
-      "seeded_avoid": false,
-      "avoid_reason": null
-    },
-    {
-      "number": 75950,
-      "state": "MERGED",
-      "title": "[Bugfix][EC] Release GPU storage per ECCPU encoder cache entry on eviction",
-      "subsystems": [
-        "ec_transfer"
-      ],
-      "model_dirs": [],
-      "files": [
-        "tests/v1/ec_connector/unit/cpu/worker/test_worker.py",
-        "vllm/distributed/ec_transfer/ec_connector/cpu/common.py",
-        "vllm/distributed/ec_transfer/ec_connector/cpu/scheduler/__init__.py",
-        "vllm/distributed/ec_transfer/ec_connector/cpu/worker/__init__.py"
-      ],
-      "symbols": [
-        "Bugfix",
-        "ECCPU",
-        "Release",
-        "test_worker"
-      ],
-      "seeded_avoid": false,
-      "avoid_reason": null
-    },
-    {
-      "number": 75932,
-      "state": "MERGED",
-      "title": "[Bugfix][KV Offload] Zero stale R-SWA block ids and fence their pending stores",
-      "subsystems": [
-        "kv_offload"
-      ],
-      "model_dirs": [],
-      "files": [
-        "tests/v1/kv_connector/unit/offloading_connector/test_scheduler.py",
-        "vllm/distributed/kv_transfer/kv_connector/v1/offloading/scheduler.py",
-        "vllm/distributed/kv_transfer/kv_connector/v1/offloading/state.py",
-        "vllm/distributed/kv_transfer/kv_connector/v1/offloading/store_triggers/base.py",
-        "vllm/distributed/kv_transfer/kv_connector/v1/offloading/store_triggers/candidates.py",
-        "vllm/distributed/kv_transfer/kv_connector/v1/offloading/store_triggers/on_compute.py"
-      ],
-      "symbols": [
-        "Bugfix",
-        "Offload",
-        "Zero",
-        "candidates",
-        "on_compute",
-        "scheduler",
-        "state",
-        "test_scheduler"
-      ],
-      "seeded_avoid": false,
-      "avoid_reason": null
-    },
-    {
-      "number": 75917,
-      "state": "OPEN",
-      "title": "[KV Events] Scope AllBlocksCleared to a medium and publish CPU offload resets",
-      "subsystems": [
-        "kv_offload",
-        "simple_kv_offload"
-      ],
-      "model_dirs": [],
-      "files": [
-        "docs/features/kv_offloading_usage.md",
-        "examples/features/kv_events/kv_events_subscriber.py",
-        "rust/proto/README.md",
-        "rust/proto/kv_events.proto",
-        "rust/src/engine-core-client/src/protocol/kv_events.rs",
-        "rust/src/engine-core-client/src/tests/kv_event_batch_vector.json",
-        "rust/src/server/src/grpc/kv_events.rs",
-        "rust/src/server/src/grpc/tests.rs",
-        "tests/distributed/test_kv_cache_events.py",
-        "tests/v1/core/test_kv_cache_utils.py",
-        "tests/v1/core/test_prefix_caching.py",
-        "tests/v1/kv_connector/unit/offloading_connector/test_events.py",
-        "tests/v1/kv_connector/unit/test_mooncake_store_connector.py",
-        "tests/v1/kv_connector/unit/test_umbp_events.py",
-        "tests/v1/kv_offload/cpu/test_manager.py"
-      ],
-      "symbols": [
-        "AllBlocksCleared",
-        "Events",
-        "README",
-        "Scope",
-        "block_pool",
-        "connector",
-        "events",
-        "kv_event_batch_vector",
-        "kv_events",
-        "kv_events_subscriber",
-        "kv_offloading_usage",
-        "manager",
-        "scheduler",
-        "test_events",
-        "test_kv_cache_events"
-      ],
-      "seeded_avoid": false,
-      "avoid_reason": null
-    },
-    {
-      "number": 75909,
-      "state": "MERGED",
-      "title": "[Perf][KV Offload] Skip the offload commit while GPU blocks cannot hold a readable hit",
-      "subsystems": [
-        "kv_offload"
-      ],
-      "model_dirs": [],
-      "files": [
-        "tests/v1/kv_connector/unit/offloading_connector/test_scheduler.py",
-        "vllm/distributed/kv_transfer/kv_connector/v1/offloading/scheduler.py",
-        "vllm/distributed/kv_transfer/kv_connector/v1/offloading_connector.py"
-      ],
-      "symbols": [
-        "Offload",
-        "Skip",
-        "offloading_connector",
-        "scheduler",
-        "test_scheduler"
-      ],
-      "seeded_avoid": false,
-      "avoid_reason": null
-    },
-    {
-      "number": 75808,
-      "state": "OPEN",
-      "title": "[XPU][KV Offload] Pass is_src_access_order_any to swap_blocks_batch",
-      "subsystems": [
-        "kv_offload"
-      ],
-      "model_dirs": [],
-      "files": [
-        "vllm/_custom_ops.py"
-      ],
-      "symbols": [
-        "Offload",
-        "Pass",
-        "_custom_ops",
-        "is_src_access_order_any",
-        "swap_blocks_batch"
-      ],
-      "seeded_avoid": false,
-      "avoid_reason": null
-    },
-    {
-      "number": 75735,
-      "state": "OPEN",
-      "title": "[Debug] Check the scheduler's KV cache block bookkeeping",
-      "subsystems": [
-        "kv_offload",
-        "simple_kv_offload"
-      ],
-      "model_dirs": [],
-      "files": [
-        "docs/usage/troubleshooting.md",
-        "tests/v1/core/test_kv_block_check.py",
-        "tests/v1/kv_connector/unit/utils.py",
-        "vllm/distributed/kv_transfer/kv_connector/v1/base.py",
-        "vllm/distributed/kv_transfer/kv_connector/v1/mooncake/mooncake_connector.py",
-        "vllm/distributed/kv_transfer/kv_connector/v1/moriio/moriio_connector.py",
-        "vllm/distributed/kv_transfer/kv_connector/v1/multi_connector.py",
-        "vllm/distributed/kv_transfer/kv_connector/v1/nixl/base_scheduler.py",
-        "vllm/distributed/kv_transfer/kv_connector/v1/nixl/connector.py",
-        "vllm/distributed/kv_transfer/kv_connector/v1/offloading/scheduler.py",
-        "vllm/distributed/kv_transfer/kv_connector/v1/offloading_connector.py",
-        "vllm/distributed/kv_transfer/kv_connector/v1/simple_cpu_offload_connector.py",
-        "vllm/envs.py",
-        "vllm/v1/core/block_pool.py",
-        "vllm/v1/core/kv_block_check.py"
-      ],
-      "symbols": [
-        "Check",
-        "Debug",
-        "base_scheduler",
-        "block_pool",
-        "connector",
-        "envs",
-        "kv_block_check",
-        "manager",
-        "mooncake_connector",
-        "moriio_connector",
-        "multi_connector",
-        "offloading_connector",
-        "scheduler",
-        "simple_cpu_offload_connector",
-        "test_kv_block_check"
-      ],
-      "seeded_avoid": false,
-      "avoid_reason": null
-    },
-    {
-      "number": 75614,
-      "state": "MERGED",
-      "title": "[Core][KVConnector] Migrate SimpleCPUOffload and UMBP off BlockPool",
-      "subsystems": [
-        "kv_offload",
-        "simple_kv_offload"
-      ],
-      "model_dirs": [],
-      "files": [
-        "tests/v1/core/test_prefix_caching.py",
-        "tests/v1/kv_connector/umbp_test_utils.py",
-        "tests/v1/kv_connector/unit/test_umbp_core.py",
-        "tests/v1/kv_connector/unit/test_umbp_events.py",
-        "tests/v1/kv_connector/unit/test_umbp_hybrid.py",
-        "tests/v1/kv_connector/unit/test_umbp_lazy.py",
-        "tests/v1/simple_kv_offload/test_kv_events.py",
-        "tests/v1/simple_kv_offload/test_scheduler.py",
-        "vllm/distributed/kv_transfer/kv_connector/v1/offloading_connector.py",
-        "vllm/distributed/kv_transfer/kv_connector/v1/simple_cpu_offload_connector.py",
-        "vllm/distributed/kv_transfer/kv_connector/v1/umbp/connector.py",
-        "vllm/distributed/kv_transfer/kv_connector/v1/umbp/scheduler.py",
-        "vllm/v1/core/kv_cache_manager.py",
-        "vllm/v1/simple_kv_offload/manager.py"
-      ],
-      "symbols": [
-        "BlockPool",
-        "KVConnector",
-        "Migrate",
-        "SimpleCPUOffload",
-        "UMBP",
-        "connector",
-        "kv_cache_manager",
-        "manager",
-        "offloading_connector",
-        "scheduler",
-        "simple_cpu_offload_connector",
-        "test_kv_events",
-        "test_prefix_caching",
-        "test_scheduler",
-        "test_umbp_core"
-      ],
-      "seeded_avoid": false,
-      "avoid_reason": null
-    },
-    {
-      "number": 75536,
-      "state": "MERGED",
-      "title": "[Bugfix][EC] Skip prompt embeddings in CPU encoder cache saves",
-      "subsystems": [
-        "ec_transfer"
-      ],
-      "model_dirs": [],
-      "files": [
-        "tests/v1/ec_connector/unit/test_ec_cpu_connector.py",
-        "vllm/distributed/ec_transfer/ec_connector/cpu/scheduler/__init__.py"
-      ],
-      "symbols": [
-        "Bugfix",
-        "Skip",
-        "test_ec_cpu_connector"
-      ],
-      "seeded_avoid": false,
-      "avoid_reason": null
-    },
-    {
-      "number": 75485,
-      "state": "OPEN",
-      "title": "[Bugfix][Offloader] Stage only offloaded parameters and make prefetch offloading device-neutral",
-      "subsystems": [
-        "kv_offload"
-      ],
-      "model_dirs": [],
-      "files": [
-        "tests/basic_correctness/cpu_offload/test_cpu_offload.py",
-        "vllm/model_executor/offloader/prefetch.py",
-        "vllm/model_executor/offloader/uva.py"
-      ],
-      "symbols": [
-        "Bugfix",
-        "Offloader",
-        "Stage",
-        "prefetch",
-        "test_cpu_offload",
-        "uva"
-      ],
-      "seeded_avoid": false,
-      "avoid_reason": null
-    },
-    {
-      "number": 75336,
-      "state": "MERGED",
-      "title": "[Bugfix][EC] Keep a failed Mooncake reservation from failing the rest of its batch",
-      "subsystems": [
-        "ec_transfer"
-      ],
-      "model_dirs": [],
-      "files": [
-        "tests/v1/ec_connector/unit/test_mooncake_unscheduled_loads.py",
-        "vllm/distributed/ec_transfer/ec_connector/mooncake/producer.py"
-      ],
-      "symbols": [
-        "Bugfix",
-        "Keep",
-        "Mooncake",
-        "producer",
-        "test_mooncake_unscheduled_loads"
-      ],
-      "seeded_avoid": false,
-      "avoid_reason": null
-    },
-    {
-      "number": 75294,
-      "state": "OPEN",
-      "title": "[Bugfix][KV Offload] Retain Mamba prompt and decode boundaries through MTP handoff",
-      "subsystems": [
-        "kv_offload"
-      ],
-      "model_dirs": [],
-      "files": [
-        "tests/v1/core/test_prefix_caching.py",
-        "tests/v1/kv_connector/unit/offloading_connector/test_scheduler.py",
-        "vllm/v1/core/single_type_kv_cache_manager.py"
-      ],
-      "symbols": [
-        "Bugfix",
-        "Mamba",
-        "Offload",
-        "Retain",
-        "single_type_kv_cache_manager",
-        "test_prefix_caching",
-        "test_scheduler"
-      ],
-      "seeded_avoid": false,
-      "avoid_reason": null
-    },
-    {
-      "number": 75131,
-      "state": "MERGED",
-      "title": "[Bugfix][TieredOffloading][FS] Fix transfer time computation",
-      "subsystems": [
-        "kv_offload"
-      ],
-      "model_dirs": [],
-      "files": [
-        "tests/v1/kv_offload/tiering/test_fs_tier.py",
-        "vllm/v1/kv_offload/tiering/base.py",
-        "vllm/v1/kv_offload/tiering/fs/thread_pool.py",
-        "vllm/v1/kv_offload/tiering/metrics.py"
-      ],
-      "symbols": [
-        "Bugfix",
-        "TieredOffloading",
-        "metrics",
-        "test_fs_tier",
-        "thread_pool"
-      ],
-      "seeded_avoid": false,
-      "avoid_reason": null
-    },
-    {
-      "number": 75105,
-      "state": "OPEN",
-      "title": "[Feature][KV Offload] Add opt-in hugetlbfs backend for the CPU primary tier",
-      "subsystems": [
-        "kv_offload"
-      ],
-      "model_dirs": [],
-      "files": [
-        "docs/features/kv_offloading_usage.md",
-        "tests/v1/kv_offload/cpu/helpers.py",
-        "tests/v1/kv_offload/cpu/test_memory.py",
-        "tests/v1/kv_offload/cpu/test_shared_offload_region.py",
-        "tests/v1/kv_offload/tiering/test_tiering_offloading.py",
-        "vllm/v1/kv_offload/cpu/memory.py",
-        "vllm/v1/kv_offload/cpu/shared_offload_region.py",
-        "vllm/v1/kv_offload/cpu/spec.py",
-        "vllm/v1/kv_offload/tiering/spec.py"
-      ],
-      "symbols": [
-        "Feature",
-        "Offload",
-        "helpers",
-        "kv_offloading_usage",
-        "memory",
-        "shared_offload_region",
-        "spec",
-        "test_memory",
-        "test_shared_offload_region",
-        "test_tiering_offloading"
-      ],
-      "seeded_avoid": false,
-      "avoid_reason": null
-    },
-    {
-      "number": 74946,
-      "state": "MERGED",
-      "title": "[Bugfix][KV Offload][P2P] Give each control connection its own ZMQ routing id",
-      "subsystems": [
-        "kv_offload"
-      ],
-      "model_dirs": [],
-      "files": [
-        "tests/v1/kv_offload/tiering/p2p/test_manager.py",
-        "tests/v1/kv_offload/tiering/p2p/test_sessions.py",
-        "tests/v1/kv_offload/tiering/p2p/test_zmq_transport.py",
-        "tests/v1/kv_offload/tiering/test_p2p_lifecycle_e2e.py",
-        "vllm/v1/kv_offload/tiering/p2p/control/base.py",
-        "vllm/v1/kv_offload/tiering/p2p/control/zmq.py",
-        "vllm/v1/kv_offload/tiering/p2p/manager.py",
-        "vllm/v1/kv_offload/tiering/p2p/session/session.py"
-      ],
-      "symbols": [
-        "Bugfix",
-        "Give",
-        "Offload",
-        "manager",
-        "session",
-        "test_manager",
-        "test_p2p_lifecycle_e2e",
-        "test_sessions",
-        "test_zmq_transport",
-        "zmq"
-      ],
-      "seeded_avoid": false,
-      "avoid_reason": null
-    },
-    {
-      "number": 74931,
-      "state": "MERGED",
-      "title": "[XPU][EC] Enable host memory pinning on XPU",
-      "subsystems": [
-        "ec_transfer"
-      ],
-      "model_dirs": [],
-      "files": [
-        "tests/utils_/test_host_memory.py",
-        "tests/v1/ec_connector/integration/test_nixl_failure.py",
-        "tests/v1/ec_connector/unit/cpu/test_ec_shared_region.py",
-        "tests/v1/worker/test_utils.py",
-        "vllm/distributed/ec_transfer/ec_connector/cpu/ec_shared_region.py",
-        "vllm/utils/host_memory.py"
-      ],
-      "symbols": [
-        "Enable",
-        "ec_shared_region",
-        "host_memory",
-        "test_ec_shared_region",
-        "test_host_memory",
-        "test_nixl_failure",
-        "test_utils"
-      ],
-      "seeded_avoid": false,
-      "avoid_reason": null
-    },
-    {
-      "number": 74832,
-      "state": "MERGED",
-      "title": "[Bugfix][EC] Wake ECMooncake ControlClient poller on warm connections",
-      "subsystems": [
-        "ec_transfer"
-      ],
-      "model_dirs": [],
-      "files": [
-        "tests/v1/ec_connector/unit/test_mooncake_reset_local_cache.py",
-        "vllm/distributed/ec_transfer/ec_connector/mooncake/control.py"
-      ],
-      "symbols": [
-        "Bugfix",
-        "ControlClient",
-        "ECMooncake",
-        "Wake",
-        "control",
-        "test_mooncake_reset_local_cache"
-      ],
-      "seeded_avoid": false,
-      "avoid_reason": null
-    },
-    {
-      "number": 74753,
-      "state": "MERGED",
-      "title": "[Bugfix][EC] Scope ECCPUConnector tombstones to active in-flight readers",
-      "subsystems": [
-        "ec_transfer"
-      ],
-      "model_dirs": [],
-      "files": [
-        "tests/v1/ec_connector/unit/test_scheduler_nixl_consumer.py",
-        "vllm/distributed/ec_transfer/ec_connector/cpu/scheduler/__init__.py"
-      ],
-      "symbols": [
-        "Bugfix",
-        "ECCPUConnector",
-        "Scope",
-        "test_scheduler_nixl_consumer"
-      ],
-      "seeded_avoid": false,
-      "avoid_reason": null
-    },
-    {
-      "number": 74749,
-      "state": "OPEN",
-      "title": "[Core] Use snapshot prefix caching by default on supported layouts",
-      "subsystems": [
-        "simple_kv_offload"
-      ],
-      "model_dirs": [],
-      "files": [
-        "docs/features/automatic_prefix_caching.md",
-        "tests/engine/test_arg_utils.py",
-        "tests/entrypoints/e2e/serve/instrumentator/test_metrics.py",
-        "tests/v1/core/prefix_cache/snapshot_cache_utils.py",
-        "tests/v1/core/prefix_cache/test_hybrid_prefix_cache_hit_rate.py",
-        "tests/v1/core/prefix_cache/test_snapshot_prefix_cache.py",
-        "tests/v1/core/test_scheduler.py",
-        "tests/v1/core/test_single_type_kv_cache_manager.py",
-        "tests/v1/e2e/general/test_mamba_prefix_cache.py",
-        "tests/v1/engine/test_engine_core_client.py",
-        "tests/v1/kv_connector/unit/offloading_connector/test_preemption_offload.py",
-        "tests/v1/kv_connector/unit/offloading_connector/test_scheduler.py",
-        "tests/v1/kv_connector/unit/offloading_connector/utils.py",
-        "tests/v1/kv_connector/unit/test_config.py",
-        "tests/v1/kv_connector/unit/test_kv_load_failure_recovery.py"
-      ],
-      "symbols": [
-        "arg_utils",
-        "automatic_prefix_caching",
-        "block_pool",
-        "cache",
-        "connector",
-        "core",
-        "core_client",
-        "kv_cache_coordinator",
-        "kv_cache_interface",
-        "kv_cache_manager",
-        "kv_cache_utils",
-        "kv_transfer",
-        "manager",
-        "prefix_cache_eviction",
-        "request"
-      ],
-      "seeded_avoid": false,
-      "avoid_reason": null
-    },
-    {
-      "number": 74728,
-      "state": "OPEN",
-      "title": "[Recipe] Enable KV offloading for Inkling-2-Small",
-      "subsystems": [
-        "kv_offload"
-      ],
-      "model_dirs": [],
-      "files": [
-        "recipes/models/thinkingmachines/Inkling-2-Small.yaml"
-      ],
-      "symbols": [
-        "Enable",
-        "Inkling",
-        "Inkling-2-Small",
-        "Recipe",
-        "Small"
-      ],
-      "seeded_avoid": false,
-      "avoid_reason": null
-    },
-    {
-      "number": 74649,
-      "state": "OPEN",
-      "title": "[KV Connector] Declare per-layer KV hook use; refuse hook-dependent connectors on DSv4.1 AMD mono decode",
-      "subsystems": [
-        "kv_offload",
-        "simple_kv_offload",
-        "vllm_models"
-      ],
-      "model_dirs": [
-        "deepseek_v41"
-      ],
-      "files": [
-        "docs/features/kv_offloading_usage.md",
-        "tests/models/test_dsv41_mono_decode.py",
-        "tests/v1/kv_connector/unit/test_config.py",
-        "tests/v1/kv_connector/unit/test_multi_connector.py",
-        "vllm/distributed/kv_transfer/kv_connector/utils.py",
-        "vllm/distributed/kv_transfer/kv_connector/v1/base.py",
-        "vllm/distributed/kv_transfer/kv_connector/v1/mooncake/mooncake_connector.py",
-        "vllm/distributed/kv_transfer/kv_connector/v1/mooncake_store/connector.py",
-        "vllm/distributed/kv_transfer/kv_connector/v1/moriio/moriio_connector.py",
-        "vllm/distributed/kv_transfer/kv_connector/v1/multi_connector.py",
-        "vllm/distributed/kv_transfer/kv_connector/v1/nixl/connector.py",
-        "vllm/distributed/kv_transfer/kv_connector/v1/offloading_connector.py",
-        "vllm/distributed/kv_transfer/kv_connector/v1/simple_cpu_offload_connector.py",
-        "vllm/distributed/kv_transfer/kv_connector/v1/umbp/connector.py",
-        "vllm/models/deepseek_v41/amd/mono/README.md"
-      ],
-      "symbols": [
-        "Connector",
-        "DSv4",
-        "Declare",
-        "README",
-        "connector",
-        "kv_offloading_usage",
-        "mono_decode",
-        "mooncake_connector",
-        "moriio_connector",
-        "multi_connector",
-        "offloading_connector",
-        "simple_cpu_offload_connector",
-        "test_config",
-        "test_dsv41_mono_decode",
-        "test_multi_connector"
-      ],
-      "seeded_avoid": false,
-      "avoid_reason": null
-    },
-    {
-      "number": 74639,
-      "state": "MERGED",
-      "title": "[KV Offload] Document CPU hint retention and add a default TTL knob",
-      "subsystems": [
-        "kv_offload"
-      ],
-      "model_dirs": [],
-      "files": [
-        "docs/features/kv_offloading_usage.md",
-        "tests/v1/kv_offload/cpu/test_retention.py",
-        "tests/v1/kv_offload/test_factory.py",
-        "vllm/v1/kv_offload/cpu/hints.py",
-        "vllm/v1/kv_offload/cpu/manager.py",
-        "vllm/v1/kv_offload/cpu/retention.py",
-        "vllm/v1/kv_offload/cpu/spec.py"
-      ],
-      "symbols": [
-        "Document",
-        "Offload",
-        "hints",
-        "kv_offloading_usage",
-        "manager",
-        "retention",
-        "spec",
-        "test_factory",
-        "test_retention"
-      ],
-      "seeded_avoid": false,
-      "avoid_reason": null
-    },
-    {
-      "number": 74582,
-      "state": "MERGED",
-      "title": "[Bugfix][KV Offload] Keep a pinned key in its plan when the promotion skips it",
-      "subsystems": [
-        "kv_offload"
-      ],
-      "model_dirs": [],
-      "files": [
-        "tests/v1/kv_offload/tiering/test_tiering_offloading.py",
-        "vllm/v1/kv_offload/tiering/manager.py"
-      ],
-      "symbols": [
-        "Bugfix",
-        "Keep",
-        "Offload",
-        "manager",
-        "test_tiering_offloading"
-      ],
-      "seeded_avoid": false,
-      "avoid_reason": null
-    },
-    {
-      "number": 74560,
-      "state": "MERGED",
-      "title": "[Test] Support single-GPU hosts in KV offload and EC tiering tests",
-      "subsystems": [
-        "kv_offload",
-        "ec_transfer"
-      ],
-      "model_dirs": [],
-      "files": [
-        "tests/v1/ec_connector/unit/tiering/test_layout.py",
-        "tests/v1/kv_connector/unit/offloading_connector/test_scheduler.py"
-      ],
-      "symbols": [
-        "Support",
-        "test_layout",
-        "test_scheduler"
-      ],
-      "seeded_avoid": false,
-      "avoid_reason": null
-    },
-    {
-      "number": 74540,
-      "state": "MERGED",
-      "title": "[Bugfix][EC] Preserve republished filesystem entries after a read miss",
-      "subsystems": [
-        "ec_transfer"
-      ],
-      "model_dirs": [],
-      "files": [
-        "tests/v1/ec_connector/unit/tiering/test_filesystem.py",
-        "vllm/distributed/ec_transfer/ec_connector/tiering/executor.py",
-        "vllm/distributed/ec_transfer/ec_connector/tiering/filesystem.py"
-      ],
-      "symbols": [
-        "Bugfix",
-        "Preserve",
-        "executor",
-        "filesystem",
-        "test_filesystem"
-      ],
-      "seeded_avoid": false,
-      "avoid_reason": null
-    },
-    {
-      "number": 74446,
-      "state": "OPEN",
-      "title": "[Perf][MRV2] Bypass D2H Copy Engine HoL blocking for small async_copy_to_np via UVA SM writes",
-      "subsystems": [
-        "kv_offload",
-        "simple_kv_offload"
-      ],
-      "model_dirs": [],
-      "files": [
-        "tests/v1/worker/test_async_output_uva_d2h.py",
-        "vllm/utils/inflight_d2h.py",
-        "vllm/v1/kv_offload/cpu/platforms/cuda.py",
-        "vllm/v1/simple_kv_offload/copy_backend.py",
-        "vllm/v1/worker/gpu/async_utils.py"
-      ],
-      "symbols": [
-        "Bypass",
-        "Copy",
-        "Engine",
-        "MRV2",
-        "async_copy_to_np",
-        "async_utils",
-        "copy_backend",
-        "cuda",
-        "inflight_d2h",
-        "test_async_output_uva_d2h"
-      ],
-      "seeded_avoid": false,
-      "avoid_reason": null
-    },
-    {
-      "number": 74370,
-      "state": "OPEN",
-      "title": "[KV Offload] Batch manager lookups over ordered key slices",
-      "subsystems": [
-        "kv_offload",
-        "ec_transfer"
-      ],
-      "model_dirs": [],
-      "files": [
-        "docs/features/kv_offloading_usage.md",
-        "tests/v1/core/test_prefix_caching.py",
-        "tests/v1/kv_connector/unit/offloading_connector/test_events.py",
-        "tests/v1/kv_connector/unit/offloading_connector/test_preemption_offload.py",
-        "tests/v1/kv_connector/unit/offloading_connector/test_scheduler.py",
-        "tests/v1/kv_connector/unit/offloading_connector/test_tiering_promotions.py",
-        "tests/v1/kv_connector/unit/offloading_connector/utils.py",
-        "tests/v1/kv_offload/cpu/test_manager.py",
-        "tests/v1/kv_offload/cpu/test_retention.py",
-        "tests/v1/kv_offload/fs/test_fs_manager.py",
-        "tests/v1/kv_offload/test_async_lookup.py",
-        "tests/v1/kv_offload/tiering/conftest.py",
-        "tests/v1/kv_offload/tiering/p2p/test_manager.py",
-        "tests/v1/kv_offload/tiering/p2p/test_sessions.py",
-        "tests/v1/kv_offload/tiering/test_backpressure.py"
-      ],
-      "symbols": [
-        "Batch",
-        "Offload",
-        "async_lookup",
-        "conftest",
-        "filesystem",
-        "kv_offloading_usage",
-        "manager",
-        "scheduler",
-        "server",
-        "state",
-        "test_async_lookup",
-        "test_backpressure",
-        "test_events",
-        "test_fs_manager",
-        "test_fs_tier"
-      ],
-      "seeded_avoid": false,
-      "avoid_reason": null
-    },
-    {
-      "number": 74307,
-      "state": "MERGED",
-      "title": "[KV Offload] Commit a waiting load plan again instead of re-walking it",
-      "subsystems": [
-        "kv_offload"
-      ],
-      "model_dirs": [],
-      "files": [
-        "tests/v1/kv_connector/unit/offloading_connector/test_scheduler.py",
-        "tests/v1/kv_connector/unit/offloading_connector/test_tiering_promotions.py",
-        "tests/v1/kv_connector/unit/offloading_connector/utils.py",
-        "tests/v1/kv_offload/cpu/test_manager.py",
-        "tests/v1/kv_offload/fs/test_fs_manager.py",
-        "tests/v1/kv_offload/tiering/test_tier_poll_thread.py",
-        "tests/v1/kv_offload/tiering/test_tiering_offloading.py",
-        "vllm/distributed/kv_transfer/kv_connector/v1/offloading/scheduler.py",
-        "vllm/distributed/kv_transfer/kv_connector/v1/offloading/state.py",
-        "vllm/v1/kv_offload/base.py",
-        "vllm/v1/kv_offload/cpu/manager.py",
-        "vllm/v1/kv_offload/fs/manager.py",
-        "vllm/v1/kv_offload/tiering/manager.py"
-      ],
-      "symbols": [
-        "Commit",
-        "Offload",
-        "manager",
-        "scheduler",
-        "state",
-        "test_fs_manager",
-        "test_manager",
-        "test_scheduler",
-        "test_tier_poll_thread",
-        "test_tiering_offloading",
-        "test_tiering_promotions"
-      ],
-      "seeded_avoid": false,
-      "avoid_reason": null
-    },
-    {
-      "number": 74203,
-      "state": "MERGED",
-      "title": "[Bugfix][EC] Fix keep-mode pause hang while a queued request holds a CPU entry",
-      "subsystems": [
-        "ec_transfer"
-      ],
-      "model_dirs": [],
-      "files": [
-        "tests/v1/ec_connector/integration/test_filesystem_tiering.py",
-        "tests/v1/ec_connector/unit/cpu/scheduler/test_embedding_cache.py",
-        "tests/v1/ec_connector/unit/cpu/scheduler/test_scheduler.py",
-        "tests/v1/ec_connector/unit/test_session.py",
-        "tests/v1/ec_connector/unit/tiering/test_manager.py",
-        "tools/pre_commit/dead_code_allowlist.txt",
-        "vllm/distributed/ec_transfer/ec_connector/cpu/scheduler/__init__.py",
-        "vllm/distributed/ec_transfer/ec_connector/cpu/scheduler/embedding_cache.py",
-        "vllm/distributed/ec_transfer/ec_connector/cpu/session.py"
-      ],
-      "symbols": [
-        "Bugfix",
-        "dead_code_allowlist",
-        "embedding_cache",
-        "session",
-        "test_embedding_cache",
-        "test_filesystem_tiering",
-        "test_manager",
-        "test_scheduler",
-        "test_session"
-      ],
-      "seeded_avoid": false,
-      "avoid_reason": null
-    },
-    {
-      "number": 74198,
-      "state": "MERGED",
-      "title": "[KV Offload] Reserve a committed load with pins in the CPU manager",
-      "subsystems": [
-        "kv_offload"
-      ],
-      "model_dirs": [],
-      "files": [
-        "tests/v1/kv_offload/cpu/test_manager.py",
-        "vllm/v1/kv_offload/cpu/manager.py"
-      ],
-      "symbols": [
-        "Offload",
-        "Reserve",
-        "manager",
-        "test_manager"
-      ],
-      "seeded_avoid": false,
-      "avoid_reason": null
-    },
-    {
-      "number": 74150,
-      "state": "MERGED",
-      "title": "[Bugfix][EC] Prevent stale filesystem encoder cache hits after reset",
-      "subsystems": [
-        "ec_transfer"
-      ],
-      "model_dirs": [],
-      "files": [
-        "tests/v1/ec_connector/integration/test_filesystem_tiering.py",
-        "tests/v1/ec_connector/unit/tiering/test_manager.py",
-        "vllm/distributed/ec_transfer/ec_connector/tiering/connector.py",
-        "vllm/distributed/ec_transfer/ec_connector/tiering/manager.py",
-        "vllm/distributed/ec_transfer/ec_connector/tiering/scheduler.py"
-      ],
-      "symbols": [
-        "Bugfix",
-        "Prevent",
-        "connector",
-        "manager",
-        "scheduler",
-        "test_filesystem_tiering",
-        "test_manager"
-      ],
-      "seeded_avoid": false,
-      "avoid_reason": null
-    },
-    {
-      "number": 73919,
-      "state": "MERGED",
-      "title": "[Bugfix][EC] Fix KeyError when a filesystem read lands after an encoder cache reset",
-      "subsystems": [
-        "ec_transfer"
-      ],
-      "model_dirs": [],
-      "files": [
-        "tests/v1/ec_connector/integration/test_filesystem_tiering.py",
-        "tests/v1/ec_connector/unit/tiering/test_manager.py",
-        "vllm/distributed/ec_transfer/ec_connector/tiering/manager.py"
-      ],
-      "symbols": [
-        "Bugfix",
-        "KeyError",
-        "manager",
-        "test_filesystem_tiering",
-        "test_manager"
-      ],
-      "seeded_avoid": false,
-      "avoid_reason": null
-    },
-    {
-      "number": 73790,
-      "state": "OPEN",
-      "title": "[Core] Track shared block dependencies for hybrid prefix caching",
-      "subsystems": [
-        "simple_kv_offload"
-      ],
-      "model_dirs": [],
-      "files": [
-        "docs/design/hybrid_kv_cache_manager.md",
-        "docs/features/automatic_prefix_caching.md",
-        "tests/v1/core/prefix_cache/test_partial_prefix_cache_hits.py",
-        "tests/v1/core/test_kv_cache_utils.py",
-        "tests/v1/core/test_prefix_caching.py",
-        "tests/v1/core/test_scheduler.py",
-        "tests/v1/e2e/general/test_correctness_sliding_window.py",
-        "tests/v1/e2e/general/test_mamba_prefix_cache.py",
-        "tests/v1/kv_connector/umbp_test_utils.py",
-        "tests/v1/kv_connector/unit/offloading_connector/test_preemption_offload.py",
-        "tests/v1/kv_connector/unit/offloading_connector/test_scheduler.py",
-        "tests/v1/kv_connector/unit/test_mooncake_store_coordinator.py",
-        "tests/v1/kv_connector/unit/test_mooncake_store_scheduler.py",
-        "tests/v1/kv_connector/unit/test_mooncake_store_worker.py",
-        "tests/v1/kv_connector/unit/utils.py"
-      ],
-      "symbols": [
-        "Track",
-        "arg_utils",
-        "automatic_prefix_caching",
-        "block_pool",
-        "cache",
-        "coordinator",
-        "hybrid_kv_cache_manager",
-        "kv_cache_coordinator",
-        "kv_cache_interface",
-        "kv_cache_manager",
-        "kv_cache_utils",
-        "manager",
-        "prefix_cache_lookup",
-        "request",
-        "scheduler"
-      ],
-      "seeded_avoid": false,
-      "avoid_reason": null
-    },
-    {
-      "number": 73641,
-      "state": "OPEN",
-      "title": "[Chore] Burn down the ty baseline: Phase 2, PR 10 (vllm/distributed/)",
-      "subsystems": [
-        "ec_transfer"
-      ],
-      "model_dirs": [],
-      "files": [
-        "tools/pre_commit/ty-baseline.json",
-        "vllm/distributed/device_communicators/all2all.py",
-        "vllm/distributed/device_communicators/base_device_communicator.py",
-        "vllm/distributed/device_communicators/cuda_wrapper.py",
-        "vllm/distributed/device_communicators/flashinfer_pcie_ipc_all_reduce.py",
-        "vllm/distributed/device_communicators/mooncake_ep.py",
-        "vllm/distributed/device_communicators/shm_broadcast.py",
-        "vllm/distributed/device_communicators/shm_object_storage.py",
-        "vllm/distributed/ec_transfer/ec_connector/cpu/data/moriio.py",
-        "vllm/distributed/ec_transfer/ec_connector/mooncake/config.py",
-        "vllm/distributed/ec_transfer/ec_connector/mooncake/transfer.py",
-        "vllm/distributed/eplb/eplb_communicator.py",
-        "vllm/distributed/kv_transfer/kv_connector/v1/lmcache_connector.py",
-        "vllm/distributed/kv_transfer/kv_connector/v1/lmcache_integration/utils.py",
-        "vllm/distributed/kv_transfer/kv_connector/v1/lmcache_integration/vllm_v1_adapter.py"
-      ],
-      "symbols": [
-        "Burn",
-        "Chore",
-        "Phase",
-        "all2all",
-        "base_device_communicator",
-        "base_worker",
-        "connector",
-        "coordinator",
-        "cuda_wrapper",
-        "data",
-        "eplb_communicator",
-        "flashinfer_pcie_ipc_all_reduce",
-        "lmcache_connector",
-        "mooncake_connector",
-        "mooncake_ep"
-      ],
-      "seeded_avoid": false,
-      "avoid_reason": null
-    },
-    {
-      "number": 73634,
-      "state": "OPEN",
-      "title": "[Bugfix][KV Offload][P2P] Keep inflight RDMA pins on terminal empty FetchMsg",
-      "subsystems": [
-        "kv_offload"
-      ],
-      "model_dirs": [],
-      "files": [
-        "tests/v1/kv_offload/tiering/p2p/test_sessions.py",
-        "vllm/v1/kv_offload/tiering/p2p/session/server.py"
-      ],
-      "symbols": [
-        "Bugfix",
-        "FetchMsg",
-        "Keep",
-        "Offload",
-        "RDMA",
-        "server",
-        "test_sessions"
-      ],
-      "seeded_avoid": false,
-      "avoid_reason": null
-    },
-    {
-      "number": 73631,
-      "state": "OPEN",
-      "title": "Add CPU Offloading support for Inkling2 Small on DGX Station",
-      "subsystems": [
-        "vllm_models"
-      ],
-      "model_dirs": [
-        "inkling2"
-      ],
-      "files": [
-        "docs/models/supported_models.md",
-        "tests/models/inkling2/test_model.py",
-        "vllm/models/inkling2/nvidia/model.py"
-      ],
-      "symbols": [
-        "Inkling2",
-        "Offloading",
-        "Small",
-        "Station",
-        "model",
-        "supported_models",
-        "test_model"
-      ],
-      "seeded_avoid": false,
-      "avoid_reason": null
-    },
-    {
-      "number": 73597,
-      "state": "OPEN",
-      "title": "[Bugfix][KV Connector] Unify fused decode connector admission",
-      "subsystems": [
-        "kv_offload",
-        "simple_kv_offload",
-        "vllm_models"
-      ],
-      "model_dirs": [
-        "deepseek_v4",
-        "deepseek_v41",
-        "ergo",
-        "glm5next",
-        "kimi_k3",
-        "minimax_m3",
-        "mistral",
-        "muse_spark",
-        "qwen3_5",
-        "qwen4_exp"
-      ],
-      "files": [
-        "docs/features/amd_kernels.md",
-        "docs/features/kv_offloading_usage.md",
-        "tests/models/ergo/amd/test_mono_host.py",
-        "tests/models/kimi_k3/amd_specialized_decode/test_runtime.py",
-        "tests/models/minimax_m3/test_mono_host.py",
-        "tests/models/mistral/mistral_large4/amd_specialized_decode/test_runtime.py",
-        "tests/models/qwen3_5/xpu_specialized_decode/test_config.py",
-        "tests/models/test_dsv41_mono_decode.py",
-        "tests/models/test_dsv4_mono_decode.py",
-        "tests/models/test_muse_spark_rocm_mono.py",
-        "tests/v1/kv_connector/unit/test_config.py",
-        "tests/v1/kv_connector/unit/test_multi_connector.py",
-        "vllm/distributed/kv_transfer/kv_connector/utils.py",
-        "vllm/distributed/kv_transfer/kv_connector/v1/base.py",
-        "vllm/distributed/kv_transfer/kv_connector/v1/mooncake/mooncake_connector.py"
-      ],
-      "symbols": [
-        "AGENTS",
-        "Bugfix",
-        "Connector",
-        "README",
-        "Unify",
-        "amd_kernels",
-        "connector",
-        "decoder",
-        "dispatch",
-        "kv_offloading_usage",
-        "mono_decode",
-        "mooncake_connector",
-        "moriio_connector",
-        "multi_connector",
-        "offloading_connector"
-      ],
-      "seeded_avoid": false,
-      "avoid_reason": null
-    },
-    {
-      "number": 73439,
-      "state": "MERGED",
-      "title": "[Bugfix][EC] Assign distinct ECMooncake control ports to PCP shards",
-      "subsystems": [
-        "ec_transfer"
-      ],
-      "model_dirs": [],
-      "files": [
-        "docs/features/mooncake_ec_connector_usage.md",
-        "examples/disaggregated/disaggregated_encoder/README.md",
-        "tests/distributed/test_context_parallel.py",
-        "vllm/distributed/ec_transfer/ec_connector/mooncake/config.py",
-        "vllm/distributed/ec_transfer/ec_connector/mooncake/worker.py"
-      ],
-      "symbols": [
-        "Assign",
-        "Bugfix",
-        "ECMooncake",
-        "README",
-        "mooncake_ec_connector_usage",
-        "test_context_parallel",
-        "worker"
-      ],
-      "seeded_avoid": false,
-      "avoid_reason": null
-    },
-    {
-      "number": 73230,
-      "state": "OPEN",
-      "title": "[Bugfix][EC] Fall back to the temp dir when /dev/shm is unavailable",
-      "subsystems": [
-        "ec_transfer"
-      ],
-      "model_dirs": [],
-      "files": [
-        "docs/features/ec_cpu_connector.md",
-        "tests/v1/ec_connector/unit/cpu/test_ec_shared_region.py",
-        "vllm/distributed/ec_transfer/ec_connector/cpu/ec_shared_region.py",
-        "vllm/envs.py"
-      ],
-      "symbols": [
-        "Bugfix",
-        "Fall",
-        "ec_cpu_connector",
-        "ec_shared_region",
-        "envs",
-        "test_ec_shared_region"
-      ],
-      "seeded_avoid": false,
-      "avoid_reason": null
-    },
-    {
-      "number": 73187,
-      "state": "MERGED",
-      "title": "[KV Offload] Move promotion into commit_hits and make lookup discovery-only",
-      "subsystems": [
-        "kv_offload"
-      ],
-      "model_dirs": [],
-      "files": [
-        "docs/features/kv_offloading_usage.md",
-        "tests/v1/kv_offload/tiering/p2p/test_manager.py",
-        "tests/v1/kv_offload/tiering/p2p/test_sessions.py",
-        "tests/v1/kv_offload/tiering/test_backpressure.py",
-        "tests/v1/kv_offload/tiering/test_tier_poll_thread.py",
-        "tests/v1/kv_offload/tiering/test_tiering_offloading.py",
-        "vllm/v1/kv_offload/base.py",
-        "vllm/v1/kv_offload/tiering/base.py",
-        "vllm/v1/kv_offload/tiering/manager.py",
-        "vllm/v1/kv_offload/tiering/p2p/session/server.py"
-      ],
-      "symbols": [
-        "Move",
-        "Offload",
-        "commit_hits",
-        "kv_offloading_usage",
-        "manager",
-        "server",
-        "test_backpressure",
-        "test_manager",
-        "test_sessions",
-        "test_tier_poll_thread",
-        "test_tiering_offloading"
-      ],
-      "seeded_avoid": false,
-      "avoid_reason": null
-    },
-    {
-      "number": 72817,
-      "state": "MERGED",
-      "title": "[Bugfix][Frontend] Offload non-streaming chat parsing from the event loop",
-      "subsystems": [
-        "kv_offload"
-      ],
-      "model_dirs": [],
-      "files": [
-        "tests/entrypoints/unit_tests/openai/chat_completion/test_serving_chat.py",
-        "vllm/entrypoints/openai/chat_completion/serving.py"
-      ],
-      "symbols": [
-        "Bugfix",
-        "Frontend",
-        "Offload",
-        "serving",
-        "test_serving_chat"
-      ],
-      "seeded_avoid": false,
-      "avoid_reason": null
-    },
-    {
-      "number": 72780,
-      "state": "OPEN",
-      "title": "[Ty][Core] Fix call diagnostics without new suppressions (#72417)",
-      "subsystems": [
-        "kv_offload",
-        "vllm_models"
-      ],
-      "model_dirs": [
-        "inkling",
-        "muse_spark",
-        "nemotron_shortcut"
-      ],
-      "files": [
-        "tests/entrypoints/e2e/serve/tokenize/test_tokenization.py",
-        "tests/fusion/test_quant_activation_contract.py",
-        "tests/kernels/moe/utils.py",
-        "tests/kernels/quantization/test_marlin_gemm.py",
-        "tests/models/deepseek_v41/nvidia/test_quantization.py",
-        "tests/models/glm5next/test_specialized_decode_mega_moe.py",
-        "tests/models/multimodal/processing/test_common.py",
-        "tests/models/multimodal/processing/test_llama4.py",
-        "tests/models/nemotron_shortcut/test_mtp.py",
-        "tests/models/transformers/test_backend.py",
-        "tests/parser/engine/test_parser_engine.py",
-        "tests/quantization/test_auto_gptq.py",
-        "tests/renderers/test_completions.py",
-        "tests/renderers/test_hf.py",
-        "tests/test_config.py"
-      ],
-      "symbols": [
-        "bert_with_rope",
-        "dp_prefill_hold",
-        "factory",
-        "flashinfer",
-        "gpt_oss_triton_kernels_moe",
-        "hf",
-        "interfaces",
-        "k2_horizon",
-        "llama4",
-        "llm",
-        "mimo_v2",
-        "mistral",
-        "model",
-        "model_manager",
-        "mtp"
-      ],
-      "seeded_avoid": false,
-      "avoid_reason": null
-    },
-    {
-      "number": 72612,
-      "state": "OPEN",
-      "title": "[Feature][KV Connector][Mooncake] Add RD2H (Remote Device-to-Host) KV transfer",
-      "subsystems": [
-        "kv_offload"
-      ],
-      "model_dirs": [],
-      "files": [
-        "docs/features/mooncake_connector_usage.md",
-        "tests/v1/kv_connector/unit/test_mooncake_rd2h.py",
-        "vllm/distributed/kv_transfer/kv_connector/v1/mooncake/metadata.py",
-        "vllm/distributed/kv_transfer/kv_connector/v1/mooncake/mooncake_connector.py",
-        "vllm/distributed/kv_transfer/kv_connector/v1/mooncake/protocol.py",
-        "vllm/distributed/kv_transfer/kv_connector/v1/mooncake/rd2h.py",
-        "vllm/distributed/kv_transfer/kv_connector/v1/offloading/worker.py",
-        "vllm/v1/kv_offload/cpu/endpoints/base.py",
-        "vllm/v1/kv_offload/cpu/endpoints/local.py",
-        "vllm/v1/kv_offload/cpu/rows.py",
-        "vllm/v1/kv_offload/cpu/worker.py"
-      ],
-      "symbols": [
-        "Connector",
-        "Device",
-        "Feature",
-        "Host",
-        "Mooncake",
-        "RD2H",
-        "Remote",
-        "local",
-        "metadata",
-        "mooncake_connector",
-        "mooncake_connector_usage",
-        "protocol",
-        "rd2h",
-        "rows",
-        "test_mooncake_rd2h"
-      ],
-      "seeded_avoid": false,
-      "avoid_reason": null
-    },
-    {
-      "number": 72278,
-      "state": "OPEN",
-      "title": "[Feature][Multimodal] Add a metadata-only processor cache for UUID image reuse",
-      "subsystems": [
-        "ec_transfer"
-      ],
-      "model_dirs": [],
-      "files": [
-        "docs/configuration/optimization.md",
-        "docs/features/ec_cpu_connector.md",
-        "tests/multimodal/test_cache.py",
-        "tests/v1/core/test_async_scheduler.py",
-        "tests/v1/core/test_scheduler.py",
-        "tests/v1/core/utils.py",
-        "tests/v1/ec_connector/unit/cpu/scheduler/test_scheduler.py",
-        "tests/v1/ec_connector/unit/test_ec_cpu_connector.py",
-        "tests/v1/ec_connector/unit/utils.py",
-        "vllm/config/multimodal.py",
-        "vllm/config/vllm.py",
-        "vllm/distributed/ec_transfer/ec_connector/base.py",
-        "vllm/distributed/ec_transfer/ec_connector/cpu/connector.py",
-        "vllm/distributed/ec_transfer/ec_connector/cpu/scheduler/__init__.py",
-        "vllm/multimodal/cache/base.py"
-      ],
-      "symbols": [
-        "Feature",
-        "Multimodal",
-        "UUID",
-        "connector",
-        "ec_cpu_connector",
-        "factories",
-        "multimodal",
-        "optimization",
-        "processor",
-        "scheduler",
-        "test_async_scheduler",
-        "test_cache",
-        "test_ec_cpu_connector",
-        "test_scheduler",
-        "vllm"
-      ],
-      "seeded_avoid": false,
-      "avoid_reason": null
-    },
-    {
-      "number": 72012,
-      "state": "MERGED",
-      "title": "[Bugfix][EC] Free Mooncake receive slots of requests that finish unscheduled",
-      "subsystems": [
-        "ec_transfer"
-      ],
-      "model_dirs": [],
-      "files": [
-        "tests/v1/ec_connector/unit/test_mooncake_reset_local_cache.py",
-        "tests/v1/ec_connector/unit/test_mooncake_unscheduled_loads.py",
-        "vllm/distributed/ec_transfer/ec_connector/mooncake/memory.py",
-        "vllm/distributed/ec_transfer/ec_connector/mooncake/metadata.py",
-        "vllm/distributed/ec_transfer/ec_connector/mooncake/scheduler.py",
-        "vllm/distributed/ec_transfer/ec_connector/mooncake/state.py",
-        "vllm/distributed/ec_transfer/ec_connector/mooncake/worker.py"
-      ],
-      "symbols": [
-        "Bugfix",
-        "Free",
-        "Mooncake",
-        "memory",
-        "metadata",
-        "scheduler",
-        "state",
-        "test_mooncake_reset_local_cache",
-        "test_mooncake_unscheduled_loads",
-        "worker"
-      ],
-      "seeded_avoid": false,
-      "avoid_reason": null
-    },
-    {
-      "number": 71800,
-      "state": "MERGED",
-      "title": "[Bugfix][KV Offload] Preserve mixed-width transfer regions in direct filesystem caches",
-      "subsystems": [
-        "kv_offload"
-      ],
-      "model_dirs": [],
-      "files": [
-        "tests/v1/kv_offload/fs/test_fs_worker.py",
-        "vllm/v1/kv_offload/fs/worker.py"
-      ],
-      "symbols": [
-        "Bugfix",
-        "Offload",
-        "Preserve",
-        "test_fs_worker",
-        "worker"
-      ],
-      "seeded_avoid": false,
-      "avoid_reason": null
-    },
-    {
-      "number": 71675,
-      "state": "MERGED",
-      "title": "[Bugfix][EC Connector] Prevent late notifs/ACKs and NIXL releases from corrupting embeddings",
-      "subsystems": [
-        "ec_transfer"
-      ],
-      "model_dirs": [],
-      "files": [
-        "tests/v1/ec_connector/integration/test_nixl_failure.py",
-        "tests/v1/ec_connector/unit/cpu/scheduler/test_scheduler.py",
-        "tests/v1/ec_connector/unit/cpu/test_ec_shared_region.py",
-        "tests/v1/ec_connector/unit/test_data.py",
-        "tests/v1/ec_connector/unit/test_protocol.py",
-        "tests/v1/ec_connector/unit/test_scheduler_nixl_consumer.py",
-        "tests/v1/ec_connector/unit/test_scheduler_nixl_ctor.py",
-        "tests/v1/ec_connector/unit/test_session.py",
-        "vllm/distributed/ec_transfer/ec_connector/cpu/data/base.py",
-        "vllm/distributed/ec_transfer/ec_connector/cpu/data/moriio.py",
-        "vllm/distributed/ec_transfer/ec_connector/cpu/data/nixl.py",
-        "vllm/distributed/ec_transfer/ec_connector/cpu/ec_shared_region.py",
-        "vllm/distributed/ec_transfer/ec_connector/cpu/protocol.py",
-        "vllm/distributed/ec_transfer/ec_connector/cpu/scheduler/__init__.py",
-        "vllm/distributed/ec_transfer/ec_connector/cpu/session.py"
-      ],
-      "symbols": [
-        "ACKs",
-        "Bugfix",
-        "Connector",
-        "NIXL",
-        "Prevent",
-        "ec_shared_region",
-        "moriio",
-        "nixl",
-        "protocol",
-        "session",
-        "test_data",
-        "test_ec_shared_region",
-        "test_nixl_failure",
-        "test_protocol",
-        "test_scheduler"
-      ],
-      "seeded_avoid": false,
-      "avoid_reason": null
-    },
-    {
-      "number": 71550,
-      "state": "CLOSED",
-      "title": "[Misc][EC] Log the cudaHostUnregister error code",
-      "subsystems": [
-        "ec_transfer"
-      ],
-      "model_dirs": [],
-      "files": [
-        "tests/v1/ec_connector/unit/cpu/test_ec_shared_region.py",
-        "vllm/distributed/ec_transfer/ec_connector/cpu/ec_shared_region.py"
-      ],
-      "symbols": [
-        "Misc",
-        "ec_shared_region",
-        "test_ec_shared_region"
-      ],
-      "seeded_avoid": false,
-      "avoid_reason": null
     }
   ],
-  "origin_main_sha": "a1ce11d43ac55b98665ed5c0f03bc07b7d6193ee"
+  "origin_main_sha": "89353a379f439ce2ea8daa0c12ed00c741290b37"
 }
