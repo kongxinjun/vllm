@@ -1,0 +1,3494 @@
+{
+  "generated_at_utc": "2026-12-31T01:54:09.627330+00:00",
+  "base_commit": "b45766d680b3d0c6f32510ffcb754279ca70b06c",
+  "open_pr_count_indexed": 300,
+  "open_pr_files": {
+    ".buildkite/hardware_tests/intel_xpu_ci/test-intel.yaml": [
+      79198
+    ],
+    ".buildkite/intel_jobs/models_multimodal_intel.yaml": [
+      79200
+    ],
+    ".buildkite/test-amd.yaml": [
+      79019
+    ],
+    ".buildkite/test_areas/attention.yaml": [
+      78994,
+      79080
+    ],
+    ".buildkite/test_areas/distributed.yaml": [
+      78947,
+      79014
+    ],
+    ".buildkite/test_areas/engine.yaml": [
+      78869,
+      78911
+    ],
+    ".buildkite/test_areas/entrypoints.yaml": [
+      78979
+    ],
+    ".buildkite/test_areas/expert_parallelism.yaml": [
+      78903
+    ],
+    ".buildkite/test_areas/kernels.yaml": [
+      79080
+    ],
+    ".buildkite/test_areas/lm_eval.yaml": [
+      79080
+    ],
+    ".buildkite/test_areas/misc.yaml": [
+      78873
+    ],
+    ".buildkite/test_areas/model_executor.yaml": [
+      79049
+    ],
+    ".buildkite/test_areas/models_basic.yaml": [
+      78856,
+      78874,
+      79019,
+      79080
+    ],
+    ".buildkite/test_areas/monokernels.yaml": [
+      79183
+    ],
+    ".buildkite/test_areas/rocm.yaml": [
+      79080
+    ],
+    "CMakeLists.txt": [
+      78893
+    ],
+    "benchmarks/kernels/benchmark_nccl_quant_allreduce.py": [
+      79119
+    ],
+    "benchmarks/kv_offload/benchmark_manager.py": [
+      78909
+    ],
+    "benchmarks/uniboost/README.md": [
+      78917
+    ],
+    "benchmarks/uniboost/run_uniboost_bench.sh": [
+      78917
+    ],
+    "benchmarks/uniboost/uniboost_replay.py": [
+      78917
+    ],
+    "benchmarks/uniboost/uniboost_trace.py": [
+      78917
+    ],
+    "cmake/rocm_rdna_attn.cmake": [
+      79109
+    ],
+    "csrc/cpu/sgl-kernels/common.h": [
+      79152
+    ],
+    "csrc/cpu/sgl-kernels/conv.cpp": [
+      79077
+    ],
+    "csrc/cpu/sgl-kernels/gemm_fp8.cpp": [
+      79152
+    ],
+    "csrc/cpu/sgl-kernels/gemm_fp8_w8a8.cpp": [
+      79152
+    ],
+    "csrc/cpu/sgl-kernels/moe.h": [
+      79152
+    ],
+    "csrc/cpu/sgl-kernels/moe_fp8.cpp": [
+      79152
+    ],
+    "csrc/cpu/sgl-kernels/moe_fp8_w8a8.cpp": [
+      79152
+    ],
+    "csrc/fs_io.cpp": [
+      79099
+    ],
+    "csrc/fused_minimax_m3_qknorm_rope_kv_insert_kernel.cu": [
+      79043
+    ],
+    "csrc/kimi_k3/fused_kda_decode_kernel.cu": [
+      79042
+    ],
+    "csrc/moe/grouped_topk_kernels.cu": [
+      79044
+    ],
+    "csrc/moe/topk_softmax_kernels.cu": [
+      78879
+    ],
+    "csrc/rocm/gemm_int4_wmma_gfx1151.cu": [
+      78893
+    ],
+    "csrc/rocm/ops.h": [
+      78893
+    ],
+    "csrc/rocm/rdna_attn_types.h": [
+      79109
+    ],
+    "csrc/rocm/rdna_decode_batch_configs.h": [
+      79109
+    ],
+    "csrc/rocm/rdna_decode_configs.h": [
+      79109
+    ],
+    "csrc/rocm/rdna_prefill_batch_configs.h": [
+      79109
+    ],
+    "csrc/rocm/rdna_prefill_configs.h": [
+      79109
+    ],
+    "csrc/rocm/rdna_registry.cu": [
+      79109
+    ],
+    "csrc/rocm/torch_bindings.cpp": [
+      78893
+    ],
+    "docs/benchmarking/cli.md": [
+      78857,
+      79144
+    ],
+    "docs/benchmarking/sweeps.md": [
+      78867
+    ],
+    "docs/cli/README.md": [
+      79015,
+      79016
+    ],
+    "docs/configuration/optimization.md": [
+      78917,
+      78999,
+      79185
+    ],
+    "docs/deployment/frameworks/lws.md": [
+      79174
+    ],
+    "docs/deployment/frameworks/triton.md": [
+      79173
+    ],
+    "docs/deployment/integrations/kaito.md": [
+      79175
+    ],
+    "docs/deployment/integrations/kthena.md": [
+      79172
+    ],
+    "docs/deployment/integrations/kubeai.md": [
+      79177
+    ],
+    "docs/deployment/integrations/llmaz.md": [
+      79176
+    ],
+    "docs/design/context_parallel.md": [
+      78838
+    ],
+    "docs/design/debug_vllm_compile.md": [
+      79105
+    ],
+    "docs/design/nixl_kv_push_connector.md": [
+      78910,
+      78989,
+      79168,
+      79169
+    ],
+    "docs/design/torch_compile.md": [
+      79105
+    ],
+    "docs/features/amd_kernels.md": [
+      79147
+    ],
+    "docs/features/automatic_prefix_caching.md": [
+      78851,
+      78911
+    ],
+    "docs/features/batch_invariance.md": [
+      78847,
+      78871
+    ],
+    "docs/features/disagg_encoder.md": [
+      78966,
+      79017,
+      79091
+    ],
+    "docs/features/kv_events.md": [
+      78867
+    ],
+    "docs/features/kv_offloading_usage.md": [
+      78940,
+      79003,
+      79048,
+      79093,
+      79099,
+      79158,
+      79190
+    ],
+    "docs/features/lora.md": [
+      79009
+    ],
+    "docs/features/mooncake_store_connector_usage.md": [
+      78892,
+      78958
+    ],
+    "docs/features/multimodal_inputs.md": [
+      78873,
+      78877,
+      78880,
+      78999
+    ],
+    "docs/features/nixl_connector_compatibility.md": [
+      78944,
+      79034,
+      79114
+    ],
+    "docs/features/nixl_connector_usage.md": [
+      78983,
+      79114
+    ],
+    "docs/features/prompt_embeds.md": [
+      78953
+    ],
+    "docs/features/quantization/README.md": [
+      78959
+    ],
+    "docs/features/quantization/kernels.md": [
+      78856
+    ],
+    "docs/features/quantization/llm_compressor/int4.md": [
+      79170
+    ],
+    "docs/features/quantization/llm_compressor/int8_w4a8.md": [
+      79171
+    ],
+    "docs/features/quantization/online.md": [
+      79132,
+      79147
+    ],
+    "docs/features/speculative_decoding/README.md": [
+      78919,
+      79121,
+      79122
+    ],
+    "docs/features/speculative_decoding/adaptive_verification.md": [
+      79083
+    ],
+    "docs/features/speculative_decoding/dynamic_speculative_decoding.md": [
+      78881,
+      78921
+    ],
+    "docs/features/speculative_decoding/extract_hidden_states.md": [
+      78992
+    ],
+    "docs/getting_started/quickstart.md": [
+      79109
+    ],
+    "docs/mkdocs/gen_files/generate_argparse.py": [
+      78867
+    ],
+    "docs/models/structured_decisions_models.md": [
+      78950
+    ],
+    "docs/models/supported_models.md": [
+      78856,
+      78874,
+      78886,
+      78888
+    ],
+    "docs/serving/context_parallel_deployment.md": [
+      78994
+    ],
+    "docs/serving/expert_parallel_deployment.md": [
+      78960
+    ],
+    "docs/serving/online_serving/README.md": [
+      78841
+    ],
+    "docs/training/weight_updates/direct_reload.md": [
+      79183
+    ],
+    "docs/usage/security.md": [
+      78999,
+      79112
+    ],
+    "docs/usage/troubleshooting.md": [
+      79106
+    ],
+    "docs/usage/usage_stats.md": [
+      78869
+    ],
+    "examples/deployment/chart-helm/Chart.yaml": [
+      79149
+    ],
+    "examples/deployment/chart-helm/templates/poddisruptionbudget.yaml": [
+      79149
+    ],
+    "examples/deployment/chart-helm/tests/poddisruptionbudget_test.yaml": [
+      79149
+    ],
+    "examples/disaggregated/disaggregated_serving/disagg_proxy_pushconnector_demo.py": [
+      78989
+    ],
+    "examples/disaggregated/kv_load_failure_recovery_offline/load_recovery_example_connector.py": [
+      78853
+    ],
+    "examples/features/openai_batch/README.md": [
+      78995
+    ],
+    "examples/tool_chat_template_gemma4.jinja": [
+      78964
+    ],
+    "recipes/models/MiniMaxAI/MiniMax-M3.1-Flash.yaml": [
+      79020
+    ],
+    "recipes/models/Qwen/Qwen4-35B-A3B.yaml": [
+      79157,
+      79183
+    ],
+    "recipes/models/amd/Qwen3.8-Flash-Next-Quark-MXFP4.yaml": [
+      79187
+    ],
+    "recipes/models/nvidia/NVIDIA-Nemotron-Nano-12B-v2-VL-BF16.yaml": [
+      78880
+    ],
+    "recipes/models/zai-org/GLM-5.3-Flash.yaml": [
+      79061
+    ],
+    "recipes/models/zai-org/GLM-GA.yaml": [
+      78880
+    ],
+    "requirements/common.txt": [
+      79180
+    ],
+    "requirements/test/cpu.txt": [
+      79180
+    ],
+    "requirements/test/cuda.txt": [
+      79180
+    ],
+    "requirements/test/nightly-torch.txt": [
+      79180
+    ],
+    "requirements/test/rocm.txt": [
+      79180
+    ],
+    "requirements/test/xpu.txt": [
+      79180
+    ],
+    "rust/Cargo.lock": [
+      78951,
+      78952,
+      78953,
+      79192
+    ],
+    "rust/Cargo.toml": [
+      79192
+    ],
+    "rust/proto/Cargo.toml": [
+      78953
+    ],
+    "rust/proto/README.md": [
+      78953
+    ],
+    "rust/proto/control.proto": [
+      79009
+    ],
+    "rust/proto/inference.proto": [
+      78953
+    ],
+    "rust/src/bench/README.md": [
+      78857
+    ],
+    "rust/src/bench/src/backends/mod.rs": [
+      78858
+    ],
+    "rust/src/bench/src/backends/openai_chat.rs": [
+      78858
+    ],
+    "rust/src/bench/src/benchmark.rs": [
+      78858
+    ],
+    "rust/src/bench/src/multi_turn.rs": [
+      78858
+    ],
+    "rust/src/bench/src/output/json.rs": [
+      78857
+    ],
+    "rust/src/bench/src/tokenizer.rs": [
+      79053
+    ],
+    "rust/src/chat/src/backend/hf.rs": [
+      78865
+    ],
+    "rust/src/chat/src/lib.rs": [
+      78952,
+      78953,
+      79192
+    ],
+    "rust/src/chat/src/renderer/hf/format.rs": [
+      78865
+    ],
+    "rust/src/chat/src/request.rs": [
+      79192
+    ],
+    "rust/src/cmd/src/frontend.rs": [
+      79192
+    ],
+    "rust/src/cmd/src/frontend/cli.rs": [
+      79192
+    ],
+    "rust/src/cmd/src/frontend/cli/args_json.rs": [
+      78953
+    ],
+    "rust/src/cmd/src/frontend/cli/tests.rs": [
+      78953,
+      78999,
+      79192
+    ],
+    "rust/src/cmd/src/frontend/cli/unsupported.rs": [
+      78953,
+      78999,
+      79192
+    ],
+    "rust/src/engine-core-client/Cargo.toml": [
+      78951,
+      78952,
+      78953
+    ],
+    "rust/src/engine-core-client/src/client.rs": [
+      78951,
+      78952,
+      78953
+    ],
+    "rust/src/engine-core-client/src/error.rs": [
+      78951,
+      78952,
+      78953
+    ],
+    "rust/src/engine-core-client/src/mock_engine.rs": [
+      78951,
+      78952,
+      78953
+    ],
+    "rust/src/engine-core-client/src/prompt_block_hasher.rs": [
+      78951,
+      78952,
+      78953
+    ],
+    "rust/src/engine-core-client/src/protocol/handshake.rs": [
+      78951,
+      78952,
+      78953
+    ],
+    "rust/src/engine-core-client/src/protocol/request.rs": [
+      78951,
+      78952,
+      78953
+    ],
+    "rust/src/llm/Cargo.toml": [
+      79192
+    ],
+    "rust/src/llm/examples/external_engine_smoke.rs": [
+      78952,
+      78953
+    ],
+    "rust/src/llm/src/lib.rs": [
+      78952,
+      78953,
+      79192
+    ],
+    "rust/src/llm/src/output.rs": [
+      79192
+    ],
+    "rust/src/llm/src/request.rs": [
+      78952,
+      78953,
+      79192
+    ],
+    "rust/src/llm/src/request_metrics.rs": [
+      79192
+    ],
+    "rust/src/llm/src/request_trace.rs": [
+      79192
+    ],
+    "rust/src/llm/tests/generate.rs": [
+      78952,
+      78953,
+      79192
+    ],
+    "rust/src/managed-engine/src/cli.rs": [
+      79192
+    ],
+    "rust/src/metrics/src/buckets.rs": [
+      79165
+    ],
+    "rust/src/metrics/src/request.rs": [
+      79165
+    ],
+    "rust/src/metrics/src/scheduler/kv_connector/mod.rs": [
+      78983
+    ],
+    "rust/src/metrics/src/scheduler/kv_connector/nixl.rs": [
+      78983
+    ],
+    "rust/src/metrics/src/scheduler/state.rs": [
+      78829
+    ],
+    "rust/src/parser/src/tool/json/mod.rs": [
+      79123
+    ],
+    "rust/src/parser/src/tool/qwen_coder.rs": [
+      79089
+    ],
+    "rust/src/parser/src/unified/gemma4.rs": [
+      79085,
+      79088
+    ],
+    "rust/src/parser/src/unified/inkling.rs": [
+      79123
+    ],
+    "rust/src/parser/src/utils.rs": [
+      79123
+    ],
+    "rust/src/remote-llm/src/convert.rs": [
+      78952,
+      78953
+    ],
+    "rust/src/server/Cargo.toml": [
+      79192
+    ],
+    "rust/src/server/examples/external_engine_openai_qwen.rs": [
+      79192
+    ],
+    "rust/src/server/src/config.rs": [
+      79192
+    ],
+    "rust/src/server/src/error.rs": [
+      78946
+    ],
+    "rust/src/server/src/grpc/control.rs": [
+      79009
+    ],
+    "rust/src/server/src/grpc/convert.rs": [
+      78952,
+      78953,
+      79192
+    ],
+    "rust/src/server/src/grpc/inference.rs": [
+      78953
+    ],
+    "rust/src/server/src/grpc/tests.rs": [
+      78953,
+      79009
+    ],
+    "rust/src/server/src/lib.rs": [
+      78841,
+      79192
+    ],
+    "rust/src/server/src/otel.rs": [
+      79192
+    ],
+    "rust/src/server/src/routes/anthropic/convert.rs": [
+      79192
+    ],
+    "rust/src/server/src/routes/anthropic/response.rs": [
+      78946
+    ],
+    "rust/src/server/src/routes/decisions/next_token.rs": [
+      79192
+    ],
+    "rust/src/server/src/routes/generative_scoring.rs": [
+      78952,
+      78953,
+      79192
+    ],
+    "rust/src/server/src/routes/inference/generate.rs": [
+      78946,
+      79087
+    ],
+    "rust/src/server/src/routes/inference/generate/convert.rs": [
+      78946,
+      78952,
+      78953,
+      79192
+    ],
+    "rust/src/server/src/routes/inference/generate/features.rs": [
+      78946
+    ],
+    "rust/src/server/src/routes/inference/generate/types.rs": [
+      78946
+    ],
+    "rust/src/server/src/routes/inference/generate/validate.rs": [
+      78946,
+      79087
+    ],
+    "rust/src/server/src/routes/openai/chat_completions/convert.rs": [
+      79192
+    ],
+    "rust/src/server/src/routes/openai/completions/convert.rs": [
+      78952,
+      78953,
+      79192
+    ],
+    "rust/src/server/src/routes/openai/completions/types.rs": [
+      78962
+    ],
+    "rust/src/server/src/routes/openai/responses/convert.rs": [
+      79192
+    ],
+    "rust/src/server/src/routes/render.rs": [
+      78946
+    ],
+    "rust/src/server/src/routes/tests.rs": [
+      78946,
+      79087,
+      79192
+    ],
+    "rust/src/server/src/routes/tokenize/types.rs": [
+      78952,
+      78953,
+      79192
+    ],
+    "rust/src/server/src/serve_tests.rs": [
+      79192
+    ],
+    "rust/src/server/src/state.rs": [
+      78953
+    ],
+    "rust/src/server/src/tls/tests.rs": [
+      78841
+    ],
+    "rust/src/server/src/utils.rs": [
+      79192
+    ],
+    "rust/src/server/src/utils/json.rs": [
+      78922
+    ],
+    "rust/src/text/src/beam_search.rs": [
+      78952,
+      78953
+    ],
+    "rust/src/text/src/error.rs": [
+      78952,
+      78953
+    ],
+    "rust/src/text/src/lower.rs": [
+      78952,
+      78953,
+      79192
+    ],
+    "rust/src/text/src/request.rs": [
+      78952,
+      78953,
+      79192
+    ],
+    "setup.py": [
+      78856,
+      78874
+    ],
+    "tests/basic_correctness/models/test_basic_correctness.py": [
+      78932
+    ],
+    "tests/benchmarks/sweep/test_compare.py": [
+      78867
+    ],
+    "tests/benchmarks/test_forward_cli.py": [
+      79015,
+      79016,
+      79030,
+      79074
+    ],
+    "tests/benchmarks/test_random_dataset.py": [
+      79103
+    ],
+    "tests/benchmarks/test_random_multimodal_dataset_video.py": [
+      79125
+    ],
+    "tests/benchmarks/test_serve_cache_salt.py": [
+      78925
+    ],
+    "tests/benchmarks/test_serve_failures.py": [
+      79113
+    ],
+    "tests/benchmarks/test_skip_tokenizer_init.py": [
+      79144
+    ],
+    "tests/compile/fullgraph/test_basic_correctness.py": [
+      78932
+    ],
+    "tests/compile/passes/test_noop_elimination.py": [
+      78930
+    ],
+    "tests/config/test_independent_dp_reconfigure.py": [
+      79167
+    ],
+    "tests/config/test_moondream3_config.py": [
+      78877
+    ],
+    "tests/config/test_observability.py": [
+      79106
+    ],
+    "tests/distributed/test_comm_ops.py": [
+      79162
+    ],
+    "tests/distributed/test_context_parallel.py": [
+      79032,
+      79048
+    ],
+    "tests/distributed/test_custom_all_reduce.py": [
+      78903,
+      79031,
+      79076
+    ],
+    "tests/distributed/test_deepseek_v41_multimodal_pcp.py": [
+      78873
+    ],
+    "tests/distributed/test_eplb_algo.py": [
+      78908
+    ],
+    "tests/distributed/test_eplb_extension_hooks.py": [
+      79018,
+      79023
+    ],
+    "tests/distributed/test_file_store.py": [
+      79162
+    ],
+    "tests/distributed/test_nccl_quant_all_reduce.py": [
+      79119
+    ],
+    "tests/distributed/test_pynccl.py": [
+      79025
+    ],
+    "tests/distributed/test_same_node.py": [
+      79014
+    ],
+    "tests/distributed/test_sharded_nixl_engine.py": [
+      78832
+    ],
+    "tests/distributed/test_shm_broadcast.py": [
+      79181
+    ],
+    "tests/distributed/test_weight_transfer.py": [
+      79011,
+      79026
+    ],
+    "tests/entrypoints/e2e/launchers/test_headless.py": [
+      78954
+    ],
+    "tests/entrypoints/e2e/multimodal/openai/chat_completion/test_video.py": [
+      79125
+    ],
+    "tests/entrypoints/e2e/openai/responses/test_simple.py": [
+      79201
+    ],
+    "tests/entrypoints/e2e/scale_out/render/test_launch_render.py": [
+      79112
+    ],
+    "tests/entrypoints/e2e/scale_out/token_in_token_out/test_serving_multimodal_tokens.py": [
+      78946,
+      79087
+    ],
+    "tests/entrypoints/e2e/serve/instrumentator/test_basic.py": [
+      78922
+    ],
+    "tests/entrypoints/e2e/tool_parsers/test_deepseek_v3_streaming.py": [
+      79056
+    ],
+    "tests/entrypoints/unit_tests/generate/generative_scoring/test_generative_scoring.py": [
+      78979
+    ],
+    "tests/entrypoints/unit_tests/launchers/test_dp_supervisor.py": [
+      78868
+    ],
+    "tests/entrypoints/unit_tests/launchers/test_keep_alive_header.py": [
+      78841
+    ],
+    "tests/entrypoints/unit_tests/launchers/test_run_batch.py": [
+      78995
+    ],
+    "tests/entrypoints/unit_tests/launchers/test_ssl_cert_refresher.py": [
+      78841
+    ],
+    "tests/entrypoints/unit_tests/openai/chat_completion/test_batched_chat_completions.py": [
+      78979
+    ],
+    "tests/entrypoints/unit_tests/openai/chat_completion/test_chat_error.py": [
+      78979,
+      79140
+    ],
+    "tests/entrypoints/unit_tests/openai/chat_completion/test_serving_chat.py": [
+      78979,
+      79140
+    ],
+    "tests/entrypoints/unit_tests/openai/completion/test_completion_error.py": [
+      78979,
+      79140
+    ],
+    "tests/entrypoints/unit_tests/openai/completion/test_lora_resolvers.py": [
+      78979,
+      79140
+    ],
+    "tests/entrypoints/unit_tests/openai/responses/test_parsable_context_unit.py": [
+      79095
+    ],
+    "tests/entrypoints/unit_tests/openai/responses/test_responses_utils.py": [
+      79095
+    ],
+    "tests/entrypoints/unit_tests/openai/responses/test_serving_responses.py": [
+      78979,
+      79094,
+      79095
+    ],
+    "tests/entrypoints/unit_tests/openai/responses/test_streaming_events.py": [
+      79095
+    ],
+    "tests/entrypoints/unit_tests/openai/test_render_parity.py": [
+      78979
+    ],
+    "tests/entrypoints/unit_tests/pooling/embed/test_io_processor.py": [
+      79195
+    ],
+    "tests/entrypoints/unit_tests/pooling/test_io_processor.py": [
+      78979
+    ],
+    "tests/entrypoints/unit_tests/scale_out/render/test_render.py": [
+      78979
+    ],
+    "tests/entrypoints/unit_tests/scale_out/token_in_token_out/test_generate_stream.py": [
+      78979,
+      79013,
+      79140
+    ],
+    "tests/entrypoints/unit_tests/scale_out/token_in_token_out/test_mm_serde.py": [
+      79013
+    ],
+    "tests/entrypoints/unit_tests/serve/middleware/test_authentication_middleware.py": [
+      78979
+    ],
+    "tests/entrypoints/unit_tests/serve/tokenize/test_serving_tokenization.py": [
+      78979
+    ],
+    "tests/entrypoints/unit_tests/speech_to_text/realtime/test_realtime_validation.py": [
+      78993
+    ],
+    "tests/entrypoints/unit_tests/tool_use/test_muse_glimmer.py": [
+      78866,
+      79179
+    ],
+    "tests/entrypoints/unit_tests/tool_use/test_muse_glimmer_parse_delta.py": [
+      78866
+    ],
+    "tests/evals/gsm8k/configs/Qwen3.5-35B-A3B-GPTQ-Int4-MTP-gfx1151.yaml": [
+      79080
+    ],
+    "tests/evals/gsm8k/configs/Qwen3.5-4B-Octave-k3v4-gfx1151.yaml": [
+      79080
+    ],
+    "tests/evals/gsm8k/configs/models-gfx1151-octave.txt": [
+      79080
+    ],
+    "tests/evals/gsm8k/configs/models-gfx1151-spec-decode.txt": [
+      79080
+    ],
+    "tests/jit_monitor/test_no_runtime_jit.py": [
+      79086
+    ],
+    "tests/kernels/attention/test_attention_selector.py": [
+      78932
+    ],
+    "tests/kernels/attention/test_flash_attn_interface.py": [
+      79028
+    ],
+    "tests/kernels/attention/test_rocm_rdna_hip.py": [
+      79109
+    ],
+    "tests/kernels/attention/test_trtllm_kvfp8_dequant.py": [
+      79111
+    ],
+    "tests/kernels/core/test_layernorm.py": [
+      79051
+    ],
+    "tests/kernels/mamba/cpu/test_cpu_gdn_ops.py": [
+      79077
+    ],
+    "tests/kernels/mamba/test_mamba_ssm_ssd.py": [
+      78861,
+      78870
+    ],
+    "tests/kernels/mamba/test_replayssm_spec_decode_gdn.py": [
+      79082
+    ],
+    "tests/kernels/moe/test_flashinfer_b12x_moe.py": [
+      79078
+    ],
+    "tests/kernels/moe/test_fused_topk.py": [
+      78879
+    ],
+    "tests/kernels/moe/test_grouped_topk.py": [
+      79044
+    ],
+    "tests/kernels/moe/test_muse_spark_rocm_bf16_moe.py": [
+      79189
+    ],
+    "tests/kernels/moe/test_passthrough_prepare_finalize.py": [
+      78960
+    ],
+    "tests/kernels/moe/test_rocm_aiter_moe.py": [
+      79100
+    ],
+    "tests/kernels/moe/test_zero_expert_moe.py": [
+      78844
+    ],
+    "tests/kernels/quantization/test_block_fp8.py": [
+      79063
+    ],
+    "tests/kernels/quantization/test_cpu_fp8_scaled_mm.py": [
+      79152
+    ],
+    "tests/kernels/quantization/test_fp8_quant.py": [
+      79079
+    ],
+    "tests/kernels/quantization/test_marlin_workspace_cudagraph.py": [
+      78901
+    ],
+    "tests/kernels/quantization/test_per_token_group_quant.py": [
+      78883
+    ],
+    "tests/kernels/quantization/test_rdna_hybrid_w4a16.py": [
+      78893
+    ],
+    "tests/kernels/test_fused_minimax_m3_qknorm_rope_kv_insert.py": [
+      79043
+    ],
+    "tests/kernels/test_fused_qk_norm_rope_gate.py": [
+      79047
+    ],
+    "tests/kernels/ultraquant/test_continuation_prefill.py": [
+      79092
+    ],
+    "tests/model_executor/model_loader/test_artifact_store_import.py": [
+      79180
+    ],
+    "tests/model_executor/model_loader/test_ipc_weight_cache_loader.py": [
+      78915
+    ],
+    "tests/model_executor/model_loader/test_mm_encoder_only_weight_filter.py": [
+      79017
+    ],
+    "tests/model_executor/model_loader/test_prefetch_checkpoints.py": [
+      79162
+    ],
+    "tests/model_executor/model_loader/test_reload_refit.py": [
+      79049
+    ],
+    "tests/model_executor/model_loader/test_weight_cache.py": [
+      79145
+    ],
+    "tests/model_executor/test_flashinfer_autotune_warmup.py": [
+      78982
+    ],
+    "tests/model_executor/test_glm_loop_warmup.py": [
+      79156
+    ],
+    "tests/model_executor/test_qwen_triton_warmup.py": [
+      79139
+    ],
+    "tests/models/deepseek_v41/nvidia/test_mhc_dispatch.py": [
+      79035
+    ],
+    "tests/models/deepseek_v41/nvidia/test_sm90_tp8_comm.py": [
+      79035
+    ],
+    "tests/models/glm5next/test_kda_prefill_autotune.py": [
+      79019
+    ],
+    "tests/models/glm5next/test_kda_prefill_conv.py": [
+      79045
+    ],
+    "tests/models/glm5next/test_vision_slices.py": [
+      79178
+    ],
+    "tests/models/glm_loop/test_ep_mega_moe.py": [
+      79191
+    ],
+    "tests/models/hy_v4/test_sequence_parallel.py": [
+      78947
+    ],
+    "tests/models/inkling/test_mm_towers.py": [
+      78898
+    ],
+    "tests/models/kimi_k3/test_amd_kda_recoverssm.py": [
+      78878
+    ],
+    "tests/models/kimi_k3/test_kda.py": [
+      79042
+    ],
+    "tests/models/language/pooling/test_classification.py": [
+      79132
+    ],
+    "tests/models/mistral/mistral5/nvidia/test_all_reduce_wide_residual.py": [
+      79001
+    ],
+    "tests/models/mistral/test_mistral5.py": [
+      79001
+    ],
+    "tests/models/multimodal/generation/test_common.py": [
+      78877
+    ],
+    "tests/models/multimodal/generation/test_deepseek_vl2.py": [
+      78888
+    ],
+    "tests/models/multimodal/generation/test_ovis.py": [
+      78886
+    ],
+    "tests/models/multimodal/generation/vlm_utils/model_utils.py": [
+      78877
+    ],
+    "tests/models/multimodal/processing/test_deepseek_ocr.py": [
+      79128
+    ],
+    "tests/models/multimodal/processing/test_deepseek_vl2.py": [
+      78888
+    ],
+    "tests/models/multimodal/processing/test_gemma4.py": [
+      79112
+    ],
+    "tests/models/multimodal/processing/test_interns1.py": [
+      79046
+    ],
+    "tests/models/multimodal/processing/test_internvl.py": [
+      79033
+    ],
+    "tests/models/multimodal/processing/test_molmo2.py": [
+      78854
+    ],
+    "tests/models/multimodal/processing/test_nemotron_parse_35.py": [
+      79041,
+      79057
+    ],
+    "tests/models/multimodal/processing/test_video_budget.py": [
+      79112
+    ],
+    "tests/models/multimodal/test_mimo_v2_omni.py": [
+      78933
+    ],
+    "tests/models/muse_glimmer/test_amd_nvfp4.py": [
+      78856,
+      78874
+    ],
+    "tests/models/muse_glimmer/test_decoder.py": [
+      79118
+    ],
+    "tests/models/nemotron_shortcut/moe/test_overlap.py": [
+      79040
+    ],
+    "tests/models/nemotron_shortcut/moe/test_selection.py": [
+      79040
+    ],
+    "tests/models/nemotron_shortcut/sdsa/test_sdsa_backend.py": [
+      79040
+    ],
+    "tests/models/nemotron_shortcut/test_gdp_cache.py": [
+      79072
+    ],
+    "tests/models/nemotron_shortcut/test_gdp_prefill_paths.py": [
+      79040
+    ],
+    "tests/models/nemotron_shortcut/test_wide_residual.py": [
+      79193
+    ],
+    "tests/models/qwen3_5/test_cuda_sequence_parallel.py": [
+      79185
+    ],
+    "tests/models/qwen4_exp/amd_specialized_decode/__init__.py": [
+      79183
+    ],
+    "tests/models/qwen4_exp/amd_specialized_decode/reference.py": [
+      79183
+    ],
+    "tests/models/qwen4_exp/amd_specialized_decode/test_layers.py": [
+      79183
+    ],
+    "tests/models/qwen4_exp/amd_specialized_decode/test_one.py": [
+      79183
+    ],
+    "tests/models/qwen4_exp/amd_specialized_decode/test_one_dispatch.py": [
+      79183
+    ],
+    "tests/models/qwen4_exp/amd_specialized_decode/test_primitives.py": [
+      79183
+    ],
+    "tests/models/qwen4_exp/amd_specialized_decode/test_stages.py": [
+      79183
+    ],
+    "tests/models/qwen4_exp/test_model_cpu.py": [
+      79152
+    ],
+    "tests/models/qwen4_exp/test_qsa_amd.py": [
+      79126
+    ],
+    "tests/models/qwen4_exp/test_qsa_reference.py": [
+      78971,
+      79136
+    ],
+    "tests/models/registry.py": [
+      79121,
+      79122
+    ],
+    "tests/models/test_adapters.py": [
+      79132
+    ],
+    "tests/models/test_deepseek_v4_aiter_mega_moe.py": [
+      79147
+    ],
+    "tests/models/test_dsv41_mono_decode.py": [
+      78991
+    ],
+    "tests/models/test_nemotron_decision.py": [
+      78950
+    ],
+    "tests/models/test_registry.py": [
+      78911
+    ],
+    "tests/multimodal/media/test_connector.py": [
+      78906
+    ],
+    "tests/multimodal/media/test_video.py": [
+      78880
+    ],
+    "tests/multimodal/test_encoder_budget.py": [
+      79000
+    ],
+    "tests/multimodal/test_evs.py": [
+      78905
+    ],
+    "tests/multimodal/test_processing.py": [
+      78999
+    ],
+    "tests/quantization/test_compressed_tensors.py": [
+      78959
+    ],
+    "tests/quantization/test_config_utils.py": [
+      78862
+    ],
+    "tests/quantization/test_fp8.py": [
+      79063
+    ],
+    "tests/quantization/test_humming_ignore.py": [
+      78959
+    ],
+    "tests/quantization/test_modelopt.py": [
+      78904,
+      79068
+    ],
+    "tests/quantization/test_quark.py": [
+      79196
+    ],
+    "tests/reasoning/test_hy_v3_reasoning_parser.py": [
+      78865
+    ],
+    "tests/renderers/chat_utils/test_prompt_embeds.py": [
+      79140
+    ],
+    "tests/renderers/test_cohere.py": [
+      78979
+    ],
+    "tests/renderers/test_completions.py": [
+      78979,
+      79140
+    ],
+    "tests/renderers/test_executor_replace.py": [
+      78979,
+      79140
+    ],
+    "tests/renderers/test_gemma4_chat_template.py": [
+      78964
+    ],
+    "tests/renderers/test_hf.py": [
+      78865
+    ],
+    "tests/renderers/test_kimi_k3.py": [
+      78979
+    ],
+    "tests/renderers/test_mistral.py": [
+      78979
+    ],
+    "tests/renderers/test_prefix_token_cache.py": [
+      79140
+    ],
+    "tests/renderers/test_process_multi_modal_uuids.py": [
+      78999
+    ],
+    "tests/renderers/test_qwen4.py": [
+      78979
+    ],
+    "tests/renderers/test_tokenizer_pool.py": [
+      78979,
+      79140
+    ],
+    "tests/renderers/utils.py": [
+      78979
+    ],
+    "tests/rocm/test_moe_padding.py": [
+      78894
+    ],
+    "tests/test_config.py": [
+      78981,
+      78994,
+      79105
+    ],
+    "tests/test_connections.py": [
+      78963
+    ],
+    "tests/test_envs.py": [
+      79105,
+      79106
+    ],
+    "tests/test_usage_lib.py": [
+      78869
+    ],
+    "tests/tokenizers_/test_deepseek_v41.py": [
+      78873,
+      79140
+    ],
+    "tests/tool_parsers/test_deepseekv3_tool_parser.py": [
+      79056
+    ],
+    "tests/tool_parsers/test_dots_tool_parser.py": [
+      79007
+    ],
+    "tests/tool_parsers/test_phi4mini_tool_parser.py": [
+      79131
+    ],
+    "tests/tool_parsers/test_poolside_v1_tool_parser.py": [
+      78837
+    ],
+    "tests/utils_/test_extensible_tensor.py": [
+      78970
+    ],
+    "tests/utils_/test_gc_utils.py": [
+      78936
+    ],
+    "tests/utils_/test_vmm_driver.py": [
+      78970
+    ],
+    "tests/v1/attention/backends/mla/test_index_group_decode_rows.py": [
+      79160
+    ],
+    "tests/v1/attention/test_attention_backends.py": [
+      79111
+    ],
+    "tests/v1/attention/test_attention_backends_selection.py": [
+      78911
+    ],
+    "tests/v1/attention/test_dcp_shardq.py": [
+      78994
+    ],
+    "tests/v1/attention/test_flash_attn_fa2_num_splits.py": [
+      79028
+    ],
+    "tests/v1/attention/test_flashinfer_nvfp4_sm121_decode.py": [
+      79050
+    ],
+    "tests/v1/attention/test_flashinfer_xqa_nvfp4_guard.py": [
+      78913
+    ],
+    "tests/v1/attention/test_group_head_counts.py": [
+      79199
+    ],
+    "tests/v1/attention/test_indexer_deepseek_v4_slot_mapping.py": [
+      79154
+    ],
+    "tests/v1/attention/test_rocm_attention_backends_selection.py": [
+      78932
+    ],
+    "tests/v1/attention/test_shardq.py": [
+      78994
+    ],
+    "tests/v1/core/test_contiguous_kv_packing.py": [
+      78971
+    ],
+    "tests/v1/core/test_kv_cache_utils.py": [
+      79059,
+      79071,
+      79184
+    ],
+    "tests/v1/core/test_mamba_align_chunk_split.py": [
+      79071
+    ],
+    "tests/v1/core/test_prefix_caching.py": [
+      79027
+    ],
+    "tests/v1/core/test_scheduler.py": [
+      78829,
+      78851,
+      78896,
+      78917,
+      78957
+    ],
+    "tests/v1/core/test_single_type_kv_cache_manager.py": [
+      78920,
+      79066
+    ],
+    "tests/v1/core/utils.py": [
+      78917
+    ],
+    "tests/v1/determinism/test_batch_invariance.py": [
+      78926,
+      78943
+    ],
+    "tests/v1/determinism/test_matmul_batch_invariant.py": [
+      78852
+    ],
+    "tests/v1/determinism/utils.py": [
+      78943
+    ],
+    "tests/v1/e2e/spec_decode/ngram_suffix/test_ngram_suffix.py": [
+      78921,
+      78968
+    ],
+    "tests/v1/e2e/test_hybrid_chunked_prefill.py": [
+      78851
+    ],
+    "tests/v1/e2e/test_replayssm_decode.py": [
+      78911
+    ],
+    "tests/v1/ec_connector/unit/test_cross_encoder_cache.py": [
+      79091
+    ],
+    "tests/v1/ec_connector/unit/test_mooncake_metrics.py": [
+      79091
+    ],
+    "tests/v1/ec_connector/unit/test_mooncake_reset_local_cache.py": [
+      78966
+    ],
+    "tests/v1/ec_connector/unit/test_mooncake_unscheduled_loads.py": [
+      78966
+    ],
+    "tests/v1/ec_connector/unit/tiering/test_filesystem.py": [
+      79110
+    ],
+    "tests/v1/engine/test_dp_world_group_port.py": [
+      79073
+    ],
+    "tests/v1/engine/test_engine_args.py": [
+      78970
+    ],
+    "tests/v1/engine/test_engine_core.py": [
+      78842,
+      78896,
+      78937
+    ],
+    "tests/v1/engine/test_input_processor_mm_identifier.py": [
+      79188
+    ],
+    "tests/v1/engine/test_output_processor.py": [
+      78859
+    ],
+    "tests/v1/executor/test_multiproc_executor.py": [
+      79181
+    ],
+    "tests/v1/kv_connector/unit/moriio/test_moriio_hma_scheduler.py": [
+      79141
+    ],
+    "tests/v1/kv_connector/unit/moriio/test_moriio_pipeline_parallel.py": [
+      79141
+    ],
+    "tests/v1/kv_connector/unit/moriio/test_moriio_tp_ack.py": [
+      79141
+    ],
+    "tests/v1/kv_connector/unit/moriio/test_moriio_unmap.py": [
+      79141
+    ],
+    "tests/v1/kv_connector/unit/offloading_connector/test_canonical_mapping.py": [
+      79048
+    ],
+    "tests/v1/kv_connector/unit/offloading_connector/test_config.py": [
+      79003,
+      79048
+    ],
+    "tests/v1/kv_connector/unit/offloading_connector/test_events.py": [
+      78940
+    ],
+    "tests/v1/kv_connector/unit/offloading_connector/test_preemption_offload.py": [
+      78928,
+      78934,
+      79003,
+      79075,
+      79158
+    ],
+    "tests/v1/kv_connector/unit/offloading_connector/test_random_traffic.py": [
+      78927
+    ],
+    "tests/v1/kv_connector/unit/offloading_connector/test_scheduler.py": [
+      78836,
+      78934,
+      79021,
+      79093,
+      79129,
+      79134,
+      79190
+    ],
+    "tests/v1/kv_connector/unit/offloading_connector/test_tiering_promotions.py": [
+      79093
+    ],
+    "tests/v1/kv_connector/unit/offloading_connector/test_unordered_loads.py": [
+      79116
+    ],
+    "tests/v1/kv_connector/unit/offloading_connector/test_worker.py": [
+      79003,
+      79116
+    ],
+    "tests/v1/kv_connector/unit/test_decode_bench_connector.py": [
+      79066
+    ],
+    "tests/v1/kv_connector/unit/test_example_connector.py": [
+      78853
+    ],
+    "tests/v1/kv_connector/unit/test_hidden_states_connector.py": [
+      78992
+    ],
+    "tests/v1/kv_connector/unit/test_mongrelkv_connector.py": [
+      78914
+    ],
+    "tests/v1/kv_connector/unit/test_mooncake_connector.py": [
+      79060
+    ],
+    "tests/v1/kv_connector/unit/test_mooncake_layerwise_connector.py": [
+      79060
+    ],
+    "tests/v1/kv_connector/unit/test_mooncake_store_connector.py": [
+      78892
+    ],
+    "tests/v1/kv_connector/unit/test_mooncake_store_coordinator.py": [
+      78958
+    ],
+    "tests/v1/kv_connector/unit/test_mooncake_store_hma_e2e.py": [
+      78892
+    ],
+    "tests/v1/kv_connector/unit/test_mooncake_store_layout.py": [
+      78958
+    ],
+    "tests/v1/kv_connector/unit/test_mooncake_store_lookup.py": [
+      78929
+    ],
+    "tests/v1/kv_connector/unit/test_mooncake_store_scheduler.py": [
+      78958
+    ],
+    "tests/v1/kv_connector/unit/test_mooncake_store_worker.py": [
+      78892,
+      78958,
+      78986
+    ],
+    "tests/v1/kv_connector/unit/test_mooncake_transfer_plan.py": [
+      79060
+    ],
+    "tests/v1/kv_connector/unit/test_nixl_connector.py": [
+      78944,
+      78973,
+      78983,
+      79114
+    ],
+    "tests/v1/kv_connector/unit/test_nixl_connector_hma.py": [
+      78998
+    ],
+    "tests/v1/kv_connector/unit/test_nixl_desc_geometry.py": [
+      79034
+    ],
+    "tests/v1/kv_connector/unit/test_nixl_push_connector.py": [
+      78855,
+      78910,
+      78973,
+      78983,
+      79168,
+      79169
+    ],
+    "tests/v1/kv_connector/unit/test_nixl_push_dispatch.py": [
+      78989
+    ],
+    "tests/v1/kv_connector/unit/test_tp_mapping.py": [
+      78855
+    ],
+    "tests/v1/kv_connector/unit/test_tp_slicing.py": [
+      79004,
+      79034
+    ],
+    "tests/v1/kv_connector/unit/test_umbp_core.py": [
+      78957
+    ],
+    "tests/v1/kv_connector/unit/test_umbp_embedded.py": [
+      78939
+    ],
+    "tests/v1/kv_connector/unit/test_umbp_events.py": [
+      78957
+    ],
+    "tests/v1/kv_connector/unit/test_umbp_hybrid.py": [
+      78957
+    ],
+    "tests/v1/kv_connector/unit/test_umbp_standalone.py": [
+      78939
+    ],
+    "tests/v1/kv_connector/unit/utils.py": [
+      78910,
+      79034
+    ],
+    "tests/v1/kv_offload/cpu/test_manager.py": [
+      79190
+    ],
+    "tests/v1/kv_offload/cpu/test_worker.py": [
+      79067
+    ],
+    "tests/v1/kv_offload/fs/test_fs_manager.py": [
+      79099,
+      79158
+    ],
+    "tests/v1/kv_offload/test_async_lookup.py": [
+      79124,
+      79133,
+      79164
+    ],
+    "tests/v1/kv_offload/test_file_mapper.py": [
+      79048
+    ],
+    "tests/v1/kv_offload/tiering/conftest.py": [
+      79124,
+      79133
+    ],
+    "tests/v1/kv_offload/tiering/p2p/test_manager.py": [
+      78834,
+      78934,
+      79003,
+      79093,
+      79153,
+      79155,
+      79161
+    ],
+    "tests/v1/kv_offload/tiering/p2p/test_sessions.py": [
+      79148,
+      79153,
+      79161
+    ],
+    "tests/v1/kv_offload/tiering/test_backpressure.py": [
+      79093,
+      79143
+    ],
+    "tests/v1/kv_offload/tiering/test_fs_tier.py": [
+      79048,
+      79124,
+      79133
+    ],
+    "tests/v1/kv_offload/tiering/test_obj_tier.py": [
+      79133
+    ],
+    "tests/v1/kv_offload/tiering/test_tier_poll_thread.py": [
+      79124,
+      79133
+    ],
+    "tests/v1/kv_offload/tiering/test_tiering_offloading.py": [
+      78928,
+      78942,
+      79005,
+      79071,
+      79093,
+      79127
+    ],
+    "tests/v1/metrics/test_histogram_buckets.py": [
+      79165
+    ],
+    "tests/v1/metrics/test_perf_metrics.py": [
+      79163
+    ],
+    "tests/v1/simple_kv_offload/test_scheduler.py": [
+      78957
+    ],
+    "tests/v1/spec_decode/test_adaptive_verification.py": [
+      79029,
+      79083,
+      79137
+    ],
+    "tests/v1/spec_decode/test_dspine2.py": [
+      79121,
+      79122
+    ],
+    "tests/v1/spec_decode/test_dynamic_sd.py": [
+      78921
+    ],
+    "tests/v1/spec_decode/test_dynamic_sd_cug.py": [
+      78881
+    ],
+    "tests/v1/spec_decode/test_fp8_draft_cudagraph_padding.py": [
+      78997
+    ],
+    "tests/v1/spec_decode/test_jit.py": [
+      78919
+    ],
+    "tests/v1/spec_decode/test_rejection_sampler_utils.py": [
+      78968
+    ],
+    "tests/v1/streaming_input/test_scheduler_streaming.py": [
+      78884
+    ],
+    "tests/v1/structured_output/test_backend_outlines.py": [
+      79090
+    ],
+    "tests/v1/structured_output/test_outlines_cache.py": [
+      79090
+    ],
+    "tests/v1/test_outputs.py": [
+      78907
+    ],
+    "tests/v1/worker/test_dist_cleanup.py": [
+      79182
+    ],
+    "tests/v1/worker/test_extensible_kv_cache.py": [
+      78970
+    ],
+    "tests/v1/worker/test_gpu_model_runner_v2_cudagraph_profiling.py": [
+      78903
+    ],
+    "tests/v1/worker/test_gpu_pcp_manager.py": [
+      79117
+    ],
+    "tests/v1/worker/test_gpu_target_dependent_ar_speculator.py": [
+      78997
+    ],
+    "tests/v1/worker/test_mamba_utils.py": [
+      78971
+    ],
+    "tests/v1/worker/test_workspace.py": [
+      78901
+    ],
+    "tools/pre_commit/test_tethering_allowlist.txt": [
+      78873
+    ],
+    "vllm/_cpu_ops.py": [
+      79152
+    ],
+    "vllm/_custom_ops.py": [
+      78893
+    ],
+    "vllm/benchmarks/datasets/datasets.py": [
+      79103,
+      79125
+    ],
+    "vllm/benchmarks/forward/capture.py": [
+      79074
+    ],
+    "vllm/benchmarks/forward/main.py": [
+      79015,
+      79016
+    ],
+    "vllm/benchmarks/forward/shapes.py": [
+      79015,
+      79016
+    ],
+    "vllm/benchmarks/forward/speculator.py": [
+      79030
+    ],
+    "vllm/benchmarks/plot.py": [
+      79113
+    ],
+    "vllm/benchmarks/serve.py": [
+      78925,
+      79113,
+      79144
+    ],
+    "vllm/benchmarks/sweep/cli.py": [
+      78867
+    ],
+    "vllm/benchmarks/sweep/compare.py": [
+      78867
+    ],
+    "vllm/collect_env.py": [
+      78986
+    ],
+    "vllm/compilation/passes/utility/noop_elimination.py": [
+      78930
+    ],
+    "vllm/config/attention.py": [
+      78994
+    ],
+    "vllm/config/cache.py": [
+      79071
+    ],
+    "vllm/config/compilation.py": [
+      79105,
+      79186
+    ],
+    "vllm/config/kernel.py": [
+      79147
+    ],
+    "vllm/config/load.py": [
+      79162
+    ],
+    "vllm/config/model.py": [
+      78981,
+      78999,
+      79140
+    ],
+    "vllm/config/multimodal.py": [
+      78868,
+      78999
+    ],
+    "vllm/config/observability.py": [
+      79106
+    ],
+    "vllm/config/scheduler.py": [
+      78896,
+      78917
+    ],
+    "vllm/config/speculative.py": [
+      78881,
+      78919,
+      78921
+    ],
+    "vllm/config/vllm.py": [
+      78970,
+      79167
+    ],
+    "vllm/connections.py": [
+      78963
+    ],
+    "vllm/distributed/device_communicators/all_reduce_utils.py": [
+      79076,
+      79186
+    ],
+    "vllm/distributed/device_communicators/cuda_communicator.py": [
+      79119
+    ],
+    "vllm/distributed/device_communicators/custom_all_reduce.py": [
+      78903,
+      79031
+    ],
+    "vllm/distributed/device_communicators/flashinfer_pcie_ipc_all_reduce.py": [
+      79076
+    ],
+    "vllm/distributed/device_communicators/nccl_quant_all_reduce.py": [
+      79119
+    ],
+    "vllm/distributed/device_communicators/pynccl.py": [
+      79025
+    ],
+    "vllm/distributed/device_communicators/shm_broadcast.py": [
+      79181
+    ],
+    "vllm/distributed/ec_transfer/ec_connector/base.py": [
+      78966
+    ],
+    "vllm/distributed/ec_transfer/ec_connector/mooncake/connector.py": [
+      78966
+    ],
+    "vllm/distributed/ec_transfer/ec_connector/mooncake/metrics.py": [
+      79091
+    ],
+    "vllm/distributed/ec_transfer/ec_connector/mooncake/scheduler.py": [
+      78966,
+      79091
+    ],
+    "vllm/distributed/ec_transfer/ec_connector/tiering/filesystem.py": [
+      79110
+    ],
+    "vllm/distributed/elastic_ep/elastic_execute.py": [
+      78903,
+      79162
+    ],
+    "vllm/distributed/elastic_ep/standby_state.py": [
+      79162
+    ],
+    "vllm/distributed/eplb/async_worker.py": [
+      79018,
+      79023
+    ],
+    "vllm/distributed/eplb/policy/lpt_2d.py": [
+      78908
+    ],
+    "vllm/distributed/kv_transfer/kv_connector/factory.py": [
+      78914
+    ],
+    "vllm/distributed/kv_transfer/kv_connector/utils.py": [
+      78973
+    ],
+    "vllm/distributed/kv_transfer/kv_connector/v1/decode_bench_connector.py": [
+      79066
+    ],
+    "vllm/distributed/kv_transfer/kv_connector/v1/example_hidden_states_connector.py": [
+      78992
+    ],
+    "vllm/distributed/kv_transfer/kv_connector/v1/mongrelkv_connector.py": [
+      78914
+    ],
+    "vllm/distributed/kv_transfer/kv_connector/v1/mongrelkv_page.py": [
+      78914
+    ],
+    "vllm/distributed/kv_transfer/kv_connector/v1/mooncake/mooncake_connector.py": [
+      79060
+    ],
+    "vllm/distributed/kv_transfer/kv_connector/v1/mooncake/transfer_plan.py": [
+      79060
+    ],
+    "vllm/distributed/kv_transfer/kv_connector/v1/mooncake_store/connector.py": [
+      78892
+    ],
+    "vllm/distributed/kv_transfer/kv_connector/v1/mooncake_store/coordinator.py": [
+      78958
+    ],
+    "vllm/distributed/kv_transfer/kv_connector/v1/mooncake_store/layout.py": [
+      78958
+    ],
+    "vllm/distributed/kv_transfer/kv_connector/v1/mooncake_store/scheduler.py": [
+      78958
+    ],
+    "vllm/distributed/kv_transfer/kv_connector/v1/mooncake_store/selective_lease.py": [
+      78958
+    ],
+    "vllm/distributed/kv_transfer/kv_connector/v1/mooncake_store/worker.py": [
+      78892,
+      78929,
+      78958
+    ],
+    "vllm/distributed/kv_transfer/kv_connector/v1/moriio/moriio_common.py": [
+      79141
+    ],
+    "vllm/distributed/kv_transfer/kv_connector/v1/moriio/moriio_connector.py": [
+      79141
+    ],
+    "vllm/distributed/kv_transfer/kv_connector/v1/nixl/base_scheduler.py": [
+      78973,
+      78998
+    ],
+    "vllm/distributed/kv_transfer/kv_connector/v1/nixl/base_worker.py": [
+      78855,
+      78944,
+      78973,
+      78983,
+      79034,
+      79168,
+      79169
+    ],
+    "vllm/distributed/kv_transfer/kv_connector/v1/nixl/connector.py": [
+      78910
+    ],
+    "vllm/distributed/kv_transfer/kv_connector/v1/nixl/metadata.py": [
+      78910,
+      78944,
+      78973,
+      79114
+    ],
+    "vllm/distributed/kv_transfer/kv_connector/v1/nixl/pull_worker.py": [
+      78983
+    ],
+    "vllm/distributed/kv_transfer/kv_connector/v1/nixl/push_scheduler.py": [
+      78910,
+      78973,
+      78989,
+      79168,
+      79169
+    ],
+    "vllm/distributed/kv_transfer/kv_connector/v1/nixl/push_worker.py": [
+      78855,
+      78910,
+      78983,
+      78989,
+      79168,
+      79169
+    ],
+    "vllm/distributed/kv_transfer/kv_connector/v1/nixl/stats.py": [
+      78983
+    ],
+    "vllm/distributed/kv_transfer/kv_connector/v1/nixl/validation.py": [
+      78973
+    ],
+    "vllm/distributed/kv_transfer/kv_connector/v1/offloading/canonical_mapping.py": [
+      79048
+    ],
+    "vllm/distributed/kv_transfer/kv_connector/v1/offloading/common.py": [
+      79003,
+      79116
+    ],
+    "vllm/distributed/kv_transfer/kv_connector/v1/offloading/config.py": [
+      79048
+    ],
+    "vllm/distributed/kv_transfer/kv_connector/v1/offloading/scheduler/events.py": [
+      78940
+    ],
+    "vllm/distributed/kv_transfer/kv_connector/v1/offloading/scheduler/manager_session.py": [
+      78934
+    ],
+    "vllm/distributed/kv_transfer/kv_connector/v1/offloading/scheduler/scheduler.py": [
+      78836,
+      78934,
+      79003,
+      79075,
+      79093,
+      79116,
+      79129,
+      79134
+    ],
+    "vllm/distributed/kv_transfer/kv_connector/v1/offloading/scheduler/state.py": [
+      78836,
+      79003,
+      79093
+    ],
+    "vllm/distributed/kv_transfer/kv_connector/v1/offloading/scheduler/store_triggers/base.py": [
+      79003
+    ],
+    "vllm/distributed/kv_transfer/kv_connector/v1/offloading/scheduler/store_triggers/on_compute.py": [
+      79021
+    ],
+    "vllm/distributed/kv_transfer/kv_connector/v1/offloading/scheduler/store_triggers/on_preemption.py": [
+      79003,
+      79075
+    ],
+    "vllm/distributed/kv_transfer/kv_connector/v1/offloading/worker.py": [
+      79003,
+      79116
+    ],
+    "vllm/distributed/kv_transfer/kv_connector/v1/umbp/runtime/embedded.py": [
+      78939
+    ],
+    "vllm/distributed/mooncake_store.py": [
+      78986
+    ],
+    "vllm/distributed/parallel_state.py": [
+      78903,
+      79014,
+      79162,
+      79182
+    ],
+    "vllm/distributed/weight_transfer/nccl_common.py": [
+      79011,
+      79026
+    ],
+    "vllm/distributed/weight_transfer/sharded_nixl_engine.py": [
+      78832
+    ],
+    "vllm/engine/arg_utils.py": [
+      78917,
+      78954,
+      78999,
+      79071,
+      79106,
+      79140
+    ],
+    "vllm/entrypoints/cli/serve.py": [
+      78954,
+      79167
+    ],
+    "vllm/entrypoints/grpc_server.py": [
+      79202
+    ],
+    "vllm/entrypoints/launchers/dp_supervisor.py": [
+      78868
+    ],
+    "vllm/entrypoints/launchers/launcher.py": [
+      78841
+    ],
+    "vllm/entrypoints/launchers/run_batch.py": [
+      78995
+    ],
+    "vllm/entrypoints/openai/api_server.py": [
+      79202
+    ],
+    "vllm/entrypoints/openai/responses/api_router.py": [
+      79094
+    ],
+    "vllm/entrypoints/openai/responses/context.py": [
+      79095
+    ],
+    "vllm/entrypoints/openai/responses/protocol.py": [
+      79201
+    ],
+    "vllm/entrypoints/openai/responses/serving.py": [
+      79094,
+      79095
+    ],
+    "vllm/entrypoints/openai/responses/streaming_events.py": [
+      79095
+    ],
+    "vllm/entrypoints/openai/responses/utils.py": [
+      79095
+    ],
+    "vllm/entrypoints/openai/run_batch.py": [
+      79202
+    ],
+    "vllm/entrypoints/pooling/embed/io_processor.py": [
+      79195
+    ],
+    "vllm/entrypoints/serve/middleware/keep_alive.py": [
+      78841
+    ],
+    "vllm/entrypoints/serve/utils/api_utils.py": [
+      78922
+    ],
+    "vllm/entrypoints/speech_to_text/realtime/connection.py": [
+      78993
+    ],
+    "vllm/env_override.py": [
+      78889
+    ],
+    "vllm/envs.py": [
+      78880,
+      78986,
+      79036,
+      79083,
+      79105,
+      79106,
+      79119,
+      79178
+    ],
+    "vllm/kernels/triton/fused_add_layer_norm.py": [
+      79051
+    ],
+    "vllm/kernels/triton/fused_pre_fc_norms.py": [
+      79107
+    ],
+    "vllm/model_executor/determinism/batch_invariant.py": [
+      78852,
+      78926,
+      79108
+    ],
+    "vllm/model_executor/determinism/batch_invariant_configs.py": [
+      78941
+    ],
+    "vllm/model_executor/kernels/linear/flydsl/__init__.py": [
+      79036
+    ],
+    "vllm/model_executor/kernels/linear/flydsl/persistent_gemm.py": [
+      79036
+    ],
+    "vllm/model_executor/kernels/linear/flydsl/persistent_gemm_dispatch.py": [
+      79036
+    ],
+    "vllm/model_executor/kernels/linear/fp8/pytorch.py": [
+      79063
+    ],
+    "vllm/model_executor/kernels/linear/mixed_precision/rdna_hybrid_w4a16.py": [
+      78893
+    ],
+    "vllm/model_executor/layers/attention/attention.py": [
+      78932,
+      79184,
+      79199
+    ],
+    "vllm/model_executor/layers/attention/chunked_local_attention.py": [
+      79184
+    ],
+    "vllm/model_executor/layers/attention/cross_attention.py": [
+      78932,
+      79184
+    ],
+    "vllm/model_executor/layers/attention/encoder_only_attention.py": [
+      78932
+    ],
+    "vllm/model_executor/layers/attention/mla_attention.py": [
+      78848,
+      79032
+    ],
+    "vllm/model_executor/layers/attention/prefill_prefix_lm_attention.py": [
+      78932
+    ],
+    "vllm/model_executor/layers/attention/rswa_attention.py": [
+      79184
+    ],
+    "vllm/model_executor/layers/attention/sparse_mla_attention.py": [
+      78838,
+      78994,
+      79160
+    ],
+    "vllm/model_executor/layers/attention/static_sink_attention.py": [
+      78932,
+      79184
+    ],
+    "vllm/model_executor/layers/dash_attention.py": [
+      78932
+    ],
+    "vllm/model_executor/layers/fused_moe/configs/E=128,N=192,device_name=NVIDIA_L40S.json": [
+      79055
+    ],
+    "vllm/model_executor/layers/fused_moe/configs/E=128,N=352,device_name=NVIDIA_L40S.json": [
+      79055
+    ],
+    "vllm/model_executor/layers/fused_moe/configs/E=128,N=384,device_name=NVIDIA_L40S.json": [
+      79055
+    ],
+    "vllm/model_executor/layers/fused_moe/configs/E=256,N=128,device_name=NVIDIA_A800-SXM4-80GB.json": [
+      79194
+    ],
+    "vllm/model_executor/layers/fused_moe/configs/E=256,N=256,device_name=NVIDIA_A800-SXM4-80GB.json": [
+      79194
+    ],
+    "vllm/model_executor/layers/fused_moe/configs/E=512,N=160,device_name=NVIDIA_L40S,dtype=fp8_w8a8,block_shape=[32,32].json": [
+      79054
+    ],
+    "vllm/model_executor/layers/fused_moe/experts/flashinfer_b12x_moe.py": [
+      79078
+    ],
+    "vllm/model_executor/layers/fused_moe/experts/ocp_mx_emulation_moe.py": [
+      79135
+    ],
+    "vllm/model_executor/layers/fused_moe/experts/ocp_mx_inreg_mxfp4.py": [
+      79135
+    ],
+    "vllm/model_executor/layers/fused_moe/experts/rocm_aiter_moe.py": [
+      79100
+    ],
+    "vllm/model_executor/layers/fused_moe/fused_moe.py": [
+      78844
+    ],
+    "vllm/model_executor/layers/fused_moe/prepare_finalize/passthrough.py": [
+      78960
+    ],
+    "vllm/model_executor/layers/fused_moe/routed_experts.py": [
+      79100
+    ],
+    "vllm/model_executor/layers/fused_moe/runner/moe_runner.py": [
+      79100
+    ],
+    "vllm/model_executor/layers/fused_moe/runner/shared_experts.py": [
+      79058
+    ],
+    "vllm/model_executor/layers/fused_moe/unquantized_fused_moe_method.py": [
+      78894
+    ],
+    "vllm/model_executor/layers/fused_qk_norm_rope.py": [
+      79047
+    ],
+    "vllm/model_executor/layers/linear.py": [
+      78854
+    ],
+    "vllm/model_executor/layers/mamba/gdn/base.py": [
+      79034
+    ],
+    "vllm/model_executor/layers/mamba/mamba_mixer2.py": [
+      79034
+    ],
+    "vllm/model_executor/layers/mamba/mamba_utils.py": [
+      79034
+    ],
+    "vllm/model_executor/layers/mamba/ops/cpu/causal_conv1d.py": [
+      79077
+    ],
+    "vllm/model_executor/layers/mamba/ops/gdn_replayssm.py": [
+      79082
+    ],
+    "vllm/model_executor/layers/mamba/ops/mamba_ssm.py": [
+      78861
+    ],
+    "vllm/model_executor/layers/mamba/short_conv.py": [
+      79034
+    ],
+    "vllm/model_executor/layers/quantization/humming.py": [
+      78959
+    ],
+    "vllm/model_executor/layers/quantization/modelopt.py": [
+      78904,
+      79068
+    ],
+    "vllm/model_executor/layers/quantization/quark/quark.py": [
+      79196
+    ],
+    "vllm/model_executor/layers/quantization/utils/config_utils.py": [
+      78862
+    ],
+    "vllm/model_executor/layers/quantization/utils/int8_utils.py": [
+      78883
+    ],
+    "vllm/model_executor/layers/quantization/utils/marlin_utils.py": [
+      78901
+    ],
+    "vllm/model_executor/layers/quantization/utils/mxfp8_utils.py": [
+      79079
+    ],
+    "vllm/model_executor/layers/sparse_attn_indexer.py": [
+      78830
+    ],
+    "vllm/model_executor/layers/utils.py": [
+      79036
+    ],
+    "vllm/model_executor/model_loader/base_loader.py": [
+      79106
+    ],
+    "vllm/model_executor/model_loader/default_loader.py": [
+      79162
+    ],
+    "vllm/model_executor/model_loader/ipc_weight_cache_loader.py": [
+      78915,
+      79145
+    ],
+    "vllm/model_executor/model_loader/weight_utils.py": [
+      79017,
+      79162
+    ],
+    "vllm/model_executor/models/adapters.py": [
+      79132
+    ],
+    "vllm/model_executor/models/config.py": [
+      78950,
+      79121,
+      79122
+    ],
+    "vllm/model_executor/models/deepencoder.py": [
+      79128
+    ],
+    "vllm/model_executor/models/deepseek_ocr.py": [
+      79128
+    ],
+    "vllm/model_executor/models/deepseek_ocr2.py": [
+      79128
+    ],
+    "vllm/model_executor/models/embedding_gemma2.py": [
+      79112
+    ],
+    "vllm/model_executor/models/extract_hidden_states.py": [
+      78992
+    ],
+    "vllm/model_executor/models/gemma4_mm.py": [
+      79112
+    ],
+    "vllm/model_executor/models/granitemoehybrid.py": [
+      78911
+    ],
+    "vllm/model_executor/models/interns1.py": [
+      79046
+    ],
+    "vllm/model_executor/models/internvl.py": [
+      79033
+    ],
+    "vllm/model_executor/models/lfm3_audio.py": [
+      78988
+    ],
+    "vllm/model_executor/models/mimo_audio.py": [
+      78933
+    ],
+    "vllm/model_executor/models/molmo2.py": [
+      78854
+    ],
+    "vllm/model_executor/models/molmo3.py": [
+      78967
+    ],
+    "vllm/model_executor/models/nemotron_parse.py": [
+      79041
+    ],
+    "vllm/model_executor/models/nemotron_parse3_5.py": [
+      79041,
+      79057
+    ],
+    "vllm/model_executor/models/qwen2_audio.py": [
+      78999
+    ],
+    "vllm/model_executor/models/qwen3_asr.py": [
+      79013
+    ],
+    "vllm/model_executor/models/qwen3_dspine.py": [
+      79121,
+      79122
+    ],
+    "vllm/model_executor/models/qwen4_dspine2.py": [
+      79121,
+      79122
+    ],
+    "vllm/model_executor/models/registry.py": [
+      79121,
+      79122
+    ],
+    "vllm/model_executor/models/terratorch.py": [
+      78999
+    ],
+    "vllm/model_executor/models/unlimited_ocr.py": [
+      79128
+    ],
+    "vllm/model_executor/models/whisper_causal.py": [
+      78932
+    ],
+    "vllm/model_executor/warmup/flashinfer_autotune_cache.py": [
+      78982
+    ],
+    "vllm/model_executor/warmup/kernel_warmup.py": [
+      78982,
+      79156
+    ],
+    "vllm/model_executor/warmup/qwen_triton_warmup.py": [
+      79139
+    ],
+    "vllm/model_executor/warmup/triton_moe_warmup.py": [
+      79086
+    ],
+    "vllm/models/bailing_v3/common/kda.py": [
+      79034
+    ],
+    "vllm/models/deepseek_v32/amd/rocm.py": [
+      78848
+    ],
+    "vllm/models/deepseek_v32/attention.py": [
+      78848
+    ],
+    "vllm/models/deepseek_v32/nvidia/glm53_decode/__init__.py": [
+      78875
+    ],
+    "vllm/models/deepseek_v32/nvidia/glm53_decode/moe.py": [
+      78875
+    ],
+    "vllm/models/deepseek_v41/amd/akr_experts.py": [
+      79147
+    ],
+    "vllm/models/deepseek_v41/amd/mono_decode.py": [
+      78991
+    ],
+    "vllm/models/deepseek_v41/common/engram.py": [
+      79035
+    ],
+    "vllm/models/deepseek_v41/nvidia/model.py": [
+      79035
+    ],
+    "vllm/models/deepseek_v41/nvidia/ops/mhc.py": [
+      79035
+    ],
+    "vllm/models/deepseek_v41/nvidia/specialized_decode/runtime/model_state.py": [
+      78982
+    ],
+    "vllm/models/glm5next/amd/ops/kda_conv_gates.py": [
+      79146
+    ],
+    "vllm/models/glm5next/amd/ops/third_party/kda/kernels.py": [
+      79019
+    ],
+    "vllm/models/glm5next/common/kda.py": [
+      79045,
+      79146
+    ],
+    "vllm/models/glm5next/common/multimodal.py": [
+      79178
+    ],
+    "vllm/models/glm5next/nvidia/ops/kda_prefill_conv.py": [
+      79045
+    ],
+    "vllm/models/glm5next/nvidia/ops/third_party/kda/kernels.py": [
+      79019
+    ],
+    "vllm/models/glm_loop/nvidia/ep_mega_moe.py": [
+      79191
+    ],
+    "vllm/models/glm_loop/nvidia/warmup.py": [
+      79156
+    ],
+    "vllm/models/hy_v4/nvidia/flashmla_sparse.py": [
+      78881
+    ],
+    "vllm/models/hy_v4/nvidia/model.py": [
+      78947
+    ],
+    "vllm/models/hy_v4_flash/common/engram.py": [
+      78947
+    ],
+    "vllm/models/hy_v4_flash/nvidia/attention.py": [
+      78947
+    ],
+    "vllm/models/hy_v4_flash/nvidia/model.py": [
+      78947
+    ],
+    "vllm/models/hy_v4_flash/nvidia/moe.py": [
+      78947
+    ],
+    "vllm/models/inkling/amd/attention.py": [
+      79184
+    ],
+    "vllm/models/inkling/nvidia/attention.py": [
+      79184
+    ],
+    "vllm/models/inkling/nvidia/ops/mm_towers.py": [
+      78898
+    ],
+    "vllm/models/inkling2/amd/attention.py": [
+      79184
+    ],
+    "vllm/models/inkling2/nvidia/attention.py": [
+      79184
+    ],
+    "vllm/models/inkling2/xpu/attention.py": [
+      79184
+    ],
+    "vllm/models/kimi_k3/amd/kda.py": [
+      78878
+    ],
+    "vllm/models/kimi_k3/amd/kda_metadata.py": [
+      78878
+    ],
+    "vllm/models/kimi_k3/amd/linear.py": [
+      78878
+    ],
+    "vllm/models/kimi_k3/amd/model.py": [
+      78878
+    ],
+    "vllm/models/kimi_k3/amd/ops/attn_res.py": [
+      78992
+    ],
+    "vllm/models/kimi_k3/common/dsa_cache.py": [
+      78830,
+      78994
+    ],
+    "vllm/models/kimi_k3/common/kda_recoverssm.py": [
+      78878
+    ],
+    "vllm/models/kimi_k3/nvidia/dsa.py": [
+      78994
+    ],
+    "vllm/models/kimi_k3/nvidia/kv_balanced_mla/backend.py": [
+      79032
+    ],
+    "vllm/models/kimi_k3/nvidia/model.py": [
+      78994
+    ],
+    "vllm/models/kimi_k3/nvidia/ops/recoverssm.py": [
+      78878
+    ],
+    "vllm/models/kimi_k3/nvidia/recoverssm/kernels.py": [
+      78878
+    ],
+    "vllm/models/minimax_m3/amd/model.py": [
+      79184
+    ],
+    "vllm/models/minimax_m3/nvidia/model.py": [
+      79184
+    ],
+    "vllm/models/mistral/mistral5/nvidia/_all_reduce_wide_residual_cutedsl.py": [
+      79001
+    ],
+    "vllm/models/mistral/mistral5/nvidia/all_reduce_wide_residual.py": [
+      79001
+    ],
+    "vllm/models/mistral/mistral5/nvidia/gdp.py": [
+      79004
+    ],
+    "vllm/models/mistral/mistral5/nvidia/indexer.py": [
+      78830
+    ],
+    "vllm/models/mistral/mistral5/nvidia/sparse_mqa.py": [
+      78830,
+      78838
+    ],
+    "vllm/models/muse_glimmer/amd/decode_gemm.hip": [
+      78856,
+      78874
+    ],
+    "vllm/models/muse_glimmer/amd/decode_gemm.py": [
+      78856,
+      78874
+    ],
+    "vllm/models/muse_glimmer/amd/gateup_swiglu.py": [
+      79039
+    ],
+    "vllm/models/muse_glimmer/amd/gateup_swiglu_kernel.py": [
+      79039
+    ],
+    "vllm/models/muse_glimmer/amd/last_layer_kv_only.py": [
+      79038
+    ],
+    "vllm/models/muse_glimmer/amd/nvfp4.py": [
+      78856,
+      78874
+    ],
+    "vllm/models/muse_glimmer/amd/wide_gemm.hip": [
+      78874
+    ],
+    "vllm/models/muse_glimmer/amd/wide_gemm.py": [
+      78874
+    ],
+    "vllm/models/muse_glimmer/common/model.py": [
+      79038,
+      79039,
+      79118
+    ],
+    "vllm/models/muse_spark/amd/muse_moe_runner.py": [
+      79189
+    ],
+    "vllm/models/muse_spark/common/audio.py": [
+      79081
+    ],
+    "vllm/models/muse_spark/common/omni.py": [
+      79081
+    ],
+    "vllm/models/nemotron_shortcut/nvidia/gdp.py": [
+      79034,
+      79040,
+      79072
+    ],
+    "vllm/models/nemotron_shortcut/nvidia/model.py": [
+      79040,
+      79072,
+      79193
+    ],
+    "vllm/models/nemotron_shortcut/nvidia/moe/experts.py": [
+      79040
+    ],
+    "vllm/models/nemotron_shortcut/nvidia/moe/flashinfer.py": [
+      79040
+    ],
+    "vllm/models/nemotron_shortcut/nvidia/moe/runner.py": [
+      79040
+    ],
+    "vllm/models/nemotron_shortcut/nvidia/sdsa/attention.py": [
+      79072
+    ],
+    "vllm/models/nemotron_shortcut/nvidia/sdsa/backend.py": [
+      79040
+    ],
+    "vllm/models/qwen3_5/nvidia/model.py": [
+      79185
+    ],
+    "vllm/models/qwen4_exp/amd/model.py": [
+      79183
+    ],
+    "vllm/models/qwen4_exp/amd/model_state.py": [
+      79183
+    ],
+    "vllm/models/qwen4_exp/amd/ops/qsa.py": [
+      79126
+    ],
+    "vllm/models/qwen4_exp/amd/ops/qsa_prefill.py": [
+      79126
+    ],
+    "vllm/models/qwen4_exp/amd/qsa.py": [
+      79126,
+      79183,
+      79184
+    ],
+    "vllm/models/qwen4_exp/amd/qsa_indexer.py": [
+      79183
+    ],
+    "vllm/models/qwen4_exp/amd/specialized_decode/README.md": [
+      79157,
+      79183
+    ],
+    "vllm/models/qwen4_exp/amd/specialized_decode/__init__.py": [
+      79183
+    ],
+    "vllm/models/qwen4_exp/amd/specialized_decode/hooks.py": [
+      79183
+    ],
+    "vllm/models/qwen4_exp/amd/specialized_decode/runtime.py": [
+      79157,
+      79183
+    ],
+    "vllm/models/qwen4_exp/amd/specialized_decode/wide/__init__.py": [
+      79183
+    ],
+    "vllm/models/qwen4_exp/amd/specialized_decode/wide/abi.py": [
+      79183
+    ],
+    "vllm/models/qwen4_exp/amd/specialized_decode/wide/common/__init__.py": [
+      79183
+    ],
+    "vllm/models/qwen4_exp/amd/specialized_decode/wide/common/grid.py": [
+      79183
+    ],
+    "vllm/models/qwen4_exp/amd/specialized_decode/wide/common/ops.py": [
+      79183
+    ],
+    "vllm/models/qwen4_exp/amd/specialized_decode/wide/common/plan.py": [
+      79183
+    ],
+    "vllm/models/qwen4_exp/amd/specialized_decode/wide/layer.py": [
+      79183
+    ],
+    "vllm/models/qwen4_exp/amd/specialized_decode/wide/layout.py": [
+      79183
+    ],
+    "vllm/models/qwen4_exp/amd/specialized_decode/wide/one.py": [
+      79183
+    ],
+    "vllm/models/qwen4_exp/amd/specialized_decode/wide/runtime/__init__.py": [
+      79183
+    ],
+    "vllm/models/qwen4_exp/amd/specialized_decode/wide/runtime/decode.py": [
+      79183
+    ],
+    "vllm/models/qwen4_exp/amd/specialized_decode/wide/runtime/guards.py": [
+      79183
+    ],
+    "vllm/models/qwen4_exp/amd/specialized_decode/wide/runtime/layers.py": [
+      79183
+    ],
+    "vllm/models/qwen4_exp/amd/specialized_decode/wide/runtime/one.py": [
+      79183
+    ],
+    "vllm/models/qwen4_exp/amd/specialized_decode/wide/runtime/peer.py": [
+      79183
+    ],
+    "vllm/models/qwen4_exp/amd/specialized_decode/wide/runtime/routing.py": [
+      79183
+    ],
+    "vllm/models/qwen4_exp/amd/specialized_decode/wide/squares.py": [
+      79183
+    ],
+    "vllm/models/qwen4_exp/amd/specialized_decode/wide/stages/__init__.py": [
+      79183
+    ],
+    "vllm/models/qwen4_exp/amd/specialized_decode/wide/stages/direct.py": [
+      79183
+    ],
+    "vllm/models/qwen4_exp/amd/specialized_decode/wide/stages/exchange.py": [
+      79183
+    ],
+    "vllm/models/qwen4_exp/amd/specialized_decode/wide/stages/gdn.py": [
+      79183
+    ],
+    "vllm/models/qwen4_exp/amd/specialized_decode/wide/stages/gdn_ring.py": [
+      79183
+    ],
+    "vllm/models/qwen4_exp/amd/specialized_decode/wide/stages/hc.py": [
+      79183
+    ],
+    "vllm/models/qwen4_exp/amd/specialized_decode/wide/stages/moe.py": [
+      79183
+    ],
+    "vllm/models/qwen4_exp/amd/specialized_decode/wide/stages/moe_ring.py": [
+      79183
+    ],
+    "vllm/models/qwen4_exp/amd/specialized_decode/wide/stages/mx.py": [
+      79183
+    ],
+    "vllm/models/qwen4_exp/amd/specialized_decode/wide/stages/qsa.py": [
+      79183
+    ],
+    "vllm/models/qwen4_exp/amd/specialized_decode/wide/stages/tagged.py": [
+      79183
+    ],
+    "vllm/models/qwen4_exp/amd/specialized_decode/wide/stages/tiled.py": [
+      79183
+    ],
+    "vllm/models/qwen4_exp/common/qsa_indexer.py": [
+      78971
+    ],
+    "vllm/models/qwen4_exp/cpu/model.py": [
+      79152
+    ],
+    "vllm/models/qwen4_exp/cpu/qsa.py": [
+      79184
+    ],
+    "vllm/models/qwen4_exp/nvidia/model.py": [
+      78971
+    ],
+    "vllm/models/qwen4_exp/nvidia/model_state.py": [
+      78971
+    ],
+    "vllm/models/qwen4_exp/nvidia/mtp.py": [
+      79197
+    ],
+    "vllm/models/qwen4_exp/nvidia/ops/qsa.py": [
+      79136
+    ],
+    "vllm/models/qwen4_exp/nvidia/ops/qsa_nvfp4.py": [
+      79120
+    ],
+    "vllm/models/qwen4_exp/nvidia/ops/qsa_paired.py": [
+      79136
+    ],
+    "vllm/models/qwen4_exp/nvidia/qsa.py": [
+      78971,
+      79120,
+      79184
+    ],
+    "vllm/models/qwen4_exp/nvidia/qsa_indexer.py": [
+      78971
+    ],
+    "vllm/models/qwen4_exp/xpu/qsa.py": [
+      79184
+    ],
+    "vllm/models/step5/nvidia/sparse_attention.py": [
+      78932
+    ],
+    "vllm/models/zaya/amd/hip.py": [
+      78856,
+      78874
+    ],
+    "vllm/multimodal/encoder_budget.py": [
+      79000
+    ],
+    "vllm/multimodal/inputs.py": [
+      78906
+    ],
+    "vllm/multimodal/media/video.py": [
+      78880
+    ],
+    "vllm/multimodal/processing/context.py": [
+      79112
+    ],
+    "vllm/multimodal/processing/inputs.py": [
+      78999
+    ],
+    "vllm/multimodal/processing/processor.py": [
+      78999,
+      79013
+    ],
+    "vllm/multimodal/video_prune/evs.py": [
+      78905,
+      79130
+    ],
+    "vllm/parser/abstract_parser.py": [
+      78866
+    ],
+    "vllm/platforms/cuda.py": [
+      78970
+    ],
+    "vllm/platforms/interface.py": [
+      78970
+    ],
+    "vllm/platforms/rocm.py": [
+      78970
+    ],
+    "vllm/platforms/xpu.py": [
+      78970
+    ],
+    "vllm/preload/artifact_store.py": [
+      79180
+    ],
+    "vllm/preload/model_share.py": [
+      79145
+    ],
+    "vllm/preload/protocol.py": [
+      79145
+    ],
+    "vllm/preload/utils.py": [
+      79145
+    ],
+    "vllm/preload/weight_seed/utils.py": [
+      79145
+    ],
+    "vllm/reasoning/hy_v3_reasoning_parser.py": [
+      78865
+    ],
+    "vllm/reasoning/hy_v4_reasoning_parser.py": [
+      78865
+    ],
+    "vllm/reasoning/muse_reasoning_parser.py": [
+      79179
+    ],
+    "vllm/renderers/base.py": [
+      79140
+    ],
+    "vllm/renderers/deepseek_v4.py": [
+      79140
+    ],
+    "vllm/renderers/hf.py": [
+      78865,
+      79140
+    ],
+    "vllm/renderers/prefix_token_cache.py": [
+      79140
+    ],
+    "vllm/third_party/flash_linear_attention/ops/kda.py": [
+      79019
+    ],
+    "vllm/third_party/flash_linear_attention/ops/utils.py": [
+      78992,
+      79019
+    ],
+    "vllm/tokenizers/deepseek_v41.py": [
+      78873,
+      79140
+    ],
+    "vllm/tool_parsers/abstract_tool_parser.py": [
+      78866
+    ],
+    "vllm/tool_parsers/deepseekv3_tool_parser.py": [
+      79056
+    ],
+    "vllm/tool_parsers/dots_tool_parser.py": [
+      79007
+    ],
+    "vllm/tool_parsers/muse_tool_parser.py": [
+      78866
+    ],
+    "vllm/tool_parsers/phi4mini_tool_parser.py": [
+      79131
+    ],
+    "vllm/tool_parsers/poolside_v1_tool_parser.py": [
+      78837
+    ],
+    "vllm/transformers_utils/configs/deepseek_vl2.py": [
+      78888
+    ],
+    "vllm/transformers_utils/configs/eagle.py": [
+      79121,
+      79122
+    ],
+    "vllm/transformers_utils/configs/moondream3.py": [
+      78877
+    ],
+    "vllm/transformers_utils/configs/ovis.py": [
+      78886
+    ],
+    "vllm/transformers_utils/processors/deepseek_ocr.py": [
+      79128
+    ],
+    "vllm/usage/usage_lib.py": [
+      78869
+    ],
+    "vllm/utils/deep_gemm.py": [
+      78835
+    ],
+    "vllm/utils/extensible_tensor.py": [
+      78970
+    ],
+    "vllm/utils/gc_utils.py": [
+      78936
+    ],
+    "vllm/utils/hip_library.py": [
+      78856,
+      78874
+    ],
+    "vllm/utils/torch_utils.py": [
+      78948,
+      79058
+    ],
+    "vllm/utils/vmm_driver.py": [
+      78970
+    ],
+    "vllm/v1/attention/backend.py": [
+      78932
+    ],
+    "vllm/v1/attention/backends/composite.py": [
+      78932
+    ],
+    "vllm/v1/attention/backends/cpu_attn.py": [
+      78932
+    ],
+    "vllm/v1/attention/backends/flash_attn.py": [
+      78932,
+      79028,
+      79159
+    ],
+    "vllm/v1/attention/backends/flashinfer.py": [
+      78913,
+      78932,
+      79050,
+      79111
+    ],
+    "vllm/v1/attention/backends/gdn_attn.py": [
+      78878
+    ],
+    "vllm/v1/attention/backends/mla/flashattn_mla.py": [
+      79032
+    ],
+    "vllm/v1/attention/backends/mla/flashinfer_mla.py": [
+      79032
+    ],
+    "vllm/v1/attention/backends/mla/flashinfer_mla_sparse.py": [
+      78994
+    ],
+    "vllm/v1/attention/backends/mla/indexer.py": [
+      78830,
+      78994
+    ],
+    "vllm/v1/attention/backends/mla/rocm_aiter_mla.py": [
+      78932,
+      79032
+    ],
+    "vllm/v1/attention/backends/mla/rocm_aiter_mla_sparse.py": [
+      78932
+    ],
+    "vllm/v1/attention/backends/mla/sparse_utils.py": [
+      78830
+    ],
+    "vllm/v1/attention/backends/mla/tokenspeed_mla.py": [
+      79032
+    ],
+    "vllm/v1/attention/backends/registry.py": [
+      78971
+    ],
+    "vllm/v1/attention/backends/rocm_aiter_fa.py": [
+      78932,
+      79037
+    ],
+    "vllm/v1/attention/backends/rocm_aiter_fa_prefill.py": [
+      79037
+    ],
+    "vllm/v1/attention/backends/rocm_aiter_unified_attn.py": [
+      78932,
+      78943
+    ],
+    "vllm/v1/attention/backends/rocm_attn.py": [
+      78932
+    ],
+    "vllm/v1/attention/backends/rocm_rdna_attn.py": [
+      78932,
+      79109
+    ],
+    "vllm/v1/attention/backends/rocm_segmented_attn.py": [
+      78932
+    ],
+    "vllm/v1/attention/backends/triton_attn.py": [
+      78932
+    ],
+    "vllm/v1/attention/backends/ultraquant_attn.py": [
+      79092
+    ],
+    "vllm/v1/attention/ops/dcp_shardq/context.py": [
+      78830,
+      78838
+    ],
+    "vllm/v1/attention/ops/metadata.py": [
+      79154
+    ],
+    "vllm/v1/attention/ops/rocm_rdna_hip.py": [
+      79109
+    ],
+    "vllm/v1/attention/ops/shardq.py": [
+      78994
+    ],
+    "vllm/v1/attention/ops/triton_decode_attention.py": [
+      79104
+    ],
+    "vllm/v1/attention/ops/triton_turboquant_decode.py": [
+      79104
+    ],
+    "vllm/v1/attention/selector.py": [
+      78932
+    ],
+    "vllm/v1/core/block_pool.py": [
+      79071
+    ],
+    "vllm/v1/core/kv_cache_coordinator.py": [
+      79071
+    ],
+    "vllm/v1/core/kv_cache_manager.py": [
+      78914,
+      78920,
+      79066
+    ],
+    "vllm/v1/core/kv_cache_planning.py": [
+      79071
+    ],
+    "vllm/v1/core/kv_cache_utils.py": [
+      79071
+    ],
+    "vllm/v1/core/sched/interface.py": [
+      78896
+    ],
+    "vllm/v1/core/sched/output.py": [
+      78914
+    ],
+    "vllm/v1/core/sched/prefill_utils.py": [
+      78917
+    ],
+    "vllm/v1/core/sched/scheduler.py": [
+      78851,
+      78859,
+      78884,
+      78896,
+      78917,
+      78966,
+      79066,
+      79071
+    ],
+    "vllm/v1/core/sched/uniboost.py": [
+      78917
+    ],
+    "vllm/v1/core/single_type_kv_cache_manager.py": [
+      78851,
+      78914,
+      78920,
+      78971,
+      79066,
+      79071
+    ],
+    "vllm/v1/engine/__init__.py": [
+      78951,
+      78952,
+      78953
+    ],
+    "vllm/v1/engine/checkpoint_resources.py": [
+      78842,
+      79073
+    ],
+    "vllm/v1/engine/core.py": [
+      78889,
+      78896,
+      78936,
+      78937,
+      78951,
+      78952,
+      78953,
+      78992,
+      79167
+    ],
+    "vllm/v1/engine/input_processor.py": [
+      79188
+    ],
+    "vllm/v1/engine/output_processor.py": [
+      78859
+    ],
+    "vllm/v1/executor/multiproc_executor.py": [
+      79181
+    ],
+    "vllm/v1/hisparse/coordinator.py": [
+      79027
+    ],
+    "vllm/v1/hisparse/layout.py": [
+      79059,
+      79071
+    ],
+    "vllm/v1/kv_cache_interface.py": [
+      79066,
+      79071,
+      79184
+    ],
+    "vllm/v1/kv_offload/ARCHITECTURE.md": [
+      78934,
+      79093,
+      79116,
+      79124,
+      79133
+    ],
+    "vllm/v1/kv_offload/CODE_PRINCIPLES.md": [
+      79124,
+      79133
+    ],
+    "vllm/v1/kv_offload/async_lookup.py": [
+      79124,
+      79133,
+      79164
+    ],
+    "vllm/v1/kv_offload/base.py": [
+      79003,
+      79093
+    ],
+    "vllm/v1/kv_offload/config.py": [
+      79003
+    ],
+    "vllm/v1/kv_offload/cpu/engines/nixl/posting.py": [
+      78882
+    ],
+    "vllm/v1/kv_offload/cpu/manager.py": [
+      78928,
+      78942,
+      79093,
+      79190
+    ],
+    "vllm/v1/kv_offload/cpu/policies/arc.py": [
+      78942,
+      79190
+    ],
+    "vllm/v1/kv_offload/cpu/policies/base.py": [
+      78942,
+      79190
+    ],
+    "vllm/v1/kv_offload/cpu/policies/lru.py": [
+      79190
+    ],
+    "vllm/v1/kv_offload/cpu/spec.py": [
+      79190
+    ],
+    "vllm/v1/kv_offload/cpu/worker.py": [
+      79067
+    ],
+    "vllm/v1/kv_offload/fs/common.py": [
+      79158
+    ],
+    "vllm/v1/kv_offload/fs/lookup.py": [
+      79099
+    ],
+    "vllm/v1/kv_offload/fs/manager.py": [
+      79158
+    ],
+    "vllm/v1/kv_offload/fs/spec.py": [
+      79158
+    ],
+    "vllm/v1/kv_offload/tiering/base.py": [
+      79124,
+      79133,
+      79143
+    ],
+    "vllm/v1/kv_offload/tiering/fs/manager.py": [
+      79099,
+      79124,
+      79133
+    ],
+    "vllm/v1/kv_offload/tiering/manager.py": [
+      78928,
+      79005,
+      79071,
+      79093,
+      79124,
+      79127,
+      79133,
+      79143,
+      79155
+    ],
+    "vllm/v1/kv_offload/tiering/obj/manager.py": [
+      79133
+    ],
+    "vllm/v1/kv_offload/tiering/p2p/manager.py": [
+      78834
+    ],
+    "vllm/v1/kv_offload/tiering/p2p/session/protocol.py": [
+      79148
+    ],
+    "vllm/v1/kv_offload/tiering/p2p/session/server.py": [
+      79153,
+      79161
+    ],
+    "vllm/v1/kv_offload/tiering/p2p/session/session.py": [
+      79148,
+      79153
+    ],
+    "vllm/v1/kv_offload/tiering/spec.py": [
+      79071
+    ],
+    "vllm/v1/metrics/buckets.py": [
+      79165
+    ],
+    "vllm/v1/metrics/loggers.py": [
+      78829
+    ],
+    "vllm/v1/metrics/perf.py": [
+      79163
+    ],
+    "vllm/v1/request.py": [
+      78914
+    ],
+    "vllm/v1/structured_output/backend_outlines.py": [
+      79090
+    ],
+    "vllm/v1/structured_output/utils.py": [
+      79090
+    ],
+    "vllm/v1/utils.py": [
+      78869
+    ],
+    "vllm/v1/worker/extensible_kv_cache.py": [
+      78970
+    ],
+    "vllm/v1/worker/gpu/attn_utils.py": [
+      78881,
+      78914
+    ],
+    "vllm/v1/worker/gpu/block_table.py": [
+      78914
+    ],
+    "vllm/v1/worker/gpu/cudagraph_utils.py": [
+      78881,
+      78903
+    ],
+    "vllm/v1/worker/gpu/input_batch.py": [
+      78914
+    ],
+    "vllm/v1/worker/gpu/model_runner.py": [
+      78881,
+      78889,
+      78913,
+      78914,
+      78919,
+      78992,
+      79083
+    ],
+    "vllm/v1/worker/gpu/model_states/default.py": [
+      78914
+    ],
+    "vllm/v1/worker/gpu/model_states/mamba_hybrid.py": [
+      78914
+    ],
+    "vllm/v1/worker/gpu/pcp_manager.py": [
+      79117
+    ],
+    "vllm/v1/worker/gpu/pp_utils.py": [
+      78992
+    ],
+    "vllm/v1/worker/gpu/sample/output.py": [
+      78907
+    ],
+    "vllm/v1/worker/gpu/spec_decode/adaptive_verification.py": [
+      79029,
+      79083,
+      79137
+    ],
+    "vllm/v1/worker/gpu/spec_decode/autoregressive/speculator.py": [
+      78997
+    ],
+    "vllm/v1/worker/gpu/spec_decode/dflash2/speculator.py": [
+      79121,
+      79122
+    ],
+    "vllm/v1/worker/gpu/spec_decode/dspine/config.py": [
+      79121,
+      79122
+    ],
+    "vllm/v1/worker/gpu/spec_decode/dspine/nvfp4_kv.py": [
+      79121
+    ],
+    "vllm/v1/worker/gpu/spec_decode/dspine/speculator.py": [
+      79121,
+      79122
+    ],
+    "vllm/v1/worker/gpu/spec_decode/extract_hidden_states.py": [
+      78992
+    ],
+    "vllm/v1/worker/gpu/spec_decode/jit/__init__.py": [
+      78919
+    ],
+    "vllm/v1/worker/gpu/spec_decode/jit/config.py": [
+      78919
+    ],
+    "vllm/v1/worker/gpu/spec_decode/jit/regression.py": [
+      78919
+    ],
+    "vllm/v1/worker/gpu/spec_decode/jit/speculator.py": [
+      78919
+    ],
+    "vllm/v1/worker/gpu/spec_decode/lilicorr/speculator.py": [
+      79121,
+      79122
+    ],
+    "vllm/v1/worker/gpu/spec_decode/multi_module_mtp/speculator.py": [
+      78997
+    ],
+    "vllm/v1/worker/gpu/spec_decode/rejection_sampler_utils.py": [
+      78968
+    ],
+    "vllm/v1/worker/gpu/spec_decode/speculator.py": [
+      78919,
+      78997
+    ],
+    "vllm/v1/worker/gpu/spec_decode/speculator_config.py": [
+      78919
+    ],
+    "vllm/v1/worker/gpu/spec_decode/standalone_ar/speculator.py": [
+      78997
+    ],
+    "vllm/v1/worker/gpu/spec_decode/target_dependent_ar/speculator.py": [
+      78997
+    ],
+    "vllm/v1/worker/mamba_utils.py": [
+      78971
+    ],
+    "vllm/v1/worker/workspace.py": [
+      78901
+    ],
+    "vllm/vllm_flash_attn/flash_attn_interface.py": [
+      79028
+    ]
+  },
+  "hot_zones_7d": {
+    "vllm/v1/kv_offload/tiering/manager.py": 15,
+    "vllm/v1/kv_offload/cpu/manager.py": 13,
+    "vllm/v1/core/sched/scheduler.py": 10,
+    "vllm/v1/kv_offload/base.py": 10,
+    "vllm/v1/engine/core.py": 6,
+    "vllm/v1/worker/gpu/model_runner.py": 6,
+    "vllm/v1/kv_offload/fs/worker.py": 5,
+    "vllm/v1/kv_offload/cpu/spec.py": 5,
+    "vllm/v1/kv_offload/cpu/retention.py": 5,
+    "vllm/v1/kv_offload/tiering/p2p/manager.py": 5,
+    "vllm/v1/kv_offload/config.py": 5,
+    "vllm/v1/attention/backends/mla/indexer.py": 5,
+    "vllm/v1/kv_offload/cpu/shared_offload_region.py": 4,
+    "vllm/v1/kv_offload/tiering/p2p/session/server.py": 4,
+    "vllm/v1/attention/backends/flashinfer.py": 4,
+    "vllm/v1/kv_offload/cpu/policies/arc.py": 4,
+    "vllm/v1/kv_offload/cpu/policies/base.py": 4,
+    "vllm/v1/kv_offload/ARCHITECTURE.md": 4,
+    "vllm/v1/kv_offload/tiering/spec.py": 4,
+    "vllm/v1/worker/gpu/pcp_manager.py": 4,
+    "vllm/v1/engine/output_processor.py": 4,
+    "vllm/v1/kv_offload/async_lookup.py": 4,
+    "vllm/v1/kv_offload/tiering/base.py": 4,
+    "vllm/v1/core/kv_cache_utils.py": 3,
+    "vllm/v1/core/block_pool.py": 3,
+    "vllm/v1/kv_offload/cpu/endpoints/local.py": 3,
+    "vllm/v1/kv_offload/fs/manager.py": 3,
+    "vllm/v1/kv_offload/tiering/p2p/session/session.py": 3,
+    "vllm/v1/kv_offload/cpu/policies/lru.py": 3,
+    "vllm/v1/worker/gpu/spec_decode/target_dependent_ar/speculator.py": 3,
+    "vllm/v1/kv_offload/tiering/obj/manager.py": 3,
+    "vllm/v1/attention/backends/flash_attn.py": 3,
+    "vllm/model_executor/layers/quantization/modelopt.py": 3,
+    "vllm/v1/attention/backends/mla/flashmla_sparse.py": 3,
+    "vllm/v1/worker/gpu/spec_decode/speculator.py": 3,
+    "vllm/v1/attention/backends/mla/sparse_utils.py": 3,
+    "vllm/v1/engine/async_llm.py": 3,
+    "vllm/v1/worker/gpu_worker.py": 3,
+    "vllm/v1/kv_offload/tiering/kvcr/manager.py": 3,
+    "vllm/v1/worker/encoder_cudagraph.py": 3
+  },
+  "fast_merge_external_14d": {
+    "count": 84,
+    "sample_total": 150,
+    "top_labels": [
+      [
+        "ready",
+        70
+      ],
+      [
+        "bug",
+        29
+      ],
+      [
+        "intel-gpu",
+        12
+      ],
+      [
+        "kv-connector",
+        11
+      ],
+      [
+        "ci/build",
+        10
+      ],
+      [
+        "rocm",
+        9
+      ],
+      [
+        "documentation",
+        8
+      ],
+      [
+        "mooncake",
+        7
+      ],
+      [
+        "deepseek",
+        7
+      ],
+      [
+        "rust",
+        7
+      ],
+      [
+        "nixl",
+        6
+      ],
+      [
+        "nvidia",
+        4
+      ],
+      [
+        "recipe",
+        3
+      ],
+      [
+        "mrv2",
+        3
+      ],
+      [
+        "glm",
+        2
+      ]
+    ],
+    "top_tags": [
+      [
+        "Bugfix",
+        28
+      ],
+      [
+        "KV Offload",
+        10
+      ],
+      [
+        "XPU",
+        10
+      ],
+      [
+        "CI",
+        10
+      ],
+      [
+        "Test",
+        10
+      ],
+      [
+        "Perf",
+        8
+      ],
+      [
+        "EC",
+        6
+      ],
+      [
+        "Multimodal",
+        5
+      ],
+      [
+        "ROCm",
+        5
+      ],
+      [
+        "KV Connector",
+        5
+      ],
+      [
+        "Rust Frontend",
+        5
+      ],
+      [
+        "Attention",
+        4
+      ],
+      [
+        "Model",
+        4
+      ],
+      [
+        "AuxOutput",
+        3
+      ],
+      [
+        "CI/Build",
+        3
+      ]
+    ]
+  },
+  "target_seams": [
+    {
+      "id": "seam_lora_async_3d",
+      "commit": "4e7cb52b59",
+      "pr": 74600,
+      "files": [
+        "vllm/lora/layers/base_linear.py"
+      ],
+      "open_pr_collisions": [],
+      "est_fix_loc": 2,
+      "summary": "BaseLinearLayerWithLoRA._apply_async_impl uses x.size(1) instead of x.size(0)*x.size(1) for 3D tensors"
+    },
+    {
+      "id": "seam_flashinfer_softmax_sampler",
+      "commit": "392f1343b9",
+      "pr": 76942,
+      "files": [
+        "vllm/v1/worker/gpu/sample/topk_topp_sampler.py"
+      ],
+      "open_pr_collisions": [],
+      "est_fix_loc": 15,
+      "summary": "FlashInfer softmax in top-k/top-p sampler edge cases (non-contiguous, -inf/NaN, dtype)"
+    },
+    {
+      "id": "seam_lora_version_prefix_cache",
+      "commit": "8215411643",
+      "pr": 77789,
+      "files": [
+        "vllm/lora/request.py",
+        "vllm/v1/core/kv_cache_utils.py"
+      ],
+      "open_pr_collisions": [],
+      "est_fix_loc": 20,
+      "summary": "LoRA lora_version prefix-cache key isolation and reload behavior"
+    },
+    {
+      "id": "seam_turboquant_padded_kv",
+      "commit": "59cacad5b5",
+      "pr": 75522,
+      "files": [
+        "vllm/v1/attention/backends/turboquant_attn.py",
+        "vllm/v1/attention/ops/triton_turboquant_store.py"
+      ],
+      "open_pr_collisions": [],
+      "est_fix_loc": 20,
+      "summary": "TurboQuant KV cache with CUDA graphs and padded rows / non-power-of-two batches"
+    },
+    {
+      "id": "seam_mrv2_logprob_rank_padding",
+      "commit": "ff595acadf",
+      "pr": 71124,
+      "files": [
+        "vllm/v1/worker/gpu/sample/logprob.py"
+      ],
+      "open_pr_collisions": [],
+      "est_fix_loc": 15,
+      "summary": "Sampled-token rank & batch-invariant top logprobs with padded vocab"
+    }
+  ]
+}
